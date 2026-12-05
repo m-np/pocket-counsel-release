@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/m-np/pocket-counsel/schemas/v0.1/answer.json",
+  "title": "Answer v0.1",
+  "description": "Arguments of answer_with_citations: typed claims from a closed slot list (D5, D10) and one citation list (D6). Draft until the M1 freeze.",
+  "type": "object",
+  "properties": {
+    "claims": {
+      "description": "One claim per slot. Duplicate slots are rejected by validate_call, not here.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/claim"
+      },
+      "minItems": 1,
+      "maxItems": 4
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "$ref": "tools.json#/$defs/section_id"
+      },
+      "minItems": 1,
+      "maxItems": 5,
+      "uniqueItems": true
+    },
+    "text": {
+      "description": "Optional free text (spec section 3). Logged, never scored.",
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "claims",
+    "citations"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "claim": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/deadline"
+        },
+        {
+          "$ref": "#/$defs/max_fine_usd"
+        },
+        {
+          "$ref": "#/$defs/max_prison_years"
+        },
+        {
+          "$ref": "#/$defs/min_prison_years"
+        },
+        {
+          "$ref": "#/$defs/amount_usd"
+        },
+        {
+          "$ref": "#/$defs/applies"
+        },
+        {
+          "$ref": "#/$defs/condition"
+        },
+        {
+          "$ref": "#/$defs/defined_term"
+        }
+      ]
+    },
+    "usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "years": {
+      "type": "number",
+      "minimum": 0
+    },
+    "deadline": {
+      "description": "A time limit, e.g. \"not later than 60 days\" -> {number: 60, unit: days}.",
+      "type": "object",
+      "properties": {
+        "slot": {
+          "const": "deadline"
+        },
+        "value": {
+          "type": "object",
+          "properties": {
+            "number": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "unit": {
+              "enum": [
+                "days",
+                "months",
+                "years"
+              ]
+            }
+          },
+          "required": [
+            "number",
+            "unit"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "slot",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "max_fine_usd": {
+      "description": "Maximum fine in US dollars, e.g. \"fined not more than $5,000\" -> 5000.",
+      "type": "object",
+      "properties": {
+        "slot": {
+          "const": "max_fine_usd"
+        },
+        "value": {
+          "$ref": "#/$defs/usd"
+        }
+      },
+      "required": [
+        "slot",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "max_prison_years": {
+      "description": "Maximum prison term in years, or \"life\".",
+      "type": "object",
+      "properties": {
+        "slot": {
+          "const": "max_prison_years"
+        },
+        "value": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/years"
+            },
+            {
+              "const": "life"
+            }
+          ]
+        }
+      },
+      "required": [
+        "slot",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "min_prison_years": {
+      "description": "Minimum prison term in years, e.g. \"not less than 2 years\" -> 2.",
+      "type": "object",
+      "properties": {
+        "slot": {
+          "const": "min_prison_years"
+        },
+        "value": {
+          "$ref": "#/$defs/years"
+        }
+      },
+      "required": [
+        "slot",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "amount_usd": {
+      "description": "Any other dollar amount stated in a section.",
+      "type": "object",
+      "properties": {
+        "slot": {
+          "const": "amount_usd"
+        },
+        "value": {
+          "$ref": "#/$defs/usd"
+        }
+      },
+      "required": [
+        "slot",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "applies": {
+      "description": "T4: does the rule apply in the asked case?",
+      "type": "object",
+      "properties": {
+        "slot": {
+          "const": "applies"
+        },
+        "value": {
+          "enum": [
+            "yes",
+            "no",
+            "conditional"
+          ]
+        }
+      },
+      "required": [
+        "slot",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "condition": {
+      "description": "T4: the condition, quoted from the section, when applies = conditional. Scored by span match (D11).",
+      "type": "object",
+      "properties": {
+        "slot": {
+          "const": "condition"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      },
+      "required": [
+        "slot",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "defined_term": {
+      "description": "T3: the defined term, as written in the definition section. Scored by normalized exact match (D11).",
+      "type": "object",
+      "properties": {
+        "slot": {
+          "const": "defined_term"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "slot",
+        "value"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

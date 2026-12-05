@@ -1,0 +1,12 @@
+{
+ "type": "T4",
+ "version": "0.1",
+ "reviewed": "Mandar, 2026-11-10: 10-item sample, all golds correct",
+ "note": "Train only (deviation 2026-11-10: train had no applies items). {s} is a section heading, {c} a condition, {v} a prison term ('10 years', 'life imprisonment'), {x} the group a section excludes. cond templates give yes and no items; scope templates give no items only.",
+ "templates": [
+  {"id": "t4.applies.cond.1", "kind": "cond", "held_out": false, "train_only": true, "text": "If {c}, is the maximum prison term for {s} {v}?"},
+  {"id": "t4.applies.cond.2", "kind": "cond", "held_out": false, "train_only": true, "text": "Does a maximum prison term of {v} apply to {s} if {c}?"},
+  {"id": "t4.applies.scope.1", "kind": "scope", "held_out": false, "train_only": true, "text": "Does the law on {s} apply to {x}?"},
+  {"id": "t4.applies.scope.2", "kind": "scope", "held_out": false, "train_only": true, "text": "Do the rules on {s} cover {x}?"}
+ ]
+}

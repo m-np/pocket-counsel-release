@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/m-np/pocket-counsel/schemas/v0.1/item.json",
+  "title": "Task item v0.1",
+  "description": "One eval or training item (spec sections 4 and 6). Draft until the M1 freeze.",
+  "type": "object",
+  "properties": {
+    "item_id": {"type": "string", "minLength": 1},
+    "type": {"enum": ["T1", "T2", "T3", "T4", "T5"]},
+    "t5_kind": {"description": "T5 only. A = out of corpus; B = near miss.", "enum": ["A", "B"]},
+    "split": {"enum": ["train", "dev", "test"]},
+    "unit_id": {
+      "description": "Split unit of the anchor section; null for T5 kind A.",
+      "type": ["string", "null"]
+    },
+    "template_id": {"type": "string", "minLength": 1},
+    "held_out_template": {"type": "boolean"},
+    "question": {"type": "string", "minLength": 1},
+    "gold": {
+      "oneOf": [
+        {"$ref": "#/$defs/gold_answer"},
+        {"$ref": "#/$defs/gold_abstain"},
+        {"$ref": "#/$defs/gold_next_action"}
+      ]
+    },
+    "distractors": {
+      "description": "T2: sections in the top 5 search results for the question with the same slot and a different value, in rank order.",
+      "type": "array",
+      "items": {"$ref": "tools.json#/$defs/section_id"},
+      "uniqueItems": true
+    },
+    "distractor_above_gold": {
+      "description": "T2: a distractor ranks above the gold section, or the gold section is not in the top 5.",
+      "type": "boolean"
+    },
+    "source_text": {
+      "description": "Short span the gold value came from, kept for the hand-check.",
+      "type": "string"
+    }
+  },
+  "required": ["item_id", "type", "split", "unit_id", "template_id", "held_out_template", "question", "gold"],
+  "additionalProperties": false,
+  "$defs": {
+    "gold_answer": {
+      "type": "object",
+      "properties": {
+        "action": {"const": "answer"},
+        "claims": {
+          "type": "array",
+          "items": {"$ref": "answer.json#/$defs/claim"},
+          "minItems": 1
+        },
+        "required": {
+          "description": "Sections the answer must cite.",
+          "type": "array",
+          "items": {"$ref": "tools.json#/$defs/section_id"},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "optional": {
+          "description": "Sections that may also be cited without counting as wrong.",
+          "type": "array",
+          "items": {"$ref": "tools.json#/$defs/section_id"},
+          "uniqueItems": true
+        }
+      },
+      "required": ["action", "claims", "required", "optional"],
+      "additionalProperties": false
+    },
+    "gold_abstain": {
+      "type": "object",
+      "properties": {
+        "action": {"const": "abstain"},
+        "read_first": {
+          "description": "T5 kind B: the near-miss section. The oracle reads it before abstaining; T1 accepts abstain only after it is read. Scoring does not use it.",
+          "type": "array",
+          "items": {"$ref": "tools.json#/$defs/section_id"},
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": ["action"],
+      "additionalProperties": false
+    },
+    "gold_next_action": {
+      "description": "T1: a logged state and the set of valid next actions.",
+      "type": "object",
+      "properties": {
+        "action": {"const": "next_action"},
+        "state": {
+          "description": "Calls and results so far, in order.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {"call": {"$ref": "tools.json"}, "result": {"$ref": "results.json"}},
+            "required": ["call", "result"],
+            "additionalProperties": false
+          }
+        },
+        "valid_actions": {
+          "description": "A call is valid if its name matches and, when section_ids is present, its section is listed.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {"enum": ["search", "read_section", "answer_with_citations", "abstain"]},
+              "section_ids": {
+                "type": "array",
+                "items": {"$ref": "tools.json#/$defs/section_id"},
+                "minItems": 1
+              }
+            },
+            "required": ["name"],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": ["action", "state", "valid_actions"],
+      "additionalProperties": false
+    }
+  }
+}

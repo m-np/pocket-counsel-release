@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uscDoc xmlns="http://xml.house.gov/schemas/uslm/1.0" identifier="/us/usc/t97">
+<meta><title>Title 97</title></meta>
+<main><title identifier="/us/usc/t97"><num value="97">Title 97</num><heading>Fixture</heading>
+<chapter identifier="/us/usc/t97/ch1"><num value="1">CHAPTER 1</num><heading>Nested</heading>
+<subchapter identifier="/us/usc/t97/ch1/schI"><num value="I">SUBCHAPTER I</num><heading>Sub</heading>
+<section identifier="/us/usc/t97/s1"><num value="1">§ 1.</num><heading> Definitions</heading><chapeau> In this chapter—</chapeau><paragraph identifier="/us/usc/t97/s1/1"><num value="1">(1)</num><content> the term “filer” has the meaning given in <ref href="/us/usc/t97/s2/a">section 2(a)</ref>; and</content>
+</paragraph>
+<paragraph identifier="/us/usc/t97/s1/2"><num value="2">(2)</num><content> see also <ref href="/us/usc/t97/s1">this section</ref> and <ref href="/us/usc/t98/s5">section 5 of title 98</ref>.</content>
+</paragraph>
+<notes><note><p>Amendment note citing <ref href="/us/usc/t97/s3">section 3</ref>.</p><quotedContent><section identifier="/us/usc/t97/s900"><num value="900">§ 900.</num><heading>Quoted</heading><content>Quoted text.</content></section></quotedContent></note></notes>
+<sourceCredit>(Pub. L. 1-1.)</sourceCredit>
+</section>
+<section identifier="/us/usc/t97/s2a–1"><num value="2a–1">§ 2a–1.</num><heading> Filing deadline</heading><subsection identifier="/us/usc/t97/s2a–1/a"><num value="a">(a)</num><heading> In general</heading><chapeau> A filer shall—</chapeau><paragraph identifier="/us/usc/t97/s2a–1/a/1"><num value="1">(1)</num><content> file not later than 30 days after notice<ref class="footnoteRef" idref="fn1">1</ref>; and</content>
+</paragraph>
+<paragraph identifier="/us/usc/t97/s2a–1/a/2"><num value="2">(2)</num><content> pay the fee under section 1 of this title (not section 77 of this title, see section 3 of title 98),</content>
+</paragraph>
+<paragraph identifier="/us/usc/t97/s2a–1/a/3"><num value="3">(3)</num><subparagraph identifier="/us/usc/t97/s2a–1/a/3/A"><num value="A">(A)</num><content> keep records;</content></subparagraph><subparagraph identifier="/us/usc/t97/s2a–1/a/3/B"><num value="B">(B)</num><content> show them,</content></subparagraph>
+</paragraph>
+<continuation>except as provided in <ref href="/us/usc/t97/ch2">chapter 2</ref>.</continuation>
+</subsection>
+<subsection identifier="/us/usc/t97/s2a–1/b"><num value="b">(b)</num><content><p>Fees:</p><table><tr><th>Kind</th><th>Fee</th></tr><tr><td>Basic</td><td>$1,500</td></tr></table></content>
+</subsection>
+</section>
+</subchapter>
+</chapter>
+<chapter identifier="/us/usc/t97/ch2"><num value="2">CHAPTER 2</num><heading>Odd entries</heading>
+<section identifier="/us/usc/t97/s3" status="repealed"><num value="3">[§ 3.</num><heading> Repealed. Pub. L. 2-2]</heading></section>
+<section identifier="/us/usc/t97/s4...9" status="repealed"><num value="4">§§ 4 to 9.</num><heading> Repealed.</heading></section>
+<section identifier="/us/usc/t97/s10 /us/usc/t97/s11" status="omitted"><num value="10">§§ 10, 11.</num><heading> Omitted</heading></section>
+<section identifier="/us/usc/t97/s12"><num value="12">§ 12.</num><heading> Courts always open—(Rule)</heading><note><heading><inline>See Federal Rules</inline></heading><p>Business hours, rule 56.</p></note></section>
+</chapter>
+</title></main></uscDoc>

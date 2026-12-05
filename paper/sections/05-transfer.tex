@@ -1,0 +1,37 @@
+\section{Transfer to an Unseen Title}\label{sec:transfer}
+% Plan: docs/preregistration-t42-v1.md. Evaluation only.
+% Sources: results/t42/report.md and summary.json; docs/decisions.md (2026-11-17 to 2026-11-21).
+We designed this test after the main results, and froze its items and measures before any model saw them.
+
+\subsection{Design}\label{sec:t42design}
+We ask whether the fine-tuned agents work on statutes they never saw. We chose US Code Title~42 (public health and welfare). Title~26 was the first choice, but 34 training abstention items come from Title~26 sections, so it was not unseen. No training item comes from Title~42. We excluded the 20 Title~42 sections behind dev abstention items.
+
+
+
+The test is evaluation only, with 258 frozen items. The main measure is the transfer ratio $R$, the Title~42 score divided by the main-test score, paired by seed; a model transfers if the lower 95\,\% bound of $R$ is at least 0.90. Item construction, the control run, and the other measures are in Appendix~\ref{app:t42}.
+
+\subsection{Results}\label{sec:t42results}
+Table~\ref{tab:transfer} and Fig.~\ref{fig:transfer} give the results. \textbf{No model transfers.} The ratio $R$ is 0.60 to 0.81, and even the upper ends of its intervals are 0.73 to 0.90. Every model loses between a fifth and two fifths of its score on the new title. The best Title~42 score is Falcon-H1 7B at 0.71 [0.64, 0.77].
+
+
+
+The order of models survives the transfer. The rank correlation between main-test and Title~42 scores is 0.98 [0.90, 0.99], and the score rises with size in all five families (Fig.~\ref{fig:scaling}, right). Smaller models lose more: within MobileLLM-R1 the ratio rises from 0.60 to 0.75, and within Gemma~3 from 0.65 to 0.81. From about 1B up, the ratio settles at 0.77 to 0.81 whatever the size. 
+
+
+
+
+
+
+
+Three checks show that the loss is not in the items, in retrieval, or in memory. First, gpt-6.1-sol given the gold sections passes 0.98 of the Title~42 items, including all 121 T2 and all 30 T3 items; its four failures are three T4 items answered ``conditional'' where the gold is ``yes'' and one out-of-corpus item it answered. Second, some search returns a gold section on 95 to 98\,\% of T2 to T4 items for every model, and the first search returns a Title~42 section on 98 to 99\,\% of them. Third, the base models with no retrieval pass at most 0.10 of Title~42 T2 and T3 items (floor~(b)). The agents find the right sections. They fail to read the answer out of them.
+
+\subsection{Why the Agents Fail: Section Length (Post Hoc)}\label{sec:paging}
+This analysis was not planned; we found it while looking at the T3 results. On Title~42, ten of the 30 T3 items fail in all 24 runs of the models of 1.5B and above, while 16 pass in at least 20 of those runs. The gold values of the ten are correct. What they share is length: the penalty clause sits deep inside a long section.
+
+\texttt{read\_section} returns a section in pages of 4,000 characters (Section~\ref{sec:env}). The agents almost never ask for a second page. Of 38,148 \texttt{read\_section} calls across all main-test and Title~42 runs, 98.7\,\% read page~1, and no model reads a later page in more than 3.2\,\% of its calls. The training data rarely shows it either: 264 of 8,435 trajectories (3\,\%) read page~2 or later, because few training answers sit past page~1.
+
+Title~42 needs long sections far more often than the main test. Of the Title~42 items, 42\,\% of T2 and 63\,\% of T3 need a gold section longer than one page; on the main test the shares are 9\,\% and 6\,\%. Table~\ref{tab:paging} and Fig.~\ref{fig:paging} split the Title~42 items by where the answer phrase sits. Pooled over the models of 1.5B and above, T2 success is 0.90 when the answer is on page~1, close to the main test, and 0.42 when it is on a later page. For T3 the same split gives 0.85 and 0.22. A large part of the transfer loss is therefore a shift in section length that meets a habit the training data taught, not a failure to handle unseen law.
+
+
+
+

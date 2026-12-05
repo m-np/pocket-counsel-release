@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/m-np/pocket-counsel/schemas/v0.1/step_log.json",
+  "title": "Step log record v0.1",
+  "description": "One JSONL line per agent step (spec section 3). Draft until the M1 freeze.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "run_id": {
+      "description": "One run = one model, one seed, one config.",
+      "type": "string",
+      "minLength": 1
+    },
+    "model_id": {
+      "description": "HF repo ID or frontier snapshot ID.",
+      "type": "string",
+      "minLength": 1
+    },
+    "model_revision": {
+      "description": "Commit hash of the weights, or the API snapshot date.",
+      "type": "string",
+      "minLength": 1
+    },
+    "adapter_id": {
+      "description": "LoRA adapter ID, or null for a base model.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "item_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "step": {
+      "description": "1-based step number within the item.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "prompt_sha256": {
+      "description": "SHA-256 of the full prompt text sent at this step.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "raw_output": {
+      "description": "Model output exactly as generated.",
+      "type": "string"
+    },
+    "parsed_call": {
+      "description": "Canonical call after the adapter (D9), or null if parsing failed.",
+      "oneOf": [
+        {
+          "$ref": "tools.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "valid": {
+      "description": "True if the call passed validate_call.",
+      "type": "boolean"
+    },
+    "tool_result": {
+      "$ref": "results.json"
+    },
+    "tokens": {
+      "type": "object",
+      "properties": {
+        "prompt": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "completion": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "prompt",
+        "completion"
+      ],
+      "additionalProperties": false
+    },
+    "latency_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "timestamp": {
+      "description": "UTC, ISO 8601.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "response": {
+      "description": "API runs only: details returned by the provider (spec section 10).",
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "reasoning_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cached_tokens": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "model",
+        "id",
+        "status",
+        "reasoning_tokens",
+        "cached_tokens"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "model_id",
+    "model_revision",
+    "adapter_id",
+    "seed",
+    "item_id",
+    "step",
+    "prompt_sha256",
+    "raw_output",
+    "parsed_call",
+    "valid",
+    "tool_result",
+    "tokens",
+    "latency_ms",
+    "timestamp"
+  ],
+  "additionalProperties": false
+}

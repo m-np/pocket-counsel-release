@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/m-np/pocket-counsel/schemas/v0.1/tools.json",
+  "title": "Tool call v0.1",
+  "description": "One tool call emitted by the agent, in canonical form (D9). Draft until the M1 freeze.",
+  "oneOf": [
+    {"$ref": "#/$defs/search_call"},
+    {"$ref": "#/$defs/read_section_call"},
+    {"$ref": "#/$defs/answer_call"},
+    {"$ref": "#/$defs/abstain_call"}
+  ],
+  "$defs": {
+    "section_id": {
+      "description": "Model-facing section ID (D1), e.g. \"15 USC 1681c-1\". ASCII hyphen only.",
+      "type": "string",
+      "pattern": "^[0-9]+ USC [0-9]+[A-Za-z]*(-[0-9]+[A-Za-z]*)*$"
+    },
+    "search_call": {
+      "type": "object",
+      "properties": {
+        "name": {"const": "search"},
+        "arguments": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "description": "Free-text query. Top-k is fixed at 5 by the environment (D4).",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          },
+          "required": ["query"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["name", "arguments"],
+      "additionalProperties": false
+    },
+    "read_section_call": {
+      "type": "object",
+      "properties": {
+        "name": {"const": "read_section"},
+        "arguments": {
+          "type": "object",
+          "properties": {
+            "section_id": {"$ref": "#/$defs/section_id"},
+            "page": {
+              "description": "1-based page number (D2). Defaults to 1.",
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          "required": ["section_id"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["name", "arguments"],
+      "additionalProperties": false
+    },
+    "answer_call": {
+      "type": "object",
+      "properties": {
+        "name": {"const": "answer_with_citations"},
+        "arguments": {
+          "description": "Claims and citations. Defined in answer.json (T03 step 4).",
+          "$ref": "answer.json"
+        }
+      },
+      "required": ["name", "arguments"],
+      "additionalProperties": false
+    },
+    "abstain_call": {
+      "type": "object",
+      "properties": {
+        "name": {"const": "abstain"},
+        "arguments": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "description": "Why the agent abstains (D7). Logged, not scored.",
+              "enum": ["not_in_corpus", "detail_absent", "section_inactive"]
+            }
+          },
+          "required": ["reason"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["name", "arguments"],
+      "additionalProperties": false
+    }
+  }
+}

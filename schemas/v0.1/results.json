@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/m-np/pocket-counsel/schemas/v0.1/results.json",
+  "title": "Tool result v0.1",
+  "description": "What the environment returns after one tool call. Draft until the M1 freeze.",
+  "oneOf": [
+    {"$ref": "#/$defs/search_result"},
+    {"$ref": "#/$defs/read_section_result"},
+    {"$ref": "#/$defs/terminal_result"},
+    {"$ref": "#/$defs/error_result"}
+  ],
+  "$defs": {
+    "search_hit": {
+      "type": "object",
+      "properties": {
+        "rank": {"type": "integer", "minimum": 1, "maximum": 5},
+        "section_id": {"$ref": "tools.json#/$defs/section_id"},
+        "heading": {"type": "string"},
+        "snippet": {
+          "description": "Fixed-length text excerpt; length in characters is set with D3/D4.",
+          "type": "string"
+        }
+      },
+      "required": ["rank", "section_id", "heading", "snippet"],
+      "additionalProperties": false
+    },
+    "search_result": {
+      "type": "object",
+      "properties": {
+        "tool": {"const": "search"},
+        "query": {"type": "string"},
+        "hits": {
+          "description": "At most 5 hits, best first (D4). Can be empty.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/search_hit"},
+          "maxItems": 5
+        }
+      },
+      "required": ["tool", "query", "hits"],
+      "additionalProperties": false
+    },
+    "read_section_result": {
+      "type": "object",
+      "properties": {
+        "tool": {"const": "read_section"},
+        "section_id": {"$ref": "tools.json#/$defs/section_id"},
+        "heading": {"type": "string"},
+        "status": {
+          "description": "Section status from the section table. Inactive sections are readable (needed for T5B).",
+          "enum": ["active", "repealed", "omitted", "transferred", "reserved", "renumbered", "expired"]
+        },
+        "page": {"type": "integer", "minimum": 1},
+        "n_pages": {"type": "integer", "minimum": 1},
+        "text": {"description": "Body text of this page (D2, D3).", "type": "string"}
+      },
+      "required": ["tool", "section_id", "heading", "status", "page", "n_pages", "text"],
+      "additionalProperties": false
+    },
+    "terminal_result": {
+      "description": "Acknowledges a final answer or abstention. The run ends after it.",
+      "type": "object",
+      "properties": {
+        "tool": {"enum": ["answer_with_citations", "abstain"]},
+        "accepted": {"const": true}
+      },
+      "required": ["tool", "accepted"],
+      "additionalProperties": false
+    },
+    "error_result": {
+      "description": "Returned for an invalid call (D8). The step counts as invalid; the run continues.",
+      "type": "object",
+      "properties": {
+        "tool": {
+          "description": "Tool name if the output parsed and named a known tool, else null.",
+          "enum": ["search", "read_section", "answer_with_citations", "abstain", null]
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "enum": [
+                "parse_error",
+                "unknown_tool",
+                "invalid_arguments",
+                "unknown_section",
+                "page_out_of_range"
+              ]
+            },
+            "message": {"type": "string"}
+          },
+          "required": ["code", "message"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["tool", "error"],
+      "additionalProperties": false
+    }
+  }
+}

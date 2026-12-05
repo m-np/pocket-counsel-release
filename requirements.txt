@@ -1,0 +1,22 @@
+# Pinned 2026-11-02 (versions installed on the dev machine)
+jsonschema==4.19.2
+referencing==0.30.2
+pytest==7.4.0
+# T05 retriever (2026-11-03)
+numpy==1.26.4
+rank-bm25==0.2.2
+torch==2.8.0
+transformers==4.56.1
+sentence-transformers==5.1.0
+huggingface-hub==0.35.0
+# T07 LoRA (2026-11-05)
+peft==0.17.1
+accelerate==1.10.1
+# T08 frontier baseline (2026-11-06)
+openai==3.46.0
+# Hand-check pre-screen judge (2026-11-08)
+anthropic==2.6.0
+# Title 42 ceiling (2026-11-21): openai 3.46.0's HTTP client needs brotli >= 1.2 to decode responses
+brotli==1.2.1
+# Ablation A5, constrained decoding (2026-11-21); pulls interegular, pydantic, pyyaml
+lm-format-enforcer==0.11.3

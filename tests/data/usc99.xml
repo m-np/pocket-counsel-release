@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uscDoc xmlns="http://xml.house.gov/schemas/uslm/1.0" identifier="/us/usc/t99">
+<main><title identifier="/us/usc/t99">
+<chapter identifier="/us/usc/t99/ch1"><num value="1">CHAPTER 1</num><heading>General</heading>
+<section identifier="/us/usc/t99/s1"><num value="1">§1.</num><heading>Definitions</heading>
+<content>In this chapter, the term "filer" means a person who files under <ref href="/us/usc/t99/s2">section 2</ref>.</content></section>
+<section identifier="/us/usc/t99/s2"><num value="2">§2.</num><heading>Filing deadline</heading>
+<content>A filer shall file not later than 30 days after notice, except as provided in <ref href="/us/usc/t99/s3">section 3</ref>. The fee is $1,500.</content></section>
+<section identifier="/us/usc/t99/s3" status="repealed"><num value="3">§3.</num><heading>Repealed</heading></section>
+</chapter>
+<chapter identifier="/us/usc/t99/ch2"><num value="2">CHAPTER 2</num><heading>Penalties</heading>
+<section identifier="/us/usc/t99/s4"><num value="4">§4.</num><heading>Penalty</heading>
+<content>Whoever violates this chapter shall be imprisoned not more than 5 years.</content></section>
+</chapter></title></main></uscDoc>

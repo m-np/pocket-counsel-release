@@ -1,0 +1,28 @@
+{
+ "type": "T2",
+ "version": "0.3",
+ "reviewed": "Mandar, 2026-11-06: all 15 GOOD. 2026-11-07: fine wordings changed to say the stated fine (18 USC 3571 can raise the real ceiling); new wordings approved. 2026-11-07: train_only wordings approved",
+ "note": "{s} is a section heading or a chapter name (scripts/subjects.py). Deadlines add {prep} {event}. held_out templates are used only for test items. train_only templates are used only for train items, and only as extra wordings of a train item (gen_items.py train).",
+ "templates": [
+  {"id": "t2.prison.1", "slot": "max_prison_years", "held_out": false, "text": "How long can a person be imprisoned for {s}?"},
+  {"id": "t2.prison.2", "slot": "max_prison_years", "held_out": false, "text": "What is the maximum prison term for {s}?"},
+  {"id": "t2.prison.3", "slot": "max_prison_years", "held_out": false, "text": "What is the longest prison sentence allowed for {s}?"},
+  {"id": "t2.prison.4", "slot": "max_prison_years", "held_out": true,  "text": "What is the heaviest prison sentence that can be imposed for {s}?"},
+  {"id": "t2.prison.5", "slot": "max_prison_years", "held_out": true,  "text": "For {s}, what is the most prison time the law allows?"},
+  {"id": "t2.train.prison.1", "slot": "max_prison_years", "held_out": false, "train_only": true, "text": "What prison term can a court give at most for {s}?"},
+  {"id": "t2.train.prison.2", "slot": "max_prison_years", "held_out": false, "train_only": true, "text": "Up to how long can someone go to prison for {s}?"},
+  {"id": "t2.fine.1", "slot": "max_fine_usd", "held_out": false, "text": "What is the maximum fine stated for {s}?"},
+  {"id": "t2.fine.2", "slot": "max_fine_usd", "held_out": false, "text": "How large is the fine stated for {s}?"},
+  {"id": "t2.fine.3", "slot": "max_fine_usd", "held_out": false, "text": "What is the largest fine the law states for {s}?"},
+  {"id": "t2.fine.4", "slot": "max_fine_usd", "held_out": false, "text": "What is the largest stated fine, in dollars, for {s}?"},
+  {"id": "t2.fine.5", "slot": "max_fine_usd", "held_out": true,  "text": "For {s}, what is the highest fine the law states?"},
+  {"id": "t2.train.fine.1", "slot": "max_fine_usd", "held_out": false, "train_only": true, "text": "What fine does the law state as the limit for {s}?"},
+  {"id": "t2.deadline.1", "slot": "deadline", "held_out": false, "text": "What is the time limit {prep} {event} for {s}?"},
+  {"id": "t2.deadline.2", "slot": "deadline", "held_out": false, "text": "How long is the time limit {prep} {event} for {s}?"},
+  {"id": "t2.deadline.3", "slot": "deadline", "held_out": false, "text": "For {s}, how much time is allowed {prep} {event}?"},
+  {"id": "t2.deadline.4", "slot": "deadline", "held_out": true,  "text": "Regarding {s}, what is the deadline {prep} {event}?"},
+  {"id": "t2.deadline.5", "slot": "deadline", "held_out": true,  "text": "How much time does the law give {prep} {event} for {s}?"},
+  {"id": "t2.train.deadline.1", "slot": "deadline", "held_out": false, "train_only": true, "text": "What is the deadline {prep} {event} for {s}?"},
+  {"id": "t2.train.deadline.2", "slot": "deadline", "held_out": false, "train_only": true, "text": "How long does someone have {prep} {event} for {s}?"}
+ ]
+}

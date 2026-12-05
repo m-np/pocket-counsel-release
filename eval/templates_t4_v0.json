@@ -1,0 +1,15 @@
+{
+ "type": "T4",
+ "version": "0.1",
+ "reviewed": "Mandar, 2026-11-07: all 7 wordings OK",
+ "note": "{s} is a section heading, {c} a condition. In dev and test, both cases of one section use the same template, so only the condition differs. held_out templates are used only for test items. train_only templates are used only for train items.",
+ "templates": [
+  {"id": "t4.case.1", "held_out": false, "text": "What is the maximum prison term for {s} if {c}?"},
+  {"id": "t4.case.2", "held_out": false, "text": "If {c}, what is the longest prison sentence for {s}?"},
+  {"id": "t4.case.3", "held_out": false, "text": "How long can someone be imprisoned for {s} when {c}?"},
+  {"id": "t4.case.4", "held_out": false, "text": "Up to how long can a person be imprisoned for {s} if {c}?"},
+  {"id": "t4.train.1", "held_out": false, "train_only": true, "text": "What is the upper limit on prison time for {s} if {c}?"},
+  {"id": "t4.case.5", "held_out": true, "text": "For {s}, suppose {c}. What is the most prison time allowed?"},
+  {"id": "t4.case.6", "held_out": true, "text": "Assuming {c}, what is the highest prison term the law gives for {s}?"}
+ ]
+}

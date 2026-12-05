@@ -1,0 +1,7006 @@
+{
+ "draws": 2000,
+ "n_jobs": 87,
+ "n_jobs_t42": 15,
+ "main": {
+  "groups": {
+   "A1-Falcon-H1-1.5B-Instruct-n2000": {
+    "point": {
+     "T2": 0.9243697478991597,
+     "T2 para": 0.10294117647058823,
+     "T3": 0.9781931464174455,
+     "T4": 0.5692883895131086,
+     "T5": 0.90625,
+     "T5A": 0.9130434782608695,
+     "score": 0.8445253209574285,
+     "strict score": 0.8436572654018729,
+     "unsupported rate": 0.009055627425614488,
+     "citation support": 0.9909443725743855,
+     "unsupported T2": 0.011396011396011397,
+     "unsupported T3": 0.003125,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.07407407407407407,
+     "T1": 0.9083333333333333,
+     "answer correct": 0.8592592592592593,
+     "answer correct T2": 0.9327731092436975,
+     "answer correct T3": 0.9813084112149533,
+     "answer correct T4": 0.6142322097378277,
+     "evidence recall": 0.9211640211640212,
+     "evidence recall T2": 0.9551820728291317,
+     "evidence recall T3": 0.9953271028037384,
+     "evidence recall T4": 0.7865168539325843,
+     "evidence precision": 0.9414364640883978,
+     "wrong-citation rate": 0.0724863600935308,
+     "invalid-call rate": 0.0009302325581395349,
+     "over-abstention": 0.042328042328042326,
+     "false-answer rate": 0.09375,
+     "mean steps": 3.4874290348742902,
+     "mean tokens": 6362.379562043796,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.9103641456582633,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.9937694704049844,
+     "T4": 0.4981273408239701,
+     "T5": 0.9131944444444445,
+     "T5A": 0.963768115942029,
+     "score": 0.8288638503329157,
+     "strict score": 0.827059465189345,
+     "unsupported rate": 0.006570302233902759,
+     "citation support": 0.9934296977660972,
+     "unsupported T2": 0.008746355685131196,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.08,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.8455026455026455,
+     "answer correct T2": 0.9187675070028011,
+     "answer correct T3": 0.9968847352024922,
+     "answer correct T4": 0.5655430711610487,
+     "evidence recall": 0.8925925925925926,
+     "evidence recall T2": 0.9439775910364145,
+     "evidence recall T3": 0.9984423676012462,
+     "evidence recall T4": 0.6966292134831461,
+     "evidence precision": 0.9326561324303987,
+     "wrong-citation rate": 0.07250996015936255,
+     "invalid-call rate": 0.001876172607879925,
+     "over-abstention": 0.06243386243386243,
+     "false-answer rate": 0.08680555555555555,
+     "mean steps": 3.4582319545823195,
+     "mean tokens": 6249.660178426602,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 1.0188951063775098,
+     "ci95": [
+      0.9833617661675799,
+      1.052972003182999
+     ],
+     "differs": false
+    },
+    "diff": {
+     "T2": {
+      "point": 0.01400560224089642,
+      "ci95": [
+       -0.033604210711768744,
+       0.06429669440591765
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": 0.06862745098039215,
+      "ci95": [
+       -0.012666447476574043,
+       0.1611431623931622
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": -0.015576323987538943,
+      "ci95": [
+       -0.06947601010101002,
+       0.011019536947010206
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": 0.07116104868913847,
+      "ci95": [
+       -0.04104166666666666,
+       0.1804356175459872
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": -0.006944444444444531,
+      "ci95": [
+       -0.0633373015873016,
+       0.0571553884711779
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": -0.050724637681159535,
+      "ci95": [
+       -0.15094339622641506,
+       0.007756552233296518
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": -0.0024853251917117403,
+      "ci95": [
+       -0.01563391691691063,
+       0.005772292595199005
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": 0.020000000000000018,
+      "ci95": [
+       -0.007162689669976939,
+       0.05769628099173553
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A1",
+    "model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "reference_model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "subset": "2000",
+     "rank": null,
+     "full": false,
+     "lr": 0.0002
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "train": 0.6366666666666666,
+     "eval": 1.5729999999999997,
+     "t1": 0.20466666666666666
+    }
+   },
+   "A1-Falcon-H1-1.5B-Instruct-n4000": {
+    "point": {
+     "T2": 0.9131652661064427,
+     "T2 para": 0.06862745098039216,
+     "T3": 0.9906542056074766,
+     "T4": 0.5093632958801498,
+     "T5": 0.9618055555555555,
+     "T5A": 0.9420289855072465,
+     "score": 0.8437470807874061,
+     "strict score": 0.8402748585651839,
+     "unsupported rate": 0.006648936170212766,
+     "citation support": 0.9933510638297872,
+     "unsupported T2": 0.011527377521613832,
+     "unsupported T3": 0.003115264797507788,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.0,
+     "T1": 0.8966666666666667,
+     "answer correct": 0.8518518518518519,
+     "answer correct T2": 0.927170868347339,
+     "answer correct T3": 0.9968847352024922,
+     "answer correct T4": 0.5767790262172284,
+     "evidence recall": 0.8920634920634921,
+     "evidence recall T2": 0.938375350140056,
+     "evidence recall T3": 0.9968847352024922,
+     "evidence recall T4": 0.704119850187266,
+     "evidence precision": 0.9379671150971599,
+     "wrong-citation rate": 0.056006493506493504,
+     "invalid-call rate": 0.005456702253855279,
+     "over-abstention": 0.056084656084656084,
+     "false-answer rate": 0.03819444444444445,
+     "mean steps": 3.4184914841849148,
+     "mean tokens": 6087.505271695053,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.9103641456582633,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.9937694704049844,
+     "T4": 0.4981273408239701,
+     "T5": 0.9131944444444445,
+     "T5A": 0.963768115942029,
+     "score": 0.8288638503329157,
+     "strict score": 0.827059465189345,
+     "unsupported rate": 0.006570302233902759,
+     "citation support": 0.9934296977660972,
+     "unsupported T2": 0.008746355685131196,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.08,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.8455026455026455,
+     "answer correct T2": 0.9187675070028011,
+     "answer correct T3": 0.9968847352024922,
+     "answer correct T4": 0.5655430711610487,
+     "evidence recall": 0.8925925925925926,
+     "evidence recall T2": 0.9439775910364145,
+     "evidence recall T3": 0.9984423676012462,
+     "evidence recall T4": 0.6966292134831461,
+     "evidence precision": 0.9326561324303987,
+     "wrong-citation rate": 0.07250996015936255,
+     "invalid-call rate": 0.001876172607879925,
+     "over-abstention": 0.06243386243386243,
+     "false-answer rate": 0.08680555555555555,
+     "mean steps": 3.4582319545823195,
+     "mean tokens": 6249.660178426602,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 1.0179561823676018,
+     "ci95": [
+      0.976010861005851,
+      1.057905783964213
+     ],
+     "differs": false
+    },
+    "diff": {
+     "T2": {
+      "point": 0.0028011204481793728,
+      "ci95": [
+       -0.036371976647206004,
+       0.05357142857142849
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": 0.03431372549019608,
+      "ci95": [
+       0.0,
+       0.09346524532710276
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": -0.0031152647975077885,
+      "ci95": [
+       -0.03509548206800185,
+       0.015751156105486767
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": 0.011235955056179747,
+      "ci95": [
+       -0.12445833333333328,
+       0.1500031806615776
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.04861111111111094,
+      "ci95": [
+       -0.013186090225563898,
+       0.11505275697753575
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": -0.021739130434782594,
+      "ci95": [
+       -0.08695652173913049,
+       0.03333333333333344
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": -7.863393631002413e-05,
+      "ci95": [
+       -0.01303814787683251,
+       0.012988715788845105
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": 0.008333333333333415,
+      "ci95": [
+       -0.01597869834102283,
+       0.03503154283609229
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A1",
+    "model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "reference_model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "subset": "4000",
+     "rank": null,
+     "full": false,
+     "lr": 0.0002
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "train": 1.136,
+     "eval": 1.453,
+     "t1": 0.18899999999999997
+    }
+   },
+   "A1-MobileLLM-R1-140M-n2000": {
+    "point": {
+     "T2": 0.6134453781512605,
+     "T2 para": 0.10294117647058823,
+     "T3": 0.7757009345794392,
+     "T4": 0.0898876404494382,
+     "T5": 0.5729166666666666,
+     "T5A": 0.5434782608695652,
+     "score": 0.5129876549617012,
+     "strict score": 0.5104727276512131,
+     "unsupported rate": 0.11668484187568157,
+     "citation support": 0.8833151581243184,
+     "unsupported T2": 0.05387205387205387,
+     "unsupported T3": 0.05750798722044728,
+     "unsupported T4": 0.3333333333333333,
+     "unsupported T5": 0.0782608695652174,
+     "T1": 0.91,
+     "answer correct": 0.5492063492063493,
+     "answer correct T2": 0.6414565826330533,
+     "answer correct T3": 0.8255451713395638,
+     "answer correct T4": 0.09363295880149813,
+     "evidence recall": 0.7365079365079366,
+     "evidence recall T2": 0.7366946778711485,
+     "evidence recall T3": 0.9127725856697819,
+     "evidence recall T4": 0.5243445692883895,
+     "evidence precision": 0.8258520365752285,
+     "wrong-citation rate": 0.22915042868277474,
+     "invalid-call rate": 0.036635284486287355,
+     "over-abstention": 0.12486772486772486,
+     "false-answer rate": 0.3993055555555556,
+     "mean steps": 3.9626926196269263,
+     "mean tokens": 7006.254663422546,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.7591036414565826,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.8193146417445484,
+     "T4": 0.12359550561797752,
+     "T5": 0.7465277777777778,
+     "T5A": 0.8623188405797101,
+     "score": 0.6121353916492216,
+     "strict score": 0.611267336093666,
+     "unsupported rate": 0.11086226203807391,
+     "citation support": 0.8891377379619261,
+     "unsupported T2": 0.041666666666666664,
+     "unsupported T3": 0.048859934853420196,
+     "unsupported T4": 0.35359116022099446,
+     "unsupported T5": 0.08695652173913043,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.6253968253968254,
+     "answer correct T2": 0.773109243697479,
+     "answer correct T3": 0.8722741433021807,
+     "answer correct T4": 0.13108614232209737,
+     "evidence recall": 0.7751322751322751,
+     "evidence recall T2": 0.8879551820728291,
+     "evidence recall T3": 0.8956386292834891,
+     "evidence recall T4": 0.4794007490636704,
+     "evidence precision": 0.8479567307692307,
+     "wrong-citation rate": 0.19558359621451105,
+     "invalid-call rate": 0.058616404308202155,
+     "over-abstention": 0.07195767195767196,
+     "false-answer rate": 0.23958333333333334,
+     "mean steps": 3.9156528791565286,
+     "mean tokens": 6704.096512570965,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 0.8380297266910257,
+     "ci95": [
+      0.7214760454622986,
+      0.9621093016598998
+     ],
+     "differs": true
+    },
+    "diff": {
+     "T2": {
+      "point": -0.14565826330532206,
+      "ci95": [
+       -0.2777777777777778,
+       -0.06249576558265585
+      ],
+      "differs": true
+     },
+     "T2 para": {
+      "point": 0.06862745098039215,
+      "ci95": [
+       -0.016673728813559306,
+       0.18255952380952373
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": -0.04361370716510915,
+      "ci95": [
+       -0.152177036481759,
+       0.06364119922630555
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": -0.033707865168539325,
+      "ci95": [
+       -0.09090909090909088,
+       0.0031761442441053897
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": -0.17361111111111116,
+      "ci95": [
+       -0.40409564393939384,
+       0.019841118727257145
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": -0.3188405797101449,
+      "ci95": [
+       -0.6969873150105709,
+       0.029736346516006776
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": -0.0058225798376077,
+      "ci95": [
+       -0.06899961810851286,
+       0.06521858604092896
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": 0.021666666666666723,
+      "ci95": [
+       -0.05128787878787871,
+       0.09723921911421901
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A1",
+    "model": "facebook/MobileLLM-R1-140M",
+    "reference_model": "facebook/MobileLLM-R1-140M",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "subset": "2000",
+     "rank": null,
+     "full": false,
+     "lr": 0.0002
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "train": 0.19699999999999998,
+     "eval": 0.39766666666666667,
+     "t1": 0.041666666666666664
+    }
+   },
+   "A1-MobileLLM-R1-140M-n4000": {
+    "point": {
+     "T2": 0.7198879551820728,
+     "T2 para": 0.0784313725490196,
+     "T3": 0.7570093457943925,
+     "T4": 0.11235955056179775,
+     "T5": 0.5694444444444444,
+     "T5A": 0.5144927536231885,
+     "score": 0.5396753239956769,
+     "strict score": 0.5330664304382539,
+     "unsupported rate": 0.127,
+     "citation support": 0.873,
+     "unsupported T2": 0.06666666666666667,
+     "unsupported T3": 0.035483870967741936,
+     "unsupported T4": 0.34375,
+     "unsupported T5": 0.1322314049586777,
+     "T1": 0.92,
+     "answer correct": 0.5989417989417989,
+     "answer correct T2": 0.7591036414565826,
+     "answer correct T3": 0.8099688473520249,
+     "answer correct T4": 0.13108614232209737,
+     "evidence recall": 0.8021164021164021,
+     "evidence recall T2": 0.8683473389355743,
+     "evidence recall T3": 0.9003115264797508,
+     "evidence recall T4": 0.5955056179775281,
+     "evidence precision": 0.8285930982176717,
+     "wrong-citation rate": 0.21040723981900453,
+     "invalid-call rate": 0.06297941057731127,
+     "over-abstention": 0.03597883597883598,
+     "false-answer rate": 0.4201388888888889,
+     "mean steps": 4.0178426601784265,
+     "mean tokens": 6922.159772911597,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.7591036414565826,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.8193146417445484,
+     "T4": 0.12359550561797752,
+     "T5": 0.7465277777777778,
+     "T5A": 0.8623188405797101,
+     "score": 0.6121353916492216,
+     "strict score": 0.611267336093666,
+     "unsupported rate": 0.11086226203807391,
+     "citation support": 0.8891377379619261,
+     "unsupported T2": 0.041666666666666664,
+     "unsupported T3": 0.048859934853420196,
+     "unsupported T4": 0.35359116022099446,
+     "unsupported T5": 0.08695652173913043,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.6253968253968254,
+     "answer correct T2": 0.773109243697479,
+     "answer correct T3": 0.8722741433021807,
+     "answer correct T4": 0.13108614232209737,
+     "evidence recall": 0.7751322751322751,
+     "evidence recall T2": 0.8879551820728291,
+     "evidence recall T3": 0.8956386292834891,
+     "evidence recall T4": 0.4794007490636704,
+     "evidence precision": 0.8479567307692307,
+     "wrong-citation rate": 0.19558359621451105,
+     "invalid-call rate": 0.058616404308202155,
+     "over-abstention": 0.07195767195767196,
+     "false-answer rate": 0.23958333333333334,
+     "mean steps": 3.9156528791565286,
+     "mean tokens": 6704.096512570965,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 0.8816273840035257,
+     "ci95": [
+      0.7882784524850318,
+      0.9703464272303779
+     ],
+     "differs": true
+    },
+    "diff": {
+     "T2": {
+      "point": -0.039215686274509776,
+      "ci95": [
+       -0.1256856376946076,
+       0.027027027027026976
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": 0.044117647058823525,
+      "ci95": [
+       -0.04168133802816899,
+       0.14494071146245052
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": -0.06230529595015588,
+      "ci95": [
+       -0.16666666666666674,
+       0.0339129164231443
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": -0.011235955056179775,
+      "ci95": [
+       -0.06173557278208438,
+       0.025641025641025633
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": -0.17708333333333337,
+      "ci95": [
+       -0.39191602316602314,
+       0.0
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": -0.3478260869565216,
+      "ci95": [
+       -0.6668269230769228,
+       0.0
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": -0.01613773796192608,
+      "ci95": [
+       -0.05561984481344639,
+       0.021148878579180637
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": 0.03166666666666673,
+      "ci95": [
+       -0.007043502147637587,
+       0.07716304881039991
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A1",
+    "model": "facebook/MobileLLM-R1-140M",
+    "reference_model": "facebook/MobileLLM-R1-140M",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "subset": "4000",
+     "rank": null,
+     "full": false,
+     "lr": 0.0002
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "train": 0.318,
+     "eval": 0.35966666666666663,
+     "t1": 0.03466666666666667
+    }
+   },
+   "A1-Qwen2.5-3B-Instruct-n2000": {
+    "point": {
+     "T2": 0.9131652661064427,
+     "T2 para": 0.12745098039215685,
+     "T3": 0.9937694704049844,
+     "T4": 0.5805243445692884,
+     "T5": 0.8298611111111112,
+     "T5A": 0.8623188405797101,
+     "score": 0.8293300480479566,
+     "strict score": 0.8258787911494536,
+     "unsupported rate": 0.005063291139240506,
+     "citation support": 0.9949367088607595,
+     "unsupported T2": 0.0028653295128939827,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.0625,
+     "T1": 0.9016666666666667,
+     "answer correct": 0.8698412698412699,
+     "answer correct T2": 0.9187675070028011,
+     "answer correct T3": 0.9937694704049844,
+     "answer correct T4": 0.6554307116104869,
+     "evidence recall": 0.9068783068783068,
+     "evidence recall T2": 0.9551820728291317,
+     "evidence recall T3": 1.0,
+     "evidence recall T4": 0.7303370786516854,
+     "evidence precision": 0.8947465778764334,
+     "wrong-citation rate": 0.15434314429289303,
+     "invalid-call rate": 0.0014846235418875928,
+     "over-abstention": 0.0455026455026455,
+     "false-answer rate": 0.16666666666666666,
+     "mean steps": 3.824006488240065,
+     "mean tokens": 6316.025141930251,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.9215686274509804,
+     "T2 para": 0.0392156862745098,
+     "T3": 1.0,
+     "T4": 0.5617977528089888,
+     "T5": 0.9548611111111112,
+     "T5A": 0.9710144927536232,
+     "score": 0.8595568728427702,
+     "strict score": 0.8586888172872146,
+     "unsupported rate": 0.005333333333333333,
+     "citation support": 0.9946666666666667,
+     "unsupported T2": 0.011560693641618497,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.0,
+     "T1": 0.8816666666666667,
+     "answer correct": 0.8719576719576719,
+     "answer correct T2": 0.9327731092436975,
+     "answer correct T3": 1.0,
+     "answer correct T4": 0.6367041198501873,
+     "evidence recall": 0.8878306878306879,
+     "evidence recall T2": 0.9523809523809523,
+     "evidence recall T3": 1.0,
+     "evidence recall T4": 0.6666666666666666,
+     "evidence precision": 0.9234848484848485,
+     "wrong-citation rate": 0.102861562258314,
+     "invalid-call rate": 0.0040937002501705705,
+     "over-abstention": 0.06772486772486773,
+     "false-answer rate": 0.04513888888888889,
+     "mean steps": 3.5660989456609893,
+     "mean tokens": 5493.629359286294,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 0.9648344097408635,
+     "ci95": [
+      0.9047456251340056,
+      1.0367621695511897
+     ],
+     "differs": false
+    },
+    "diff": {
+     "T2": {
+      "point": -0.008403361344537785,
+      "ci95": [
+       -0.042553191489361764,
+       0.023076923076923
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": 0.08823529411764705,
+      "ci95": [
+       0.022206235011990434,
+       0.17076028963414616
+      ],
+      "differs": true
+     },
+     "T3": {
+      "point": -0.006230529595015577,
+      "ci95": [
+       -0.039215686274509776,
+       0.0
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": 0.01872659176029956,
+      "ci95": [
+       -0.08695652173913038,
+       0.1285829493087557
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": -0.125,
+      "ci95": [
+       -0.24806347263507605,
+       0.02250535045478842
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": -0.10869565217391308,
+      "ci95": [
+       -0.22227272727272718,
+       -0.01360544217687087
+      ],
+      "differs": true
+     },
+     "citation support": {
+      "point": 0.00027004219409276775,
+      "ci95": [
+       -0.014873727065676103,
+       0.0133669547884365
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": 0.020000000000000018,
+      "ci95": [
+       0.002836578915735072,
+       0.04618523599347889
+      ],
+      "differs": true
+     }
+    },
+    "arm": "A1",
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "reference_model": "Qwen/Qwen2.5-3B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "subset": "2000",
+     "rank": null,
+     "full": false,
+     "lr": 0.0001
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "train": 0.539,
+     "eval": 0.6936666666666667,
+     "t1": 0.08433333333333333
+    }
+   },
+   "A1-Qwen2.5-3B-Instruct-n4000": {
+    "point": {
+     "T2": 0.9355742296918768,
+     "T2 para": 0.024509803921568627,
+     "T3": 0.9968847352024922,
+     "T4": 0.5093632958801498,
+     "T5": 0.9513888888888888,
+     "T5A": 0.9420289855072465,
+     "score": 0.8483027874158519,
+     "strict score": 0.8483027874158519,
+     "unsupported rate": 0.002702702702702703,
+     "citation support": 0.9972972972972973,
+     "unsupported T2": 0.0029411764705882353,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.08333333333333333,
+     "T1": 0.8766666666666667,
+     "answer correct": 0.8624338624338624,
+     "answer correct T2": 0.938375350140056,
+     "answer correct T3": 0.9968847352024922,
+     "answer correct T4": 0.599250936329588,
+     "evidence recall": 0.8740740740740741,
+     "evidence recall T2": 0.9467787114845938,
+     "evidence recall T3": 1.0,
+     "evidence recall T4": 0.6254681647940075,
+     "evidence precision": 0.926204238921002,
+     "wrong-citation rate": 0.09897879025923016,
+     "invalid-call rate": 0.0037980339588918675,
+     "over-abstention": 0.07195767195767196,
+     "false-answer rate": 0.041666666666666664,
+     "mean steps": 3.630170316301703,
+     "mean tokens": 5678.993511759935,
+     "search bypass": 0.0010582010582010583
+    },
+    "reference": {
+     "T2": 0.9215686274509804,
+     "T2 para": 0.0392156862745098,
+     "T3": 1.0,
+     "T4": 0.5617977528089888,
+     "T5": 0.9548611111111112,
+     "T5A": 0.9710144927536232,
+     "score": 0.8595568728427702,
+     "strict score": 0.8586888172872146,
+     "unsupported rate": 0.005333333333333333,
+     "citation support": 0.9946666666666667,
+     "unsupported T2": 0.011560693641618497,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.0,
+     "T1": 0.8816666666666667,
+     "answer correct": 0.8719576719576719,
+     "answer correct T2": 0.9327731092436975,
+     "answer correct T3": 1.0,
+     "answer correct T4": 0.6367041198501873,
+     "evidence recall": 0.8878306878306879,
+     "evidence recall T2": 0.9523809523809523,
+     "evidence recall T3": 1.0,
+     "evidence recall T4": 0.6666666666666666,
+     "evidence precision": 0.9234848484848485,
+     "wrong-citation rate": 0.102861562258314,
+     "invalid-call rate": 0.0040937002501705705,
+     "over-abstention": 0.06772486772486773,
+     "false-answer rate": 0.04513888888888889,
+     "mean steps": 3.5660989456609893,
+     "mean tokens": 5493.629359286294,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 0.9869071078569842,
+     "ci95": [
+      0.9384050740815606,
+      1.0278794472557709
+     ],
+     "differs": false
+    },
+    "diff": {
+     "T2": {
+      "point": 0.014005602240896309,
+      "ci95": [
+       -0.04487612612612618,
+       0.06551290329192783
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": -0.014705882352941176,
+      "ci95": [
+       -0.08132711621233854,
+       0.03773942252715836
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": -0.0031152647975077885,
+      "ci95": [
+       -0.019230769230769273,
+       0.0
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": -0.05243445692883897,
+      "ci95": [
+       -0.17624613174182144,
+       0.0456699732325617
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": -0.003472222222222321,
+      "ci95": [
+       -0.06131650669510599,
+       0.043010752688172005
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": -0.02898550724637672,
+      "ci95": [
+       -0.10526315789473684,
+       0.03252032520325188
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": 0.002630630630630626,
+      "ci95": [
+       -0.011032477287371225,
+       0.016534112521179766
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": -0.0050000000000000044,
+      "ci95": [
+       -0.034723731884058064,
+       0.015344472461599644
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A1",
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "reference_model": "Qwen/Qwen2.5-3B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "subset": "4000",
+     "rank": null,
+     "full": false,
+     "lr": 0.0001
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "train": 0.863,
+     "eval": 0.6456666666666667,
+     "t1": 0.06866666666666667
+    }
+   },
+   "A2-Falcon-H1-1.5B-Base": {
+    "point": {
+     "T2": 0.9047619047619048,
+     "T2 para": 0.004901960784313725,
+     "T3": 0.9657320872274143,
+     "T4": 0.3782771535580524,
+     "T5": 0.8888888888888888,
+     "T5A": 0.9855072463768116,
+     "score": 0.7844150086090651,
+     "strict score": 0.7844150086090651,
+     "unsupported rate": 0.00651890482398957,
+     "citation support": 0.9934810951760105,
+     "unsupported T2": 0.0029239766081871343,
+     "unsupported T3": 0.012461059190031152,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.0,
+     "T1": 0.855,
+     "answer correct": 0.7925925925925926,
+     "answer correct T2": 0.907563025210084,
+     "answer correct T3": 0.9688473520249221,
+     "answer correct T4": 0.42696629213483145,
+     "evidence recall": 0.8449735449735449,
+     "evidence recall T2": 0.9523809523809523,
+     "evidence recall T3": 0.9984423676012462,
+     "evidence recall T4": 0.5168539325842697,
+     "evidence precision": 0.9303874092009685,
+     "wrong-citation rate": 0.10120481927710843,
+     "invalid-call rate": 0.004118993135011442,
+     "over-abstention": 0.12169312169312169,
+     "false-answer rate": 0.1111111111111111,
+     "mean steps": 3.5442011354420115,
+     "mean tokens": 6636.899432278994,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.9103641456582633,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.9937694704049844,
+     "T4": 0.4981273408239701,
+     "T5": 0.9131944444444445,
+     "T5A": 0.963768115942029,
+     "score": 0.8288638503329157,
+     "strict score": 0.827059465189345,
+     "unsupported rate": 0.006570302233902759,
+     "citation support": 0.9934296977660972,
+     "unsupported T2": 0.008746355685131196,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.08,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.8455026455026455,
+     "answer correct T2": 0.9187675070028011,
+     "answer correct T3": 0.9968847352024922,
+     "answer correct T4": 0.5655430711610487,
+     "evidence recall": 0.8925925925925926,
+     "evidence recall T2": 0.9439775910364145,
+     "evidence recall T3": 0.9984423676012462,
+     "evidence recall T4": 0.6966292134831461,
+     "evidence precision": 0.9326561324303987,
+     "wrong-citation rate": 0.07250996015936255,
+     "invalid-call rate": 0.001876172607879925,
+     "over-abstention": 0.06243386243386243,
+     "false-answer rate": 0.08680555555555555,
+     "mean steps": 3.4582319545823195,
+     "mean tokens": 6249.660178426602,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 0.9463737721146874,
+     "ci95": [
+      0.901053693606921,
+      0.996731900778828
+     ],
+     "differs": true
+    },
+    "diff": {
+     "T2": {
+      "point": -0.0056022408963585235,
+      "ci95": [
+       -0.04315531475748197,
+       0.02942647058823522
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": -0.029411764705882356,
+      "ci95": [
+       -0.1111111111111111,
+       0.0
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": -0.028037383177570097,
+      "ci95": [
+       -0.06668776371308012,
+       0.0
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": -0.11985018726591767,
+      "ci95": [
+       -0.22974045474045476,
+       -0.011753074111000355
+      ],
+      "differs": true
+     },
+     "T5": {
+      "point": -0.02430555555555569,
+      "ci95": [
+       -0.08081686429512512,
+       0.040543287189628664
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": 0.021739130434782594,
+      "ci95": [
+       -0.026143790849673224,
+       0.09523809523809523
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": 5.139740991322306e-05,
+      "ci95": [
+       -0.015695384284534934,
+       0.020622262112578654
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": -0.033333333333333326,
+      "ci95": [
+       -0.07792804896253173,
+       -0.004255319148936176
+      ],
+      "differs": true
+     }
+    },
+    "arm": "A2",
+    "model": "tiiuae/Falcon-H1-1.5B-Base",
+    "reference_model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "subset": "8000",
+     "rank": null,
+     "full": false,
+     "lr": 0.0005
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "train": 2.1966666666666668,
+     "eval": 1.6646666666666665,
+     "t1": 0.213
+    }
+   },
+   "A2-MobileLLM-R1-140M-base": {
+    "point": {
+     "T2": 0.8235294117647058,
+     "T2 para": 0.0,
+     "T3": 0.9252336448598131,
+     "T4": 0.20599250936329586,
+     "T5": 0.7256944444444445,
+     "T5A": 0.8695652173913043,
+     "score": 0.6701125026080649,
+     "strict score": 0.6701125026080649,
+     "unsupported rate": 0.041128084606345476,
+     "citation support": 0.9588719153936546,
+     "unsupported T2": 0.02881844380403458,
+     "unsupported T3": 0.00625,
+     "unsupported T4": 0.14953271028037382,
+     "unsupported T5": 0.09090909090909091,
+     "T1": 0.87,
+     "answer correct": 0.7248677248677249,
+     "answer correct T2": 0.8543417366946778,
+     "answer correct T3": 0.9657320872274143,
+     "answer correct T4": 0.26217228464419473,
+     "evidence recall": 0.8037037037037037,
+     "evidence recall T2": 0.8907563025210085,
+     "evidence recall T3": 0.9704049844236761,
+     "evidence recall T4": 0.4868913857677903,
+     "evidence precision": 0.8833528722157092,
+     "wrong-citation rate": 0.11633663366336634,
+     "invalid-call rate": 0.04936341299977664,
+     "over-abstention": 0.07195767195767196,
+     "false-answer rate": 0.2673611111111111,
+     "mean steps": 3.6309813463098135,
+     "mean tokens": 5718.089213300892,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.7591036414565826,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.8193146417445484,
+     "T4": 0.12359550561797752,
+     "T5": 0.7465277777777778,
+     "T5A": 0.8623188405797101,
+     "score": 0.6121353916492216,
+     "strict score": 0.611267336093666,
+     "unsupported rate": 0.11086226203807391,
+     "citation support": 0.8891377379619261,
+     "unsupported T2": 0.041666666666666664,
+     "unsupported T3": 0.048859934853420196,
+     "unsupported T4": 0.35359116022099446,
+     "unsupported T5": 0.08695652173913043,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.6253968253968254,
+     "answer correct T2": 0.773109243697479,
+     "answer correct T3": 0.8722741433021807,
+     "answer correct T4": 0.13108614232209737,
+     "evidence recall": 0.7751322751322751,
+     "evidence recall T2": 0.8879551820728291,
+     "evidence recall T3": 0.8956386292834891,
+     "evidence recall T4": 0.4794007490636704,
+     "evidence precision": 0.8479567307692307,
+     "wrong-citation rate": 0.19558359621451105,
+     "invalid-call rate": 0.058616404308202155,
+     "over-abstention": 0.07195767195767196,
+     "false-answer rate": 0.23958333333333334,
+     "mean steps": 3.9156528791565286,
+     "mean tokens": 6704.096512570965,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 1.094712888275649,
+     "ci95": [
+      1.0077165986089844,
+      1.2023386082005203
+     ],
+     "differs": true
+    },
+    "diff": {
+     "T2": {
+      "point": 0.06442577030812324,
+      "ci95": [
+       0.0037818343004514363,
+       0.12768590688856102
+      ],
+      "differs": true
+     },
+     "T2 para": {
+      "point": -0.03431372549019608,
+      "ci95": [
+       -0.09093104962670176,
+       0.0
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": 0.1059190031152647,
+      "ci95": [
+       -0.00576473859844273,
+       0.2240572801612214
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": 0.08239700374531833,
+      "ci95": [
+       -0.01923449612403099,
+       0.16669389978213495
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": -0.02083333333333326,
+      "ci95": [
+       -0.12859788359788354,
+       0.11111111111111105
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": 0.007246376811594235,
+      "ci95": [
+       -0.18335526315789472,
+       0.2153306159420287
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": 0.0697341774317285,
+      "ci95": [
+       0.014601103805472934,
+       0.15039413219085454
+      ],
+      "differs": true
+     },
+     "T1": {
+      "point": -0.018333333333333313,
+      "ci95": [
+       -0.05966024215468254,
+       0.022700576241134755
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A2",
+    "model": "facebook/MobileLLM-R1-140M-base",
+    "reference_model": "facebook/MobileLLM-R1-140M",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "subset": "8000",
+     "rank": null,
+     "full": false,
+     "lr": 0.0001
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "train": 0.6773333333333333,
+     "eval": 0.29033333333333333,
+     "t1": 0.035666666666666666
+    }
+   },
+   "A3-bm25-Falcon-H1-1.5B-Instruct": {
+    "point": {
+     "T2": 0.8739495798319328,
+     "T2 para": 0.004901960784313725,
+     "T3": 0.9595015576323987,
+     "T4": 0.4868913857677903,
+     "T5": 0.9131944444444445,
+     "T5A": 0.9855072463768116,
+     "score": 0.8083842419191416,
+     "strict score": 0.8066481308080304,
+     "unsupported rate": 0.010666666666666666,
+     "citation support": 0.9893333333333333,
+     "unsupported T2": 0.018072289156626505,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.013888888888888888,
+     "unsupported T5": 0.04,
+     "T1": NaN,
+     "answer correct": 0.8211640211640212,
+     "answer correct T2": 0.8795518207282913,
+     "answer correct T3": 0.9657320872274143,
+     "answer correct T4": 0.5692883895131086,
+     "evidence recall": 0.8597883597883598,
+     "evidence recall T2": 0.8991596638655462,
+     "evidence recall T3": 0.9828660436137072,
+     "evidence recall T4": 0.6591760299625468,
+     "evidence precision": 0.9150439098892706,
+     "wrong-citation rate": 0.08737864077669903,
+     "invalid-call rate": 0.0023540489642184556,
+     "over-abstention": 0.0761904761904762,
+     "false-answer rate": 0.08680555555555555,
+     "mean steps": 3.4452554744525545,
+     "mean tokens": 6197.693430656935,
+     "search bypass": 0.0010582010582010583
+    },
+    "reference": {
+     "T2": 0.9103641456582633,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.9937694704049844,
+     "T4": 0.4981273408239701,
+     "T5": 0.9131944444444445,
+     "T5A": 0.963768115942029,
+     "score": 0.8288638503329157,
+     "strict score": 0.827059465189345,
+     "unsupported rate": 0.006570302233902759,
+     "citation support": 0.9934296977660972,
+     "unsupported T2": 0.008746355685131196,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.08,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.8455026455026455,
+     "answer correct T2": 0.9187675070028011,
+     "answer correct T3": 0.9968847352024922,
+     "answer correct T4": 0.5655430711610487,
+     "evidence recall": 0.8925925925925926,
+     "evidence recall T2": 0.9439775910364145,
+     "evidence recall T3": 0.9984423676012462,
+     "evidence recall T4": 0.6966292134831461,
+     "evidence precision": 0.9326561324303987,
+     "wrong-citation rate": 0.07250996015936255,
+     "invalid-call rate": 0.001876172607879925,
+     "over-abstention": 0.06243386243386243,
+     "false-answer rate": 0.08680555555555555,
+     "mean steps": 3.4582319545823195,
+     "mean tokens": 6249.660178426602,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 0.9752919512588849,
+     "ci95": [
+      0.9415779689930736,
+      1.0159440502700152
+     ],
+     "differs": false
+    },
+    "diff": {
+     "T2": {
+      "point": -0.036414565826330514,
+      "ci95": [
+       -0.07563343519225878,
+       0.010206149997843552
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": -0.029411764705882356,
+      "ci95": [
+       -0.11544117647058814,
+       0.0
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": -0.034267912772585674,
+      "ci95": [
+       -0.07595046019982069,
+       0.010264550264550292
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": -0.011235955056179803,
+      "ci95": [
+       -0.0729319852941177,
+       0.03820112179487179
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.0,
+      "ci95": [
+       -0.024824018206838126,
+       0.03864734299516903
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": 0.021739130434782594,
+      "ci95": [
+       0.0,
+       0.07317073170731703
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": -0.004096364432763955,
+      "ci95": [
+       -0.014866734105397844,
+       0.01392782422950439
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A3-bm25",
+    "model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "reference_model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "corpus": "v0",
+     "search": "bm25",
+     "step_limit": 8,
+     "page_chars": 4000,
+     "constrained": false
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "eval": 1.531666666666667
+    }
+   },
+   "A3-bm25-Falcon-H1-3B-Instruct": {
+    "point": {
+     "T2": 0.9047619047619048,
+     "T2 para": 0.0196078431372549,
+     "T3": 0.9158878504672897,
+     "T4": 0.5955056179775281,
+     "T5": 0.9826388888888888,
+     "T5A": 0.9927536231884058,
+     "score": 0.8496985655239029,
+     "strict score": 0.8480516937689703,
+     "unsupported rate": 0.006896551724137931,
+     "citation support": 0.993103448275862,
+     "unsupported T2": 0.00909090909090909,
+     "unsupported T3": 0.006230529595015576,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.0,
+     "T1": NaN,
+     "answer correct": 0.8539682539682539,
+     "answer correct T2": 0.9131652661064426,
+     "answer correct T3": 0.9501557632398754,
+     "answer correct T4": 0.6591760299625468,
+     "evidence recall": 0.870899470899471,
+     "evidence recall T2": 0.9047619047619048,
+     "evidence recall T3": 0.9501557632398754,
+     "evidence recall T4": 0.7303370786516854,
+     "evidence precision": 0.9462984273110855,
+     "wrong-citation rate": 0.054484492875104776,
+     "invalid-call rate": 0.002890173410404624,
+     "over-abstention": 0.07936507936507936,
+     "false-answer rate": 0.017361111111111112,
+     "mean steps": 3.367396593673966,
+     "mean tokens": 5973.85806974858,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.938375350140056,
+     "T2 para": 0.053921568627450976,
+     "T3": 0.9719626168224299,
+     "T4": 0.6067415730337079,
+     "T5": 0.9791666666666666,
+     "T5A": 0.9927536231884058,
+     "score": 0.8740615516657151,
+     "strict score": 0.8732827354663382,
+     "unsupported rate": 0.0026845637583892616,
+     "citation support": 0.9973154362416108,
+     "unsupported T2": 0.005780346820809248,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.0,
+     "T1": 0.8933333333333333,
+     "answer correct": 0.8857142857142857,
+     "answer correct T2": 0.9495798319327731,
+     "answer correct T3": 0.9844236760124611,
+     "answer correct T4": 0.6816479400749064,
+     "evidence recall": 0.9031746031746032,
+     "evidence recall T2": 0.9495798319327731,
+     "evidence recall T3": 0.985981308411215,
+     "evidence recall T4": 0.7415730337078652,
+     "evidence precision": 0.9566517189835576,
+     "wrong-citation rate": 0.037037037037037035,
+     "invalid-call rate": 0.0026340996168582377,
+     "over-abstention": 0.056084656084656084,
+     "false-answer rate": 0.020833333333333332,
+     "mean steps": 3.386861313868613,
+     "mean tokens": 6015.847526358475,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 0.9721266927993993,
+     "ci95": [
+      0.9474080809519851,
+      0.997779575779664
+     ],
+     "differs": true
+    },
+    "diff": {
+     "T2": {
+      "point": -0.03361344537815125,
+      "ci95": [
+       -0.06584918251584909,
+       0.0
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": -0.034313725490196074,
+      "ci95": [
+       -0.08547619047619047,
+       0.010416666666666664
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": -0.05607476635514019,
+      "ci95": [
+       -0.10256944444444452,
+       0.0
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": -0.011235955056179803,
+      "ci95": [
+       -0.05702067669172938,
+       0.02732561877209896
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.00347222222222221,
+      "ci95": [
+       -0.016671940928270082,
+       0.025641025641025664
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": 0.0,
+      "ci95": [
+       -0.027225056689342407,
+       0.02777777777777779
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": -0.004211987965748731,
+      "ci95": [
+       -0.01692607785662743,
+       0.011179569034317592
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A3-bm25",
+    "model": "tiiuae/Falcon-H1-3B-Instruct",
+    "reference_model": "tiiuae/Falcon-H1-3B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "corpus": "v0",
+     "search": "bm25",
+     "step_limit": 8,
+     "page_chars": 4000,
+     "constrained": false
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "eval": 2.1443333333333334
+    }
+   },
+   "A3-bm25-MobileLLM-R1-140M": {
+    "point": {
+     "T2": 0.7563025210084033,
+     "T2 para": 0.00980392156862745,
+     "T3": 0.7663551401869159,
+     "T4": 0.11235955056179775,
+     "T5": 0.7430555555555555,
+     "T5A": 0.8695652173913043,
+     "score": 0.5945181918281681,
+     "strict score": 0.5936501362726125,
+     "unsupported rate": 0.14878892733564014,
+     "citation support": 0.8512110726643598,
+     "unsupported T2": 0.05396825396825397,
+     "unsupported T3": 0.049019607843137254,
+     "unsupported T4": 0.4915254237288136,
+     "unsupported T5": 0.14492753623188406,
+     "T1": NaN,
+     "answer correct": 0.6296296296296297,
+     "answer correct T2": 0.7927170868347339,
+     "answer correct T3": 0.8691588785046729,
+     "answer correct T4": 0.12359550561797752,
+     "evidence recall": 0.7153439153439154,
+     "evidence recall T2": 0.7759103641456583,
+     "evidence recall T3": 0.8660436137071651,
+     "evidence recall T4": 0.45318352059925093,
+     "evidence precision": 0.8130434782608695,
+     "wrong-citation rate": 0.1867007672634271,
+     "invalid-call rate": 0.07280606717226436,
+     "over-abstention": 0.10052910052910052,
+     "false-answer rate": 0.23958333333333334,
+     "mean steps": 3.742903487429035,
+     "mean tokens": 6057.692619626926,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.7591036414565826,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.8193146417445484,
+     "T4": 0.12359550561797752,
+     "T5": 0.7465277777777778,
+     "T5A": 0.8623188405797101,
+     "score": 0.6121353916492216,
+     "strict score": 0.611267336093666,
+     "unsupported rate": 0.11086226203807391,
+     "citation support": 0.8891377379619261,
+     "unsupported T2": 0.041666666666666664,
+     "unsupported T3": 0.048859934853420196,
+     "unsupported T4": 0.35359116022099446,
+     "unsupported T5": 0.08695652173913043,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.6253968253968254,
+     "answer correct T2": 0.773109243697479,
+     "answer correct T3": 0.8722741433021807,
+     "answer correct T4": 0.13108614232209737,
+     "evidence recall": 0.7751322751322751,
+     "evidence recall T2": 0.8879551820728291,
+     "evidence recall T3": 0.8956386292834891,
+     "evidence recall T4": 0.4794007490636704,
+     "evidence precision": 0.8479567307692307,
+     "wrong-citation rate": 0.19558359621451105,
+     "invalid-call rate": 0.058616404308202155,
+     "over-abstention": 0.07195767195767196,
+     "false-answer rate": 0.23958333333333334,
+     "mean steps": 3.9156528791565286,
+     "mean tokens": 6704.096512570965,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 0.9712200927092468,
+     "ci95": [
+      0.9137547977632569,
+      1.034200884349363
+     ],
+     "differs": false
+    },
+    "diff": {
+     "T2": {
+      "point": -0.0028011204481792618,
+      "ci95": [
+       -0.08036841630591633,
+       0.08774150566289134
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": -0.02450980392156863,
+      "ci95": [
+       -0.09363588483146067,
+       0.025649350649350606
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": -0.052959501557632516,
+      "ci95": [
+       -0.12728858350951375,
+       0.021867030965391596
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": -0.011235955056179775,
+      "ci95": [
+       -0.058565182829888714,
+       0.026319270398217746
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": -0.003472222222222321,
+      "ci95": [
+       -0.03306473829201101,
+       0.030310760667903346
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": 0.007246376811594235,
+      "ci95": [
+       -0.03625201288244757,
+       0.05715659340659335
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": -0.037926665297566275,
+      "ci95": [
+       -0.09693433543146657,
+       0.003774886531926887
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A3-bm25",
+    "model": "facebook/MobileLLM-R1-140M",
+    "reference_model": "facebook/MobileLLM-R1-140M",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "corpus": "v0",
+     "search": "bm25",
+     "step_limit": 8,
+     "page_chars": 4000,
+     "constrained": false
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "eval": 0.3
+    }
+   },
+   "A3-gold-Falcon-H1-1.5B-Instruct": {
+    "point": {
+     "T2": 0.9607843137254901,
+     "T2 para": 0.053921568627450976,
+     "T3": 0.9844236760124611,
+     "T4": 0.550561797752809,
+     "T5": 0.9131944444444445,
+     "T5A": 0.963768115942029,
+     "score": 0.8522410579838011,
+     "strict score": 0.8504366728402306,
+     "unsupported rate": 0.005161290322580645,
+     "citation support": 0.9948387096774194,
+     "unsupported T2": 0.0,
+     "unsupported T3": 0.006230529595015576,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.08,
+     "T1": NaN,
+     "answer correct": 0.870899470899471,
+     "answer correct T2": 0.9607843137254902,
+     "answer correct T3": 0.9968847352024922,
+     "answer correct T4": 0.599250936329588,
+     "evidence recall": 0.9259259259259259,
+     "evidence recall T2": 0.9915966386554622,
+     "evidence recall T3": 0.9937694704049844,
+     "evidence recall T4": 0.7565543071161048,
+     "evidence precision": 0.9528824833702882,
+     "wrong-citation rate": 0.05313243457573354,
+     "invalid-call rate": 0.0018704699555763386,
+     "over-abstention": 0.0455026455026455,
+     "false-answer rate": 0.08680555555555555,
+     "mean steps": 3.4687753446877534,
+     "mean tokens": 6272.548256285482,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.9103641456582633,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.9937694704049844,
+     "T4": 0.4981273408239701,
+     "T5": 0.9131944444444445,
+     "T5A": 0.963768115942029,
+     "score": 0.8288638503329157,
+     "strict score": 0.827059465189345,
+     "unsupported rate": 0.006570302233902759,
+     "citation support": 0.9934296977660972,
+     "unsupported T2": 0.008746355685131196,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.08,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.8455026455026455,
+     "answer correct T2": 0.9187675070028011,
+     "answer correct T3": 0.9968847352024922,
+     "answer correct T4": 0.5655430711610487,
+     "evidence recall": 0.8925925925925926,
+     "evidence recall T2": 0.9439775910364145,
+     "evidence recall T3": 0.9984423676012462,
+     "evidence recall T4": 0.6966292134831461,
+     "evidence precision": 0.9326561324303987,
+     "wrong-citation rate": 0.07250996015936255,
+     "invalid-call rate": 0.001876172607879925,
+     "over-abstention": 0.06243386243386243,
+     "false-answer rate": 0.08680555555555555,
+     "mean steps": 3.4582319545823195,
+     "mean tokens": 6249.660178426602,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 1.0282039174968192,
+     "ci95": [
+      1.0011643535017802,
+      1.0587571660365163
+     ],
+     "differs": true
+    },
+    "diff": {
+     "T2": {
+      "point": 0.05042016806722682,
+      "ci95": [
+       0.012654272151898805,
+       0.09525075987841938
+      ],
+      "differs": true
+     },
+     "T2 para": {
+      "point": 0.019607843137254895,
+      "ci95": [
+       0.0,
+       0.059769868496283476
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": -0.009345794392523366,
+      "ci95": [
+       -0.058613445378151156,
+       0.014495398286258378
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": 0.05243445692883891,
+      "ci95": [
+       -0.005763704686118499,
+       0.1301094101366544
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": 0.0014090119113221444,
+      "ci95": [
+       -0.008022298939414982,
+       0.012070835295792944
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A3-gold",
+    "model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "reference_model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "corpus": "v0",
+     "search": "gold",
+     "step_limit": 8,
+     "page_chars": 4000,
+     "constrained": false
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "eval": 1.654
+    }
+   },
+   "A3-gold-Falcon-H1-3B-Instruct": {
+    "point": {
+     "T2": 0.988795518207283,
+     "T2 para": 0.17647058823529413,
+     "T3": 1.0,
+     "T4": 0.6142322097378277,
+     "T5": 0.9791666666666666,
+     "T5A": 0.9927536231884058,
+     "score": 0.8955485986529442,
+     "strict score": 0.8938334528655524,
+     "unsupported rate": 0.0013227513227513227,
+     "citation support": 0.9986772486772487,
+     "unsupported T2": 0.0028011204481792717,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.0,
+     "T1": NaN,
+     "answer correct": 0.9037037037037037,
+     "answer correct T2": 0.988795518207283,
+     "answer correct T3": 1.0,
+     "answer correct T4": 0.6741573033707865,
+     "evidence recall": 0.9291005291005291,
+     "evidence recall T2": 1.0,
+     "evidence recall T3": 1.0,
+     "evidence recall T4": 0.7490636704119851,
+     "evidence precision": 0.973732889382168,
+     "wrong-citation rate": 0.02122448979591837,
+     "invalid-call rate": 0.0016762452107279694,
+     "over-abstention": 0.04656084656084656,
+     "false-answer rate": 0.020833333333333332,
+     "mean steps": 3.386861313868613,
+     "mean tokens": 6001.146796431468,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.938375350140056,
+     "T2 para": 0.053921568627450976,
+     "T3": 0.9719626168224299,
+     "T4": 0.6067415730337079,
+     "T5": 0.9791666666666666,
+     "T5A": 0.9927536231884058,
+     "score": 0.8740615516657151,
+     "strict score": 0.8732827354663382,
+     "unsupported rate": 0.0026845637583892616,
+     "citation support": 0.9973154362416108,
+     "unsupported T2": 0.005780346820809248,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.0,
+     "T1": 0.8933333333333333,
+     "answer correct": 0.8857142857142857,
+     "answer correct T2": 0.9495798319327731,
+     "answer correct T3": 0.9844236760124611,
+     "answer correct T4": 0.6816479400749064,
+     "evidence recall": 0.9031746031746032,
+     "evidence recall T2": 0.9495798319327731,
+     "evidence recall T3": 0.985981308411215,
+     "evidence recall T4": 0.7415730337078652,
+     "evidence precision": 0.9566517189835576,
+     "wrong-citation rate": 0.037037037037037035,
+     "invalid-call rate": 0.0026340996168582377,
+     "over-abstention": 0.056084656084656084,
+     "false-answer rate": 0.020833333333333332,
+     "mean steps": 3.386861313868613,
+     "mean tokens": 6015.847526358475,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 1.0245829906901647,
+     "ci95": [
+      1.0064854651267503,
+      1.0472490002746577
+     ],
+     "differs": true
+    },
+    "diff": {
+     "T2": {
+      "point": 0.050420168067226934,
+      "ci95": [
+       0.013324675324675316,
+       0.09412957074721774
+      ],
+      "differs": true
+     },
+     "T2 para": {
+      "point": 0.12254901960784315,
+      "ci95": [
+       0.023795681063122947,
+       0.2222222222222222
+      ],
+      "differs": true
+     },
+     "T3": {
+      "point": 0.028037383177570097,
+      "ci95": [
+       0.0,
+       0.09091810966810965
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": 0.0074906367041197575,
+      "ci95": [
+       0.0,
+       0.031249999999999944
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": 0.0013618124356379324,
+      "ci95": [
+       0.0,
+       0.007898134749831339
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A3-gold",
+    "model": "tiiuae/Falcon-H1-3B-Instruct",
+    "reference_model": "tiiuae/Falcon-H1-3B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "corpus": "v0",
+     "search": "gold",
+     "step_limit": 8,
+     "page_chars": 4000,
+     "constrained": false
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "eval": 2.005333333333333
+    }
+   },
+   "A3-gold-MobileLLM-R1-140M": {
+    "point": {
+     "T2": 0.9131652661064427,
+     "T2 para": 0.20098039215686272,
+     "T3": 0.012461059190031152,
+     "T4": 0.1348314606741573,
+     "T5": 0.7465277777777778,
+     "T5A": 0.8623188405797101,
+     "score": 0.4517463909371022,
+     "strict score": 0.4420028750850685,
+     "unsupported rate": 0.14666666666666667,
+     "citation support": 0.8533333333333333,
+     "unsupported T2": 0.03488372093023256,
+     "unsupported T3": 0.07291666666666667,
+     "unsupported T4": 0.46733668341708545,
+     "unsupported T5": 0.08695652173913043,
+     "T1": NaN,
+     "answer correct": 0.5238095238095238,
+     "answer correct T2": 0.9243697478991597,
+     "answer correct T3": 0.3956386292834891,
+     "answer correct T4": 0.14232209737827714,
+     "evidence recall": 0.726984126984127,
+     "evidence recall T2": 0.957983193277311,
+     "evidence recall T3": 0.5233644859813084,
+     "evidence recall T4": 0.6629213483146067,
+     "evidence precision": 0.9259920634920635,
+     "wrong-citation rate": 0.10658307210031348,
+     "invalid-call rate": 0.10111675126903553,
+     "over-abstention": 0.06455026455026455,
+     "false-answer rate": 0.23958333333333334,
+     "mean steps": 3.994322789943228,
+     "mean tokens": 6747.011354420113,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.7591036414565826,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.8193146417445484,
+     "T4": 0.12359550561797752,
+     "T5": 0.7465277777777778,
+     "T5A": 0.8623188405797101,
+     "score": 0.6121353916492216,
+     "strict score": 0.611267336093666,
+     "unsupported rate": 0.11086226203807391,
+     "citation support": 0.8891377379619261,
+     "unsupported T2": 0.041666666666666664,
+     "unsupported T3": 0.048859934853420196,
+     "unsupported T4": 0.35359116022099446,
+     "unsupported T5": 0.08695652173913043,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.6253968253968254,
+     "answer correct T2": 0.773109243697479,
+     "answer correct T3": 0.8722741433021807,
+     "answer correct T4": 0.13108614232209737,
+     "evidence recall": 0.7751322751322751,
+     "evidence recall T2": 0.8879551820728291,
+     "evidence recall T3": 0.8956386292834891,
+     "evidence recall T4": 0.4794007490636704,
+     "evidence precision": 0.8479567307692307,
+     "wrong-citation rate": 0.19558359621451105,
+     "invalid-call rate": 0.058616404308202155,
+     "over-abstention": 0.07195767195767196,
+     "false-answer rate": 0.23958333333333334,
+     "mean steps": 3.9156528791565286,
+     "mean tokens": 6704.096512570965,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 0.7379844346526058,
+     "ci95": [
+      0.7031103798970807,
+      0.7804386167388239
+     ],
+     "differs": true
+    },
+    "diff": {
+     "T2": {
+      "point": 0.15406162464986006,
+      "ci95": [
+       0.08489412997903564,
+       0.22449770605916783
+      ],
+      "differs": true
+     },
+     "T2 para": {
+      "point": 0.16666666666666663,
+      "ci95": [
+       0.056876693766937735,
+       0.31430735930735926
+      ],
+      "differs": true
+     },
+     "T3": {
+      "point": -0.8068535825545172,
+      "ci95": [
+       -0.9012475633528265,
+       -0.6883926218708829
+      ],
+      "differs": true
+     },
+     "T4": {
+      "point": 0.011235955056179775,
+      "ci95": [
+       0.0,
+       0.044447983014861955
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": -0.0358044046285928,
+      "ci95": [
+       -0.08714133877871776,
+       -0.0024438303250316406
+      ],
+      "differs": true
+     },
+     "T1": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A3-gold",
+    "model": "facebook/MobileLLM-R1-140M",
+    "reference_model": "facebook/MobileLLM-R1-140M",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "corpus": "v0",
+     "search": "gold",
+     "step_limit": 8,
+     "page_chars": 4000,
+     "constrained": false
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "eval": 0.33066666666666666
+    }
+   },
+   "A4-full-Falcon-H1-1.5B-Instruct": {
+    "point": {
+     "T2": 0.9271708683473389,
+     "T2 para": 0.07352941176470588,
+     "T3": 1.0,
+     "T4": 0.5543071161048689,
+     "T5": 0.96875,
+     "T5A": 0.963768115942029,
+     "score": 0.8625569961130519,
+     "strict score": 0.8625569961130519,
+     "unsupported rate": 0.002652519893899204,
+     "citation support": 0.9973474801061007,
+     "unsupported T2": 0.0057306590257879654,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.0,
+     "T1": 0.8983333333333333,
+     "answer correct": 0.8698412698412699,
+     "answer correct T2": 0.9411764705882353,
+     "answer correct T3": 1.0,
+     "answer correct T4": 0.6179775280898876,
+     "evidence recall": 0.9111111111111111,
+     "evidence recall T2": 0.9523809523809523,
+     "evidence recall T3": 1.0,
+     "evidence recall T4": 0.7490636704119851,
+     "evidence precision": 0.9267034990791897,
+     "wrong-citation rate": 0.08087091757387248,
+     "invalid-call rate": 0.003484320557491289,
+     "over-abstention": 0.042328042328042326,
+     "false-answer rate": 0.03125,
+     "mean steps": 3.491484184914842,
+     "mean tokens": 6344.535279805353,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.9103641456582633,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.9937694704049844,
+     "T4": 0.4981273408239701,
+     "T5": 0.9131944444444445,
+     "T5A": 0.963768115942029,
+     "score": 0.8288638503329157,
+     "strict score": 0.827059465189345,
+     "unsupported rate": 0.006570302233902759,
+     "citation support": 0.9934296977660972,
+     "unsupported T2": 0.008746355685131196,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.08,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.8455026455026455,
+     "answer correct T2": 0.9187675070028011,
+     "answer correct T3": 0.9968847352024922,
+     "answer correct T4": 0.5655430711610487,
+     "evidence recall": 0.8925925925925926,
+     "evidence recall T2": 0.9439775910364145,
+     "evidence recall T3": 0.9984423676012462,
+     "evidence recall T4": 0.6966292134831461,
+     "evidence precision": 0.9326561324303987,
+     "wrong-citation rate": 0.07250996015936255,
+     "invalid-call rate": 0.001876172607879925,
+     "over-abstention": 0.06243386243386243,
+     "false-answer rate": 0.08680555555555555,
+     "mean steps": 3.4582319545823195,
+     "mean tokens": 6249.660178426602,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 1.0406497952186036,
+     "ci95": [
+      0.9982827402690756,
+      1.0804913159511802
+     ],
+     "differs": false
+    },
+    "diff": {
+     "T2": {
+      "point": 0.01680672268907557,
+      "ci95": [
+       -0.025892069095952614,
+       0.05747333167948392
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": 0.0392156862745098,
+      "ci95": [
+       -0.005134408602150529,
+       0.09420631665299424
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": 0.006230529595015577,
+      "ci95": [
+       0.0,
+       0.018020466118292233
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": 0.05617977528089885,
+      "ci95": [
+       -0.06751197399931583,
+       0.16465981573352226
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.05555555555555547,
+      "ci95": [
+       0.008547008547008628,
+       0.10256410256410253
+      ],
+      "differs": true
+     },
+     "T5A": {
+      "point": 0.0,
+      "ci95": [
+       -0.06666666666666665,
+       0.05797101449275355
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": 0.003917782340003506,
+      "ci95": [
+       -0.003424893506674972,
+       0.017025392439213912
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": 0.010000000000000009,
+      "ci95": [
+       -0.009746826415632523,
+       0.033113228250906936
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A4",
+    "model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "reference_model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "subset": "8000",
+     "rank": null,
+     "full": true,
+     "lr": 1e-05
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "train": 2.169,
+     "eval": 1.2706666666666668,
+     "t1": 0.15366666666666665
+    }
+   },
+   "A4-full-MobileLLM-R1-140M": {
+    "point": {
+     "T2": 0.7338935574229691,
+     "T2 para": 0.049019607843137254,
+     "T3": 0.8722741433021807,
+     "T4": 0.13108614232209737,
+     "T5": 0.6805555555555555,
+     "T5A": 0.7971014492753623,
+     "score": 0.6044523496507006,
+     "strict score": 0.6020159584275447,
+     "unsupported rate": 0.07880724174653887,
+     "citation support": 0.9211927582534611,
+     "unsupported T2": 0.02616279069767442,
+     "unsupported T3": 0.0375,
+     "unsupported T4": 0.2712765957446808,
+     "unsupported T5": 0.022988505747126436,
+     "T1": 0.88,
+     "answer correct": 0.6306878306878307,
+     "answer correct T2": 0.7619047619047619,
+     "answer correct T3": 0.897196261682243,
+     "answer correct T4": 0.1348314606741573,
+     "evidence recall": 0.7857142857142857,
+     "evidence recall T2": 0.8795518207282913,
+     "evidence recall T3": 0.9672897196261683,
+     "evidence recall T4": 0.4419475655430712,
+     "evidence precision": 0.8205574912891986,
+     "wrong-citation rate": 0.2336244541484716,
+     "invalid-call rate": 0.04876130554463232,
+     "over-abstention": 0.03597883597883598,
+     "false-answer rate": 0.3020833333333333,
+     "mean steps": 4.124898621248986,
+     "mean tokens": 7358.511759935118,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.7591036414565826,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.8193146417445484,
+     "T4": 0.12359550561797752,
+     "T5": 0.7465277777777778,
+     "T5A": 0.8623188405797101,
+     "score": 0.6121353916492216,
+     "strict score": 0.611267336093666,
+     "unsupported rate": 0.11086226203807391,
+     "citation support": 0.8891377379619261,
+     "unsupported T2": 0.041666666666666664,
+     "unsupported T3": 0.048859934853420196,
+     "unsupported T4": 0.35359116022099446,
+     "unsupported T5": 0.08695652173913043,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.6253968253968254,
+     "answer correct T2": 0.773109243697479,
+     "answer correct T3": 0.8722741433021807,
+     "answer correct T4": 0.13108614232209737,
+     "evidence recall": 0.7751322751322751,
+     "evidence recall T2": 0.8879551820728291,
+     "evidence recall T3": 0.8956386292834891,
+     "evidence recall T4": 0.4794007490636704,
+     "evidence precision": 0.8479567307692307,
+     "wrong-citation rate": 0.19558359621451105,
+     "invalid-call rate": 0.058616404308202155,
+     "over-abstention": 0.07195767195767196,
+     "false-answer rate": 0.23958333333333334,
+     "mean steps": 3.9156528791565286,
+     "mean tokens": 6704.096512570965,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 0.987448786488523,
+     "ci95": [
+      0.9223633750705476,
+      1.071534183753095
+     ],
+     "differs": false
+    },
+    "diff": {
+     "T2": {
+      "point": -0.025210084033613467,
+      "ci95": [
+       -0.10440199335548168,
+       0.05555555555555558
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": 0.014705882352941173,
+      "ci95": [
+       -0.017317899491812536,
+       0.057151067323481075
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": 0.052959501557632294,
+      "ci95": [
+       -0.04913084331688981,
+       0.15576700834087037
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": 0.007490636704119841,
+      "ci95": [
+       -0.05243532390067972,
+       0.09768740031897902
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": -0.06597222222222232,
+      "ci95": [
+       -0.13223758564667654,
+       -0.007242522355843407
+      ],
+      "differs": true
+     },
+     "T5A": {
+      "point": -0.06521739130434778,
+      "ci95": [
+       -0.1777906976744186,
+       0.02273380355276902
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": 0.032055020291535063,
+      "ci95": [
+       -0.02259922950584599,
+       0.10084087332378805
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": -0.008333333333333304,
+      "ci95": [
+       -0.05504903511546978,
+       0.02825327335528952
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A4",
+    "model": "facebook/MobileLLM-R1-140M",
+    "reference_model": "facebook/MobileLLM-R1-140M",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "subset": "8000",
+     "rank": null,
+     "full": true,
+     "lr": 2e-05
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "train": 0.4040000000000001,
+     "eval": 0.19433333333333333,
+     "t1": 0.018333333333333337
+    }
+   },
+   "A4-r4-Falcon-H1-1.5B-Instruct": {
+    "point": {
+     "T2": 0.9243697478991597,
+     "T2 para": 0.053921568627450976,
+     "T3": 0.9906542056074766,
+     "T4": 0.49063670411985016,
+     "T5": 0.9826388888888888,
+     "T5A": 0.9855072463768116,
+     "score": 0.8470748866288439,
+     "strict score": 0.8462068310732883,
+     "unsupported rate": 0.009333333333333334,
+     "citation support": 0.9906666666666667,
+     "unsupported T2": 0.017191977077363897,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.2,
+     "T1": 0.8866666666666667,
+     "answer correct": 0.8455026455026455,
+     "answer correct T2": 0.9355742296918768,
+     "answer correct T3": 0.9906542056074766,
+     "answer correct T4": 0.550561797752809,
+     "evidence recall": 0.8962962962962963,
+     "evidence recall T2": 0.9551820728291317,
+     "evidence recall T3": 1.0,
+     "evidence recall T4": 0.6928838951310862,
+     "evidence precision": 0.9502459326522891,
+     "wrong-citation rate": 0.04808475957620212,
+     "invalid-call rate": 0.0016682554814108675,
+     "over-abstention": 0.06772486772486773,
+     "false-answer rate": 0.017361111111111112,
+     "mean steps": 3.4030819140308193,
+     "mean tokens": 6067.777777777777,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.9103641456582633,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.9937694704049844,
+     "T4": 0.4981273408239701,
+     "T5": 0.9131944444444445,
+     "T5A": 0.963768115942029,
+     "score": 0.8288638503329157,
+     "strict score": 0.827059465189345,
+     "unsupported rate": 0.006570302233902759,
+     "citation support": 0.9934296977660972,
+     "unsupported T2": 0.008746355685131196,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.08,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.8455026455026455,
+     "answer correct T2": 0.9187675070028011,
+     "answer correct T3": 0.9968847352024922,
+     "answer correct T4": 0.5655430711610487,
+     "evidence recall": 0.8925925925925926,
+     "evidence recall T2": 0.9439775910364145,
+     "evidence recall T3": 0.9984423676012462,
+     "evidence recall T4": 0.6966292134831461,
+     "evidence precision": 0.9326561324303987,
+     "wrong-citation rate": 0.07250996015936255,
+     "invalid-call rate": 0.001876172607879925,
+     "over-abstention": 0.06243386243386243,
+     "false-answer rate": 0.08680555555555555,
+     "mean steps": 3.4582319545823195,
+     "mean tokens": 6249.660178426602,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 1.0219710828124713,
+     "ci95": [
+      0.9763805223073385,
+      1.0712412975570549
+     ],
+     "differs": false
+    },
+    "diff": {
+     "T2": {
+      "point": 0.01400560224089642,
+      "ci95": [
+       -0.025429161234246014,
+       0.05748076375035611
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": 0.019607843137254895,
+      "ci95": [
+       -0.021213733075435198,
+       0.09090909090909088
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": -0.0031152647975077885,
+      "ci95": [
+       -0.03981607115935475,
+       0.015779092702169595
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": -0.007490636704119924,
+      "ci95": [
+       -0.10870261984392422,
+       0.08230452674897115
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.06944444444444431,
+      "ci95": [
+       0.004109244903818537,
+       0.14814814814814814
+      ],
+      "differs": true
+     },
+     "T5A": {
+      "point": 0.021739130434782594,
+      "ci95": [
+       -0.022740486257928075,
+       0.08825163398692804
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": -0.0027630310994305463,
+      "ci95": [
+       -0.020561086112120753,
+       0.011844300962956841
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": -0.0016666666666665941,
+      "ci95": [
+       -0.02764929979142728,
+       0.023815247252747244
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A4",
+    "model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "reference_model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "subset": "8000",
+     "rank": 4,
+     "full": false,
+     "lr": 0.0002
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "train": 1.9919999999999998,
+     "eval": 1.5973333333333333,
+     "t1": 0.19233333333333333
+    }
+   },
+   "A4-r4-MobileLLM-R1-140M": {
+    "point": {
+     "T2": 0.7254901960784313,
+     "T2 para": 0.0,
+     "T3": 0.8598130841121495,
+     "T4": 0.17602996254681647,
+     "T5": 0.7013888888888888,
+     "T5A": 0.8188405797101449,
+     "score": 0.6156805329065715,
+     "strict score": 0.6156805329065715,
+     "unsupported rate": 0.08886389201349831,
+     "citation support": 0.9111361079865017,
+     "unsupported T2": 0.03550295857988166,
+     "unsupported T3": 0.05063291139240506,
+     "unsupported T4": 0.2830188679245283,
+     "unsupported T5": 0.07894736842105263,
+     "T1": 0.8583333333333333,
+     "answer correct": 0.6338624338624339,
+     "answer correct T2": 0.7450980392156863,
+     "answer correct T3": 0.8847352024922118,
+     "answer correct T4": 0.18352059925093633,
+     "evidence recall": 0.7941798941798942,
+     "evidence recall T2": 0.9019607843137255,
+     "evidence recall T3": 0.9454828660436138,
+     "evidence recall T4": 0.4681647940074906,
+     "evidence precision": 0.8425039872408293,
+     "wrong-citation rate": 0.20692249811888638,
+     "invalid-call rate": 0.06109134045077105,
+     "over-abstention": 0.056084656084656084,
+     "false-answer rate": 0.2638888888888889,
+     "mean steps": 4.102189781021898,
+     "mean tokens": 7330.309813463098,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.7591036414565826,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.8193146417445484,
+     "T4": 0.12359550561797752,
+     "T5": 0.7465277777777778,
+     "T5A": 0.8623188405797101,
+     "score": 0.6121353916492216,
+     "strict score": 0.611267336093666,
+     "unsupported rate": 0.11086226203807391,
+     "citation support": 0.8891377379619261,
+     "unsupported T2": 0.041666666666666664,
+     "unsupported T3": 0.048859934853420196,
+     "unsupported T4": 0.35359116022099446,
+     "unsupported T5": 0.08695652173913043,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.6253968253968254,
+     "answer correct T2": 0.773109243697479,
+     "answer correct T3": 0.8722741433021807,
+     "answer correct T4": 0.13108614232209737,
+     "evidence recall": 0.7751322751322751,
+     "evidence recall T2": 0.8879551820728291,
+     "evidence recall T3": 0.8956386292834891,
+     "evidence recall T4": 0.4794007490636704,
+     "evidence precision": 0.8479567307692307,
+     "wrong-citation rate": 0.19558359621451105,
+     "invalid-call rate": 0.058616404308202155,
+     "over-abstention": 0.07195767195767196,
+     "false-answer rate": 0.23958333333333334,
+     "mean steps": 3.9156528791565286,
+     "mean tokens": 6704.096512570965,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 1.0057914332445288,
+     "ci95": [
+      0.9353859233259818,
+      1.0929837261931694
+     ],
+     "differs": false
+    },
+    "diff": {
+     "T2": {
+      "point": -0.03361344537815125,
+      "ci95": [
+       -0.1212185413456601,
+       0.04487781954887221
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": -0.03431372549019608,
+      "ci95": [
+       -0.09523809523809523,
+       0.0
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": 0.04049844236760114,
+      "ci95": [
+       -0.06060606060606055,
+       0.14090054578532446
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": 0.05243445692883894,
+      "ci95": [
+       0.0,
+       0.11411514253980008
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": -0.04513888888888895,
+      "ci95": [
+       -0.12356402557148397,
+       0.03968685300207034
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": -0.04347826086956519,
+      "ci95": [
+       -0.18371126228269077,
+       0.0780335267569308
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": 0.02199837002457561,
+      "ci95": [
+       -0.01744944465365845,
+       0.07344642582777995
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": -0.030000000000000027,
+      "ci95": [
+       -0.07208701592587839,
+       0.0015660792451975569
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A4",
+    "model": "facebook/MobileLLM-R1-140M",
+    "reference_model": "facebook/MobileLLM-R1-140M",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "subset": "8000",
+     "rank": 4,
+     "full": false,
+     "lr": 0.0002
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "train": 0.8146666666666667,
+     "eval": 0.32466666666666666,
+     "t1": 0.036333333333333336
+    }
+   },
+   "A4-r64-Falcon-H1-1.5B-Instruct": {
+    "point": {
+     "T2": 0.9187675070028011,
+     "T2 para": 0.049019607843137254,
+     "T3": 0.9688473520249221,
+     "T4": 0.46441947565543074,
+     "T5": 0.9270833333333334,
+     "T5A": 0.9420289855072465,
+     "score": 0.8197794170041218,
+     "strict score": 0.8189113614485662,
+     "unsupported rate": 0.010443864229765013,
+     "citation support": 0.9895561357702349,
+     "unsupported T2": 0.014326647564469915,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.013157894736842105,
+     "unsupported T5": 0.09523809523809523,
+     "T1": 0.8966666666666667,
+     "answer correct": 0.8317460317460318,
+     "answer correct T2": 0.9299719887955182,
+     "answer correct T3": 0.9688473520249221,
+     "answer correct T4": 0.5355805243445693,
+     "evidence recall": 0.8825396825396825,
+     "evidence recall T2": 0.9495798319327731,
+     "evidence recall T3": 0.9968847352024922,
+     "evidence recall T4": 0.6554307116104869,
+     "evidence precision": 0.9440652256351916,
+     "wrong-citation rate": 0.04628099173553719,
+     "invalid-call rate": 0.0038022813688212928,
+     "over-abstention": 0.06878306878306878,
+     "false-answer rate": 0.07291666666666667,
+     "mean steps": 3.412814274128143,
+     "mean tokens": 6079.506893755069,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.9103641456582633,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.9937694704049844,
+     "T4": 0.4981273408239701,
+     "T5": 0.9131944444444445,
+     "T5A": 0.963768115942029,
+     "score": 0.8288638503329157,
+     "strict score": 0.827059465189345,
+     "unsupported rate": 0.006570302233902759,
+     "citation support": 0.9934296977660972,
+     "unsupported T2": 0.008746355685131196,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.08,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.8455026455026455,
+     "answer correct T2": 0.9187675070028011,
+     "answer correct T3": 0.9968847352024922,
+     "answer correct T4": 0.5655430711610487,
+     "evidence recall": 0.8925925925925926,
+     "evidence recall T2": 0.9439775910364145,
+     "evidence recall T3": 0.9984423676012462,
+     "evidence recall T4": 0.6966292134831461,
+     "evidence precision": 0.9326561324303987,
+     "wrong-citation rate": 0.07250996015936255,
+     "invalid-call rate": 0.001876172607879925,
+     "over-abstention": 0.06243386243386243,
+     "false-answer rate": 0.08680555555555555,
+     "mean steps": 3.4582319545823195,
+     "mean tokens": 6249.660178426602,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 0.9890398968115873,
+     "ci95": [
+      0.9405638138406207,
+      1.0269330089815967
+     ],
+     "differs": false
+    },
+    "diff": {
+     "T2": {
+      "point": 0.008403361344537785,
+      "ci95": [
+       -0.040664108888279864,
+       0.05129107981220656
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": 0.014705882352941173,
+      "ci95": [
+       -0.049662116954369034,
+       0.07017543859649122
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": -0.024922118380062308,
+      "ci95": [
+       -0.08450879405787962,
+       0.006908462867012077
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": -0.03370786516853935,
+      "ci95": [
+       -0.21670774647887323,
+       0.16873152495218213
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.01388888888888884,
+      "ci95": [
+       -0.1298701298701298,
+       0.13581649831649817
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": -0.021739130434782594,
+      "ci95": [
+       -0.14186930091185404,
+       0.07937370600414079
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": -0.003873561995862307,
+      "ci95": [
+       -0.022109760779641326,
+       0.005450653596664348
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": 0.008333333333333415,
+      "ci95": [
+       -0.015544848514196295,
+       0.03165957258136019
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A4",
+    "model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "reference_model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "subset": "8000",
+     "rank": 64,
+     "full": false,
+     "lr": 0.0002
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "train": 1.8873333333333333,
+     "eval": 1.3886666666666667,
+     "t1": 0.206
+    }
+   },
+   "A4-r64-MobileLLM-R1-140M": {
+    "point": {
+     "T2": 0.7591036414565826,
+     "T2 para": 0.0,
+     "T3": 0.9096573208722741,
+     "T4": 0.16104868913857678,
+     "T5": 0.7569444444444445,
+     "T5A": 0.8695652173913043,
+     "score": 0.6466885239779695,
+     "strict score": 0.6440843573113029,
+     "unsupported rate": 0.07666666666666666,
+     "citation support": 0.9233333333333333,
+     "unsupported T2": 0.04297994269340974,
+     "unsupported T3": 0.034375,
+     "unsupported T4": 0.23121387283236994,
+     "unsupported T5": 0.05172413793103448,
+     "T1": 0.8733333333333333,
+     "answer correct": 0.6529100529100529,
+     "answer correct T2": 0.7675070028011205,
+     "answer correct T3": 0.9252336448598131,
+     "answer correct T4": 0.17228464419475656,
+     "evidence recall": 0.8142857142857143,
+     "evidence recall T2": 0.9215686274509803,
+     "evidence recall T3": 0.985981308411215,
+     "evidence recall T4": 0.46441947565543074,
+     "evidence precision": 0.8218390804597702,
+     "wrong-citation rate": 0.2325088339222615,
+     "invalid-call rate": 0.03887134964483031,
+     "over-abstention": 0.05396825396825397,
+     "false-answer rate": 0.2013888888888889,
+     "mean steps": 4.110300081103,
+     "mean tokens": 7330.001622060016,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.7591036414565826,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.8193146417445484,
+     "T4": 0.12359550561797752,
+     "T5": 0.7465277777777778,
+     "T5A": 0.8623188405797101,
+     "score": 0.6121353916492216,
+     "strict score": 0.611267336093666,
+     "unsupported rate": 0.11086226203807391,
+     "citation support": 0.8891377379619261,
+     "unsupported T2": 0.041666666666666664,
+     "unsupported T3": 0.048859934853420196,
+     "unsupported T4": 0.35359116022099446,
+     "unsupported T5": 0.08695652173913043,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.6253968253968254,
+     "answer correct T2": 0.773109243697479,
+     "answer correct T3": 0.8722741433021807,
+     "answer correct T4": 0.13108614232209737,
+     "evidence recall": 0.7751322751322751,
+     "evidence recall T2": 0.8879551820728291,
+     "evidence recall T3": 0.8956386292834891,
+     "evidence recall T4": 0.4794007490636704,
+     "evidence precision": 0.8479567307692307,
+     "wrong-citation rate": 0.19558359621451105,
+     "invalid-call rate": 0.058616404308202155,
+     "over-abstention": 0.07195767195767196,
+     "false-answer rate": 0.23958333333333334,
+     "mean steps": 3.9156528791565286,
+     "mean tokens": 6704.096512570965,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 1.0564468789096715,
+     "ci95": [
+      0.9509348278387373,
+      1.2221720761659902
+     ],
+     "differs": false
+    },
+    "diff": {
+     "T2": {
+      "point": 0.0,
+      "ci95": [
+       -0.11906288156288156,
+       0.13889563106796107
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": -0.03431372549019608,
+      "ci95": [
+       -0.09523809523809523,
+       0.0
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": 0.09034267912772576,
+      "ci95": [
+       0.0,
+       0.18310769006805686
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": 0.03745318352059926,
+      "ci95": [
+       -0.06666666666666667,
+       0.1508432539682537
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.01041666666666674,
+      "ci95": [
+       -0.05952942497753819,
+       0.10204535147392288
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": 0.007246376811594235,
+      "ci95": [
+       -0.0888888888888889,
+       0.1360621521335807
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": 0.03419559537140726,
+      "ci95": [
+       -0.017759599025799634,
+       0.11239141411232025
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": -0.015000000000000013,
+      "ci95": [
+       -0.04605516194331992,
+       0.00932455395072208
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A4",
+    "model": "facebook/MobileLLM-R1-140M",
+    "reference_model": "facebook/MobileLLM-R1-140M",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "subset": "8000",
+     "rank": 64,
+     "full": false,
+     "lr": 0.0002
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "train": 0.509,
+     "eval": 0.31866666666666665,
+     "t1": 0.03233333333333333
+    }
+   },
+   "A5-Falcon-H1-1.5B-Instruct": {
+    "point": {
+     "T2": 0.9159663865546218,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.9937694704049844,
+     "T4": 0.4981273408239701,
+     "T5": 0.9166666666666666,
+     "T5A": 0.9710144927536232,
+     "score": 0.8311324661125608,
+     "strict score": 0.8293963550014497,
+     "unsupported rate": 0.005277044854881266,
+     "citation support": 0.9947229551451188,
+     "unsupported T2": 0.008746355685131196,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.041666666666666664,
+     "T1": NaN,
+     "answer correct": 0.8518518518518519,
+     "answer correct T2": 0.9243697478991597,
+     "answer correct T3": 0.9968847352024922,
+     "answer correct T4": 0.5805243445692884,
+     "evidence recall": 0.8915343915343915,
+     "evidence recall T2": 0.9439775910364145,
+     "evidence recall T3": 0.9984423676012462,
+     "evidence recall T4": 0.6928838951310862,
+     "evidence precision": 0.9353318250377073,
+     "wrong-citation rate": 0.06810897435897435,
+     "invalid-call rate": 0.0011767474699929394,
+     "over-abstention": 0.06455026455026455,
+     "false-answer rate": 0.08333333333333333,
+     "mean steps": 3.446066504460665,
+     "mean tokens": 6260.564476885645,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.9103641456582633,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.9937694704049844,
+     "T4": 0.4981273408239701,
+     "T5": 0.9131944444444445,
+     "T5A": 0.963768115942029,
+     "score": 0.8288638503329157,
+     "strict score": 0.827059465189345,
+     "unsupported rate": 0.006570302233902759,
+     "citation support": 0.9934296977660972,
+     "unsupported T2": 0.008746355685131196,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.08,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.8455026455026455,
+     "answer correct T2": 0.9187675070028011,
+     "answer correct T3": 0.9968847352024922,
+     "answer correct T4": 0.5655430711610487,
+     "evidence recall": 0.8925925925925926,
+     "evidence recall T2": 0.9439775910364145,
+     "evidence recall T3": 0.9984423676012462,
+     "evidence recall T4": 0.6966292134831461,
+     "evidence precision": 0.9326561324303987,
+     "wrong-citation rate": 0.07250996015936255,
+     "invalid-call rate": 0.001876172607879925,
+     "over-abstention": 0.06243386243386243,
+     "false-answer rate": 0.08680555555555555,
+     "mean steps": 3.4582319545823195,
+     "mean tokens": 6249.660178426602,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 1.0027370186053282,
+     "ci95": [
+      0.9905399545682031,
+      1.015009884674051
+     ],
+     "differs": false
+    },
+    "diff": {
+     "T2": {
+      "point": 0.0056022408963585235,
+      "ci95": [
+       -0.01190834767641992,
+       0.02279693486590031
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": 0.0,
+      "ci95": [
+       -0.031114583333333307,
+       0.027529306829765565
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.003472222222222099,
+      "ci95": [
+       -0.02197802197802201,
+       0.03594992050874401
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": 0.007246376811594124,
+      "ci95": [
+       0.0,
+       0.039215686274509776
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": 0.0012932573790215285,
+      "ci95": [
+       -0.004098796754706681,
+       0.008697126451374063
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A5",
+    "model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "reference_model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "corpus": "v0",
+     "search": "fused",
+     "step_limit": 8,
+     "page_chars": 4000,
+     "constrained": true
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "eval": 1.7896666666666665
+    }
+   },
+   "A5-MobileLLM-R1-140M": {
+    "point": {
+     "T2": 0.7591036414565826,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.8193146417445484,
+     "T4": 0.12359550561797752,
+     "T5": 0.75,
+     "T5A": 0.8623188405797101,
+     "score": 0.6130034472047772,
+     "strict score": 0.6121353916492216,
+     "unsupported rate": 0.11699779249448124,
+     "citation support": 0.8830022075055187,
+     "unsupported T2": 0.04451038575667656,
+     "unsupported T3": 0.03559870550161812,
+     "unsupported T4": 0.375,
+     "unsupported T5": 0.11764705882352941,
+     "T1": NaN,
+     "answer correct": 0.6232804232804233,
+     "answer correct T2": 0.773109243697479,
+     "answer correct T3": 0.8660436137071651,
+     "answer correct T4": 0.13108614232209737,
+     "evidence recall": 0.7936507936507936,
+     "evidence recall T2": 0.8879551820728291,
+     "evidence recall T3": 0.8940809968847352,
+     "evidence recall T4": 0.5468164794007491,
+     "evidence precision": 0.8471074380165289,
+     "wrong-citation rate": 0.20353302611367127,
+     "invalid-call rate": 0.01879619852164731,
+     "over-abstention": 0.07089947089947089,
+     "false-answer rate": 0.2361111111111111,
+     "mean steps": 3.840227088402271,
+     "mean tokens": 6725.337388483374,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.7591036414565826,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.8193146417445484,
+     "T4": 0.12359550561797752,
+     "T5": 0.7465277777777778,
+     "T5A": 0.8623188405797101,
+     "score": 0.6121353916492216,
+     "strict score": 0.611267336093666,
+     "unsupported rate": 0.11086226203807391,
+     "citation support": 0.8891377379619261,
+     "unsupported T2": 0.041666666666666664,
+     "unsupported T3": 0.048859934853420196,
+     "unsupported T4": 0.35359116022099446,
+     "unsupported T5": 0.08695652173913043,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.6253968253968254,
+     "answer correct T2": 0.773109243697479,
+     "answer correct T3": 0.8722741433021807,
+     "answer correct T4": 0.13108614232209737,
+     "evidence recall": 0.7751322751322751,
+     "evidence recall T2": 0.8879551820728291,
+     "evidence recall T3": 0.8956386292834891,
+     "evidence recall T4": 0.4794007490636704,
+     "evidence precision": 0.8479567307692307,
+     "wrong-citation rate": 0.19558359621451105,
+     "invalid-call rate": 0.058616404308202155,
+     "over-abstention": 0.07195767195767196,
+     "false-answer rate": 0.23958333333333334,
+     "mean steps": 3.9156528791565286,
+     "mean tokens": 6704.096512570965,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 1.001418077711888,
+     "ci95": [
+      1.0,
+      1.0073382514649516
+     ],
+     "differs": false
+    },
+    "diff": {
+     "T2": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.00347222222222221,
+      "ci95": [
+       0.0,
+       0.017185477752488094
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": -0.0061355304564073565,
+      "ci95": [
+       -0.036732050361616676,
+       0.02042623277699622
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A5",
+    "model": "facebook/MobileLLM-R1-140M",
+    "reference_model": "facebook/MobileLLM-R1-140M",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "corpus": "v0",
+     "search": "fused",
+     "step_limit": 8,
+     "page_chars": 4000,
+     "constrained": true
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "eval": 0.5059999999999999
+    }
+   },
+   "A6-steps12-Falcon-H1-1.5B-Instruct": {
+    "point": {
+     "T2": 0.9103641456582633,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.9937694704049844,
+     "T4": 0.4981273408239701,
+     "T5": 0.9131944444444445,
+     "T5A": 0.963768115942029,
+     "score": 0.8288638503329157,
+     "strict score": 0.827059465189345,
+     "unsupported rate": 0.006570302233902759,
+     "citation support": 0.9934296977660972,
+     "unsupported T2": 0.008746355685131196,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.08,
+     "T1": NaN,
+     "answer correct": 0.8455026455026455,
+     "answer correct T2": 0.9187675070028011,
+     "answer correct T3": 0.9968847352024922,
+     "answer correct T4": 0.5655430711610487,
+     "evidence recall": 0.8925925925925926,
+     "evidence recall T2": 0.9439775910364145,
+     "evidence recall T3": 0.9984423676012462,
+     "evidence recall T4": 0.6966292134831461,
+     "evidence precision": 0.9326561324303987,
+     "wrong-citation rate": 0.07250996015936255,
+     "invalid-call rate": 0.001876172607879925,
+     "over-abstention": 0.06243386243386243,
+     "false-answer rate": 0.08680555555555555,
+     "mean steps": 3.4582319545823195,
+     "mean tokens": 6249.660178426602,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.9103641456582633,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.9937694704049844,
+     "T4": 0.4981273408239701,
+     "T5": 0.9131944444444445,
+     "T5A": 0.963768115942029,
+     "score": 0.8288638503329157,
+     "strict score": 0.827059465189345,
+     "unsupported rate": 0.006570302233902759,
+     "citation support": 0.9934296977660972,
+     "unsupported T2": 0.008746355685131196,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.08,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.8455026455026455,
+     "answer correct T2": 0.9187675070028011,
+     "answer correct T3": 0.9968847352024922,
+     "answer correct T4": 0.5655430711610487,
+     "evidence recall": 0.8925925925925926,
+     "evidence recall T2": 0.9439775910364145,
+     "evidence recall T3": 0.9984423676012462,
+     "evidence recall T4": 0.6966292134831461,
+     "evidence precision": 0.9326561324303987,
+     "wrong-citation rate": 0.07250996015936255,
+     "invalid-call rate": 0.001876172607879925,
+     "over-abstention": 0.06243386243386243,
+     "false-answer rate": 0.08680555555555555,
+     "mean steps": 3.4582319545823195,
+     "mean tokens": 6249.660178426602,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "differs": false
+    },
+    "diff": {
+     "T2": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A6-steps12",
+    "model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "reference_model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "corpus": "v0",
+     "search": "fused",
+     "step_limit": 12,
+     "page_chars": 4000,
+     "constrained": false
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "eval": 1.7169999999999999
+    }
+   },
+   "A6-steps12-MobileLLM-R1-140M": {
+    "point": {
+     "T2": 0.7591036414565826,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.8193146417445484,
+     "T4": 0.12359550561797752,
+     "T5": 0.7465277777777778,
+     "T5A": 0.8623188405797101,
+     "score": 0.6121353916492216,
+     "strict score": 0.611267336093666,
+     "unsupported rate": 0.1120976692563818,
+     "citation support": 0.8879023307436182,
+     "unsupported T2": 0.041666666666666664,
+     "unsupported T3": 0.048701298701298704,
+     "unsupported T4": 0.35106382978723405,
+     "unsupported T5": 0.08695652173913043,
+     "T1": NaN,
+     "answer correct": 0.6253968253968254,
+     "answer correct T2": 0.773109243697479,
+     "answer correct T3": 0.8722741433021807,
+     "answer correct T4": 0.13108614232209737,
+     "evidence recall": 0.7761904761904762,
+     "evidence recall T2": 0.8879551820728291,
+     "evidence recall T3": 0.8987538940809969,
+     "evidence recall T4": 0.4794007490636704,
+     "evidence precision": 0.8404761904761905,
+     "wrong-citation rate": 0.20404984423676012,
+     "invalid-call rate": 0.08814711173296022,
+     "over-abstention": 0.07195767195767196,
+     "false-answer rate": 0.23958333333333334,
+     "mean steps": 4.057583130575831,
+     "mean tokens": 7237.562854825628,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.7591036414565826,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.8193146417445484,
+     "T4": 0.12359550561797752,
+     "T5": 0.7465277777777778,
+     "T5A": 0.8623188405797101,
+     "score": 0.6121353916492216,
+     "strict score": 0.611267336093666,
+     "unsupported rate": 0.11086226203807391,
+     "citation support": 0.8891377379619261,
+     "unsupported T2": 0.041666666666666664,
+     "unsupported T3": 0.048859934853420196,
+     "unsupported T4": 0.35359116022099446,
+     "unsupported T5": 0.08695652173913043,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.6253968253968254,
+     "answer correct T2": 0.773109243697479,
+     "answer correct T3": 0.8722741433021807,
+     "answer correct T4": 0.13108614232209737,
+     "evidence recall": 0.7751322751322751,
+     "evidence recall T2": 0.8879551820728291,
+     "evidence recall T3": 0.8956386292834891,
+     "evidence recall T4": 0.4794007490636704,
+     "evidence precision": 0.8479567307692307,
+     "wrong-citation rate": 0.19558359621451105,
+     "invalid-call rate": 0.058616404308202155,
+     "over-abstention": 0.07195767195767196,
+     "false-answer rate": 0.23958333333333334,
+     "mean steps": 3.9156528791565286,
+     "mean tokens": 6704.096512570965,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "differs": false
+    },
+    "diff": {
+     "T2": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": -0.001235407218307838,
+      "ci95": [
+       -0.0073560171715654245,
+       0.001607388026817829
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A6-steps12",
+    "model": "facebook/MobileLLM-R1-140M",
+    "reference_model": "facebook/MobileLLM-R1-140M",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "corpus": "v0",
+     "search": "fused",
+     "step_limit": 12,
+     "page_chars": 4000,
+     "constrained": false
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "eval": 0.36966666666666664
+    }
+   },
+   "A6-steps4-Falcon-H1-1.5B-Instruct": {
+    "point": {
+     "T2": 0.876750700280112,
+     "T2 para": 0.029411764705882353,
+     "T3": 0.0,
+     "T4": 0.47191011235955055,
+     "T5": 0.9131944444444445,
+     "T5A": 0.963768115942029,
+     "score": 0.5654638142710268,
+     "strict score": 0.5636594291274563,
+     "unsupported rate": 0.00966183574879227,
+     "citation support": 0.9903381642512077,
+     "unsupported T2": 0.006211180124223602,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.08333333333333333,
+     "T1": NaN,
+     "answer correct": 0.4846560846560847,
+     "answer correct T2": 0.8851540616246498,
+     "answer correct T3": 0.0,
+     "answer correct T4": 0.5318352059925093,
+     "evidence recall": 0.5185185185185185,
+     "evidence recall T2": 0.8851540616246498,
+     "evidence recall T3": 0.0,
+     "evidence recall T4": 0.651685393258427,
+     "evidence precision": 0.9333333333333333,
+     "wrong-citation rate": 0.06666666666666667,
+     "invalid-call rate": 0.002065049044914817,
+     "over-abstention": 0.061375661375661375,
+     "false-answer rate": 0.08333333333333333,
+     "mean steps": 3.1419302514193026,
+     "mean tokens": 5236.663422546634,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.9103641456582633,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.9937694704049844,
+     "T4": 0.4981273408239701,
+     "T5": 0.9131944444444445,
+     "T5A": 0.963768115942029,
+     "score": 0.8288638503329157,
+     "strict score": 0.827059465189345,
+     "unsupported rate": 0.006570302233902759,
+     "citation support": 0.9934296977660972,
+     "unsupported T2": 0.008746355685131196,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.08,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.8455026455026455,
+     "answer correct T2": 0.9187675070028011,
+     "answer correct T3": 0.9968847352024922,
+     "answer correct T4": 0.5655430711610487,
+     "evidence recall": 0.8925925925925926,
+     "evidence recall T2": 0.9439775910364145,
+     "evidence recall T3": 0.9984423676012462,
+     "evidence recall T4": 0.6966292134831461,
+     "evidence precision": 0.9326561324303987,
+     "wrong-citation rate": 0.07250996015936255,
+     "invalid-call rate": 0.001876172607879925,
+     "over-abstention": 0.06243386243386243,
+     "false-answer rate": 0.08680555555555555,
+     "mean steps": 3.4582319545823195,
+     "mean tokens": 6249.660178426602,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 0.6822155581328665,
+     "ci95": [
+      0.6557531028360428,
+      0.7061537643263757
+     ],
+     "differs": true
+    },
+    "diff": {
+     "T2": {
+      "point": -0.03361344537815125,
+      "ci95": [
+       -0.07928189053017295,
+       0.0
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": -0.004901960784313729,
+      "ci95": [
+       -0.02898550724637681,
+       0.0
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": -0.9937694704049844,
+      "ci95": [
+       -1.0,
+       -0.9814777777777777
+      ],
+      "differs": true
+     },
+     "T4": {
+      "point": -0.02621722846441954,
+      "ci95": [
+       -0.07222222222222224,
+       0.0
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": -0.003091533514889555,
+      "ci95": [
+       -0.013810349234805756,
+       0.0052635050687404655
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A6-steps4",
+    "model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "reference_model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "corpus": "v0",
+     "search": "fused",
+     "step_limit": 4,
+     "page_chars": 4000,
+     "constrained": false
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "eval": 1.321
+    }
+   },
+   "A6-steps4-MobileLLM-R1-140M": {
+    "point": {
+     "T2": 0.7591036414565826,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.0,
+     "T4": 0.12359550561797752,
+     "T5": 0.7465277777777778,
+     "T5A": 0.8623188405797101,
+     "score": 0.40730673121308447,
+     "strict score": 0.4064386756575289,
+     "unsupported rate": 0.16033755274261605,
+     "citation support": 0.8396624472573839,
+     "unsupported T2": 0.04713804713804714,
+     "unsupported T3": 0.3333333333333333,
+     "unsupported T4": 0.42105263157894735,
+     "unsupported T5": 0.12195121951219512,
+     "T1": NaN,
+     "answer correct": 0.328042328042328,
+     "answer correct T2": 0.773109243697479,
+     "answer correct T3": 0.0,
+     "answer correct T4": 0.12734082397003746,
+     "evidence recall": 0.42328042328042326,
+     "evidence recall T2": 0.7871148459383753,
+     "evidence recall T3": 0.0,
+     "evidence recall T4": 0.44569288389513106,
+     "evidence precision": 0.9070294784580499,
+     "wrong-citation rate": 0.09297052154195011,
+     "invalid-call rate": 0.03719420868696954,
+     "over-abstention": 0.07089947089947089,
+     "false-answer rate": 0.1423611111111111,
+     "mean steps": 3.248986212489862,
+     "mean tokens": 4681.895377128953,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.7591036414565826,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.8193146417445484,
+     "T4": 0.12359550561797752,
+     "T5": 0.7465277777777778,
+     "T5A": 0.8623188405797101,
+     "score": 0.6121353916492216,
+     "strict score": 0.611267336093666,
+     "unsupported rate": 0.11086226203807391,
+     "citation support": 0.8891377379619261,
+     "unsupported T2": 0.041666666666666664,
+     "unsupported T3": 0.048859934853420196,
+     "unsupported T4": 0.35359116022099446,
+     "unsupported T5": 0.08695652173913043,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.6253968253968254,
+     "answer correct T2": 0.773109243697479,
+     "answer correct T3": 0.8722741433021807,
+     "answer correct T4": 0.13108614232209737,
+     "evidence recall": 0.7751322751322751,
+     "evidence recall T2": 0.8879551820728291,
+     "evidence recall T3": 0.8956386292834891,
+     "evidence recall T4": 0.4794007490636704,
+     "evidence precision": 0.8479567307692307,
+     "wrong-citation rate": 0.19558359621451105,
+     "invalid-call rate": 0.058616404308202155,
+     "over-abstention": 0.07195767195767196,
+     "false-answer rate": 0.23958333333333334,
+     "mean steps": 3.9156528791565286,
+     "mean tokens": 6704.096512570965,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 0.665386672245358,
+     "ci95": [
+      0.626362653833647,
+      0.7081097270852516
+     ],
+     "differs": true
+    },
+    "diff": {
+     "T2": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": -0.8193146417445484,
+      "ci95": [
+       -0.9230769230769231,
+       -0.6916635572139304
+      ],
+      "differs": true
+     },
+     "T4": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": -0.04947529070454215,
+      "ci95": [
+       -0.10026567507333248,
+       -0.0039090063370904845
+      ],
+      "differs": true
+     },
+     "T1": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A6-steps4",
+    "model": "facebook/MobileLLM-R1-140M",
+    "reference_model": "facebook/MobileLLM-R1-140M",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "corpus": "v0",
+     "search": "fused",
+     "step_limit": 4,
+     "page_chars": 4000,
+     "constrained": false
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "eval": 0.26833333333333337
+    }
+   },
+   "A9-Falcon-H1-1.5B-Deep-Instruct": {
+    "point": {
+     "T2": 0.9047619047619048,
+     "T2 para": 0.029411764705882353,
+     "T3": 0.9906542056074766,
+     "T4": 0.4569288389513108,
+     "T5": 0.9861111111111112,
+     "T5A": 0.9855072463768116,
+     "score": 0.8346140151079509,
+     "strict score": 0.8346140151079509,
+     "unsupported rate": 0.004098360655737705,
+     "citation support": 0.9959016393442623,
+     "unsupported T2": 0.0029411764705882353,
+     "unsupported T3": 0.006230529595015576,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.0,
+     "T1": 0.865,
+     "answer correct": 0.8211640211640212,
+     "answer correct T2": 0.9131652661064426,
+     "answer correct T3": 0.9937694704049844,
+     "answer correct T4": 0.49063670411985016,
+     "evidence recall": 0.843915343915344,
+     "evidence recall T2": 0.9299719887955182,
+     "evidence recall T3": 0.9984423676012462,
+     "evidence recall T4": 0.5430711610486891,
+     "evidence precision": 0.9634343434343433,
+     "wrong-citation rate": 0.0328719723183391,
+     "invalid-call rate": 0.019327129563350035,
+     "over-abstention": 0.11534391534391535,
+     "false-answer rate": 0.013888888888888888,
+     "mean steps": 3.3990267639902676,
+     "mean tokens": 6033.600162206001,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.9103641456582633,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.9937694704049844,
+     "T4": 0.4981273408239701,
+     "T5": 0.9131944444444445,
+     "T5A": 0.963768115942029,
+     "score": 0.8288638503329157,
+     "strict score": 0.827059465189345,
+     "unsupported rate": 0.006570302233902759,
+     "citation support": 0.9934296977660972,
+     "unsupported T2": 0.008746355685131196,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.08,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.8455026455026455,
+     "answer correct T2": 0.9187675070028011,
+     "answer correct T3": 0.9968847352024922,
+     "answer correct T4": 0.5655430711610487,
+     "evidence recall": 0.8925925925925926,
+     "evidence recall T2": 0.9439775910364145,
+     "evidence recall T3": 0.9984423676012462,
+     "evidence recall T4": 0.6966292134831461,
+     "evidence precision": 0.9326561324303987,
+     "wrong-citation rate": 0.07250996015936255,
+     "invalid-call rate": 0.001876172607879925,
+     "over-abstention": 0.06243386243386243,
+     "false-answer rate": 0.08680555555555555,
+     "mean steps": 3.4582319545823195,
+     "mean tokens": 6249.660178426602,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 1.0069374056700937,
+     "ci95": [
+      0.9659929697370658,
+      1.0415604280844357
+     ],
+     "differs": false
+    },
+    "diff": {
+     "T2": {
+      "point": -0.0056022408963585235,
+      "ci95": [
+       -0.0658641975308643,
+       0.04166666666666663
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": -0.004901960784313729,
+      "ci95": [
+       -0.08130532971996386,
+       0.03333333333333333
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": -0.0031152647975077885,
+      "ci95": [
+       -0.04518412558685444,
+       0.013343642611683875
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": -0.04119850187265928,
+      "ci95": [
+       -0.16192218350754936,
+       0.0699775533108866
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.07291666666666663,
+      "ci95": [
+       0.005124378109452833,
+       0.1521790890269151
+      ],
+      "differs": true
+     },
+     "T5A": {
+      "point": 0.021739130434782594,
+      "ci95": [
+       -0.04446969696969688,
+       0.09631944444444435
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": 0.0024719415781651044,
+      "ci95": [
+       -0.016202838629839466,
+       0.021204239360982653
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": -0.023333333333333317,
+      "ci95": [
+       -0.06806933107866411,
+       0.0031990158184201306
+      ],
+      "differs": false
+     }
+    },
+    "arm": "A9",
+    "model": "tiiuae/Falcon-H1-1.5B-Deep-Instruct",
+    "reference_model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "subset": "8000",
+     "rank": null,
+     "full": false,
+     "lr": 0.0002
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "train": 5.6176666666666675,
+     "eval": 3.3716666666666666,
+     "t1": 0.4243333333333334
+    }
+   },
+   "P2-Falcon-H1-1.5B-Instruct": {
+    "point": {
+     "T2": 0.938375350140056,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.9875389408099688,
+     "T4": 0.5205992509363296,
+     "T5": 0.9513888888888888,
+     "T5A": 0.9855072463768116,
+     "score": 0.8494756076938108,
+     "strict score": 0.8448622337861953,
+     "unsupported rate": 0.0026455026455026454,
+     "citation support": 0.9973544973544973,
+     "unsupported T2": 0.0,
+     "unsupported T3": 0.006230529595015576,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.0,
+     "T1": 0.8683333333333333,
+     "answer correct": 0.8560846560846561,
+     "answer correct T2": 0.9467787114845938,
+     "answer correct T3": 0.9875389408099688,
+     "answer correct T4": 0.5767790262172284,
+     "evidence recall": 0.8793650793650793,
+     "evidence recall T2": 0.9551820728291317,
+     "evidence recall T3": 1.0,
+     "evidence recall T4": 0.6329588014981273,
+     "evidence precision": 0.955735180908391,
+     "wrong-citation rate": 0.04477611940298507,
+     "invalid-call rate": 0.010084804033921613,
+     "over-abstention": 0.08253968253968254,
+     "false-answer rate": 0.04861111111111111,
+     "mean steps": 3.538523925385239,
+     "mean tokens": 6565.369829683698,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.9103641456582633,
+     "T2 para": 0.03431372549019608,
+     "T3": 0.9937694704049844,
+     "T4": 0.4981273408239701,
+     "T5": 0.9131944444444445,
+     "T5A": 0.963768115942029,
+     "score": 0.8288638503329157,
+     "strict score": 0.827059465189345,
+     "unsupported rate": 0.006570302233902759,
+     "citation support": 0.9934296977660972,
+     "unsupported T2": 0.008746355685131196,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.08,
+     "T1": 0.8883333333333333,
+     "answer correct": 0.8455026455026455,
+     "answer correct T2": 0.9187675070028011,
+     "answer correct T3": 0.9968847352024922,
+     "answer correct T4": 0.5655430711610487,
+     "evidence recall": 0.8925925925925926,
+     "evidence recall T2": 0.9439775910364145,
+     "evidence recall T3": 0.9984423676012462,
+     "evidence recall T4": 0.6966292134831461,
+     "evidence precision": 0.9326561324303987,
+     "wrong-citation rate": 0.07250996015936255,
+     "invalid-call rate": 0.001876172607879925,
+     "over-abstention": 0.06243386243386243,
+     "false-answer rate": 0.08680555555555555,
+     "mean steps": 3.4582319545823195,
+     "mean tokens": 6249.660178426602,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 1.0248674825818695,
+     "ci95": [
+      0.9849526254666666,
+      1.0571737445477307
+     ],
+     "differs": false
+    },
+    "diff": {
+     "T2": {
+      "point": 0.02801120448179273,
+      "ci95": [
+       -0.008549783549783516,
+       0.07197863064608337
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": 0.0,
+      "ci95": [
+       -0.046893601190476156,
+       0.03509548206800182
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": -0.006230529595015577,
+      "ci95": [
+       -0.06155038759689921,
+       0.016132310516653522
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": 0.02247191011235955,
+      "ci95": [
+       -0.08890681003584222,
+       0.12383928571428555
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.03819444444444431,
+      "ci95": [
+       -0.02615026208503215,
+       0.11111111111111116
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": 0.021739130434782594,
+      "ci95": [
+       0.0,
+       0.0679082491582492
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": 0.003924799588400085,
+      "ci95": [
+       -0.008184587793360601,
+       0.019806930693069297
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": -0.020000000000000018,
+      "ci95": [
+       -0.050696227764683806,
+       0.005090698040450181
+      ],
+      "differs": false
+     }
+    },
+    "arm": "P2",
+    "model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "reference_model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "subset": "8000",
+     "rank": null,
+     "full": false,
+     "lr": 0.0002,
+     "data": "p2"
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "train": 2.3663333333333334,
+     "eval": 1.6923333333333332,
+     "t1": 0.20133333333333334,
+     "t42": 1.028
+    }
+   },
+   "P2-Qwen2.5-3B-Instruct": {
+    "point": {
+     "T2": 0.9327731092436975,
+     "T2 para": 0.053921568627450976,
+     "T3": 1.0,
+     "T4": 0.5617977528089888,
+     "T5": 0.9097222222222222,
+     "T5A": 0.9275362318840579,
+     "score": 0.8510732710687272,
+     "strict score": 0.8477688242900157,
+     "unsupported rate": 0.0039164490861618795,
+     "citation support": 0.9960835509138382,
+     "unsupported T2": 0.0,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.125,
+     "T1": 0.865,
+     "answer correct": 0.8698412698412699,
+     "answer correct T2": 0.9411764705882353,
+     "answer correct T3": 1.0,
+     "answer correct T4": 0.6179775280898876,
+     "evidence recall": 0.8899470899470899,
+     "evidence recall T2": 0.9551820728291317,
+     "evidence recall T3": 1.0,
+     "evidence recall T4": 0.6704119850187266,
+     "evidence precision": 0.9251235271759788,
+     "wrong-citation rate": 0.1040863531225906,
+     "invalid-call rate": 0.01602425292334344,
+     "over-abstention": 0.050793650793650794,
+     "false-answer rate": 0.08333333333333333,
+     "mean steps": 3.7453365774533656,
+     "mean tokens": 6028.850770478508,
+     "search bypass": 0.0
+    },
+    "reference": {
+     "T2": 0.9215686274509804,
+     "T2 para": 0.0392156862745098,
+     "T3": 1.0,
+     "T4": 0.5617977528089888,
+     "T5": 0.9548611111111112,
+     "T5A": 0.9710144927536232,
+     "score": 0.8595568728427702,
+     "strict score": 0.8586888172872146,
+     "unsupported rate": 0.005333333333333333,
+     "citation support": 0.9946666666666667,
+     "unsupported T2": 0.011560693641618497,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.0,
+     "T1": 0.8816666666666667,
+     "answer correct": 0.8719576719576719,
+     "answer correct T2": 0.9327731092436975,
+     "answer correct T3": 1.0,
+     "answer correct T4": 0.6367041198501873,
+     "evidence recall": 0.8878306878306879,
+     "evidence recall T2": 0.9523809523809523,
+     "evidence recall T3": 1.0,
+     "evidence recall T4": 0.6666666666666666,
+     "evidence precision": 0.9234848484848485,
+     "wrong-citation rate": 0.102861562258314,
+     "invalid-call rate": 0.0040937002501705705,
+     "over-abstention": 0.06772486772486773,
+     "false-answer rate": 0.04513888888888889,
+     "mean steps": 3.5660989456609893,
+     "mean tokens": 5493.629359286294,
+     "search bypass": 0.0
+    },
+    "ratio": {
+     "point": 0.990130261251957,
+     "ci95": [
+      0.9528866764255567,
+      1.0295091984777025
+     ],
+     "differs": false
+    },
+    "diff": {
+     "T2": {
+      "point": 0.011204481792717047,
+      "ci95": [
+       -0.0313756368689209,
+       0.06014264130821196
+      ],
+      "differs": false
+     },
+     "T2 para": {
+      "point": 0.014705882352941173,
+      "ci95": [
+       -0.054570707070707034,
+       0.07142857142857142
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": 0.0,
+      "ci95": [
+       -0.08047819039198348,
+       0.09377467105263144
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": -0.04513888888888895,
+      "ci95": [
+       -0.1165201609376367,
+       0.011408730158730122
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": -0.0434782608695653,
+      "ci95": [
+       -0.11950088695371722,
+       0.007407407407407529
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": 0.0014168842471714571,
+      "ci95": [
+       -0.01316166286976126,
+       0.015213010156747411
+      ],
+      "differs": false
+     },
+     "T1": {
+      "point": -0.01666666666666672,
+      "ci95": [
+       -0.04938928289992129,
+       0.0
+      ],
+      "differs": false
+     }
+    },
+    "arm": "P2",
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "reference_model": "Qwen/Qwen2.5-3B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "settings": {
+     "subset": "8000",
+     "rank": null,
+     "full": false,
+     "lr": 0.0001,
+     "data": "p2"
+    },
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "gpu_hours": {
+     "train": 2.645,
+     "eval": 0.6873333333333335,
+     "t1": 0.08033333333333333,
+     "t42": 0.45966666666666667
+    }
+   }
+  },
+  "a1": {
+   "2000": {
+    "ratio": {
+     "facebook/MobileLLM-R1-140M": {
+      "point": 0.8380297266910257,
+      "ci95": [
+       0.7214760454622986,
+       0.9621093016598998
+      ],
+      "differs": true
+     },
+     "tiiuae/Falcon-H1-1.5B-Instruct": {
+      "point": 1.0188951063775098,
+      "ci95": [
+       0.9833617661675799,
+       1.052972003182999
+      ],
+      "differs": false
+     },
+     "Qwen/Qwen2.5-3B-Instruct": {
+      "point": 0.9648344097408635,
+      "ci95": [
+       0.9047456251340056,
+       1.0367621695511897
+      ],
+      "differs": false
+     }
+    },
+    "larger_minus_smaller": {
+     "tiiuae/Falcon-H1-1.5B-Instruct - facebook/MobileLLM-R1-140M": {
+      "point": 0.18086537968648408,
+      "ci95": [
+       0.05255999778139193,
+       0.3013009572637375
+      ],
+      "differs": true
+     },
+     "Qwen/Qwen2.5-3B-Instruct - facebook/MobileLLM-R1-140M": {
+      "point": 0.12680468304983783,
+      "ci95": [
+       -0.012322394626686528,
+       0.26302823820081095
+      ],
+      "differs": false
+     },
+     "Qwen/Qwen2.5-3B-Instruct - tiiuae/Falcon-H1-1.5B-Instruct": {
+      "point": -0.054060696636646255,
+      "ci95": [
+       -0.12372868347731655,
+       0.02516586105455972
+      ],
+      "differs": false
+     }
+    }
+   },
+   "4000": {
+    "ratio": {
+     "facebook/MobileLLM-R1-140M": {
+      "point": 0.8816273840035257,
+      "ci95": [
+       0.7882784524850318,
+       0.9703464272303779
+      ],
+      "differs": true
+     },
+     "tiiuae/Falcon-H1-1.5B-Instruct": {
+      "point": 1.0179561823676018,
+      "ci95": [
+       0.976010861005851,
+       1.057905783964213
+      ],
+      "differs": false
+     },
+     "Qwen/Qwen2.5-3B-Instruct": {
+      "point": 0.9869071078569842,
+      "ci95": [
+       0.9384050740815606,
+       1.0278794472557709
+      ],
+      "differs": false
+     }
+    },
+    "larger_minus_smaller": {
+     "tiiuae/Falcon-H1-1.5B-Instruct - facebook/MobileLLM-R1-140M": {
+      "point": 0.13632879836407608,
+      "ci95": [
+       0.04071781103034027,
+       0.24036597247641422
+      ],
+      "differs": true
+     },
+     "Qwen/Qwen2.5-3B-Instruct - facebook/MobileLLM-R1-140M": {
+      "point": 0.10527972385345852,
+      "ci95": [
+       0.009061995979780775,
+       0.20357934722151136
+      ],
+      "differs": true
+     },
+     "Qwen/Qwen2.5-3B-Instruct - tiiuae/Falcon-H1-1.5B-Instruct": {
+      "point": -0.031049074510617558,
+      "ci95": [
+       -0.09242568362640324,
+       0.030932230041788963
+      ],
+      "differs": false
+     }
+    }
+   }
+  },
+  "a3": {
+   "A3-bm25-Falcon-H1-1.5B-Instruct": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "arm": {
+     "T2": {
+      "n": 119.0,
+      "found_any": 0.9103641456582633,
+      "found_first": 0.9103641456582633,
+      "verbatim_first": 0.9159663865546218,
+      "searches": 1.0896358543417366
+     },
+     "T2 para": {
+      "n": 68.0,
+      "found_any": 0.12745098039215685,
+      "found_first": 0.12745098039215685,
+      "verbatim_first": 0.8676470588235294,
+      "searches": 1.0098039215686274
+     },
+     "T3": {
+      "n": 107.0,
+      "found_any": 1.0,
+      "found_first": 0.9719626168224299,
+      "verbatim_first": 0.0,
+      "searches": 2.0
+     },
+     "T4": {
+      "n": 89.0,
+      "found_any": 0.9250936329588014,
+      "found_first": 0.9138576779026217,
+      "verbatim_first": 0.7565543071161048,
+      "searches": 1.0823970037453183
+     },
+     "T2 para abstain unread": {
+      "per_seed": [
+       {
+        "n": 68,
+        "gold_seen": 8,
+        "abstain_unread": 7
+       },
+       {
+        "n": 68,
+        "gold_seen": 9,
+        "abstain_unread": 8
+       },
+       {
+        "n": 68,
+        "gold_seen": 9,
+        "abstain_unread": 8
+       }
+      ],
+      "mean": {
+       "n": 68.0,
+       "gold_seen": 8.666666666666666,
+       "abstain_unread": 7.666666666666667
+      }
+     },
+     "T3 reads": {
+      "per_seed": [
+       {
+        "n": 107,
+        "all_read": 104,
+        "one_section_reread": 0
+       },
+       {
+        "n": 107,
+        "all_read": 102,
+        "one_section_reread": 0
+       },
+       {
+        "n": 107,
+        "all_read": 104,
+        "one_section_reread": 0
+       }
+      ],
+      "mean": {
+       "n": 107.0,
+       "all_read": 103.33333333333333,
+       "one_section_reread": 0.0
+      }
+     }
+    },
+    "reference": {
+     "T2": {
+      "n": 119.0,
+      "found_any": 0.949579831932773,
+      "found_first": 0.949579831932773,
+      "verbatim_first": 0.9159663865546218,
+      "searches": 1.0952380952380951
+     },
+     "T2 para": {
+      "n": 68.0,
+      "found_any": 0.27450980392156865,
+      "found_first": 0.27450980392156865,
+      "verbatim_first": 0.8676470588235294,
+      "searches": 1.0098039215686274
+     },
+     "T3": {
+      "n": 107.0,
+      "found_any": 1.0,
+      "found_first": 1.0,
+      "verbatim_first": 0.0,
+      "searches": 2.0
+     },
+     "T4": {
+      "n": 89.0,
+      "found_any": 0.9288389513108615,
+      "found_first": 0.9213483146067416,
+      "verbatim_first": 0.7565543071161048,
+      "searches": 1.0711610486891385
+     },
+     "T2 para abstain unread": {
+      "per_seed": [
+       {
+        "n": 68,
+        "gold_seen": 19,
+        "abstain_unread": 16
+       },
+       {
+        "n": 68,
+        "gold_seen": 18,
+        "abstain_unread": 16
+       },
+       {
+        "n": 68,
+        "gold_seen": 19,
+        "abstain_unread": 16
+       }
+      ],
+      "mean": {
+       "n": 68.0,
+       "gold_seen": 18.666666666666668,
+       "abstain_unread": 16.0
+      }
+     },
+     "T3 reads": {
+      "per_seed": [
+       {
+        "n": 107,
+        "all_read": 107,
+        "one_section_reread": 0
+       },
+       {
+        "n": 107,
+        "all_read": 106,
+        "one_section_reread": 0
+       },
+       {
+        "n": 107,
+        "all_read": 107,
+        "one_section_reread": 0
+       }
+      ],
+      "mean": {
+       "n": 107.0,
+       "all_read": 106.66666666666667,
+       "one_section_reread": 0.0
+      }
+     }
+    }
+   },
+   "A3-bm25-Falcon-H1-3B-Instruct": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "arm": {
+     "T2": {
+      "n": 119.0,
+      "found_any": 0.907563025210084,
+      "found_first": 0.907563025210084,
+      "verbatim_first": 0.9271708683473389,
+      "searches": 1.0140056022408963
+     },
+     "T2 para": {
+      "n": 68.0,
+      "found_any": 0.12254901960784315,
+      "found_first": 0.12254901960784315,
+      "verbatim_first": 0.9019607843137255,
+      "searches": 1.0098039215686274
+     },
+     "T3": {
+      "n": 107.0,
+      "found_any": 0.9844236760124611,
+      "found_first": 0.9626168224299065,
+      "verbatim_first": 0.07165109034267912,
+      "searches": 1.9906542056074767
+     },
+     "T4": {
+      "n": 89.0,
+      "found_any": 0.9662921348314607,
+      "found_first": 0.9662921348314607,
+      "verbatim_first": 0.9438202247191011,
+      "searches": 1.0262172284644195
+     },
+     "T2 para abstain unread": {
+      "per_seed": [
+       {
+        "n": 68,
+        "gold_seen": 8,
+        "abstain_unread": 7
+       },
+       {
+        "n": 68,
+        "gold_seen": 8,
+        "abstain_unread": 6
+       },
+       {
+        "n": 68,
+        "gold_seen": 9,
+        "abstain_unread": 7
+       }
+      ],
+      "mean": {
+       "n": 68.0,
+       "gold_seen": 8.333333333333334,
+       "abstain_unread": 6.666666666666667
+      }
+     },
+     "T3 reads": {
+      "per_seed": [
+       {
+        "n": 107,
+        "all_read": 90,
+        "one_section_reread": 0
+       },
+       {
+        "n": 107,
+        "all_read": 103,
+        "one_section_reread": 0
+       },
+       {
+        "n": 107,
+        "all_read": 101,
+        "one_section_reread": 0
+       }
+      ],
+      "mean": {
+       "n": 107.0,
+       "all_read": 98.0,
+       "one_section_reread": 0.0
+      }
+     }
+    },
+    "reference": {
+     "T2": {
+      "n": 119.0,
+      "found_any": 0.949579831932773,
+      "found_first": 0.949579831932773,
+      "verbatim_first": 0.9271708683473389,
+      "searches": 1.0084033613445378
+     },
+     "T2 para": {
+      "n": 68.0,
+      "found_any": 0.27941176470588236,
+      "found_first": 0.27941176470588236,
+      "verbatim_first": 0.9019607843137255,
+      "searches": 1.0
+     },
+     "T3": {
+      "n": 107.0,
+      "found_any": 1.0,
+      "found_first": 0.9968847352024922,
+      "verbatim_first": 0.07165109034267912,
+      "searches": 1.9906542056074767
+     },
+     "T4": {
+      "n": 89.0,
+      "found_any": 1.0,
+      "found_first": 1.0,
+      "verbatim_first": 0.9438202247191011,
+      "searches": 1.0187265917602997
+     },
+     "T2 para abstain unread": {
+      "per_seed": [
+       {
+        "n": 68,
+        "gold_seen": 19,
+        "abstain_unread": 16
+       },
+       {
+        "n": 68,
+        "gold_seen": 19,
+        "abstain_unread": 15
+       },
+       {
+        "n": 68,
+        "gold_seen": 19,
+        "abstain_unread": 15
+       }
+      ],
+      "mean": {
+       "n": 68.0,
+       "gold_seen": 19.0,
+       "abstain_unread": 15.333333333333334
+      }
+     },
+     "T3 reads": {
+      "per_seed": [
+       {
+        "n": 107,
+        "all_read": 98,
+        "one_section_reread": 0
+       },
+       {
+        "n": 107,
+        "all_read": 107,
+        "one_section_reread": 0
+       },
+       {
+        "n": 107,
+        "all_read": 107,
+        "one_section_reread": 0
+       }
+      ],
+      "mean": {
+       "n": 107.0,
+       "all_read": 104.0,
+       "one_section_reread": 0.0
+      }
+     }
+    }
+   },
+   "A3-bm25-MobileLLM-R1-140M": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "arm": {
+     "T2": {
+      "n": 119.0,
+      "found_any": 0.9019607843137255,
+      "found_first": 0.9019607843137255,
+      "verbatim_first": 0.8851540616246498,
+      "searches": 1.1092436974789917
+     },
+     "T2 para": {
+      "n": 68.0,
+      "found_any": 0.11274509803921569,
+      "found_first": 0.11274509803921569,
+      "verbatim_first": 0.8676470588235294,
+      "searches": 1.1274509803921569
+     },
+     "T3": {
+      "n": 107.0,
+      "found_any": 0.9532710280373832,
+      "found_first": 0.9314641744548285,
+      "verbatim_first": 0.0,
+      "searches": 1.8629283489096575
+     },
+     "T4": {
+      "n": 89.0,
+      "found_any": 0.7902621722846441,
+      "found_first": 0.7902621722846441,
+      "verbatim_first": 0.5730337078651685,
+      "searches": 1.1685393258426966
+     },
+     "T2 para abstain unread": {
+      "per_seed": [
+       {
+        "n": 68,
+        "gold_seen": 9,
+        "abstain_unread": 6
+       },
+       {
+        "n": 68,
+        "gold_seen": 7,
+        "abstain_unread": 6
+       },
+       {
+        "n": 68,
+        "gold_seen": 7,
+        "abstain_unread": 4
+       }
+      ],
+      "mean": {
+       "n": 68.0,
+       "gold_seen": 7.666666666666667,
+       "abstain_unread": 5.333333333333333
+      }
+     },
+     "T3 reads": {
+      "per_seed": [
+       {
+        "n": 107,
+        "all_read": 95,
+        "one_section_reread": 2
+       },
+       {
+        "n": 107,
+        "all_read": 79,
+        "one_section_reread": 1
+       },
+       {
+        "n": 107,
+        "all_read": 86,
+        "one_section_reread": 0
+       }
+      ],
+      "mean": {
+       "n": 107.0,
+       "all_read": 86.66666666666667,
+       "one_section_reread": 1.0
+      }
+     }
+    },
+    "reference": {
+     "T2": {
+      "n": 119.0,
+      "found_any": 0.9467787114845937,
+      "found_first": 0.9467787114845937,
+      "verbatim_first": 0.8851540616246498,
+      "searches": 1.2156862745098038
+     },
+     "T2 para": {
+      "n": 68.0,
+      "found_any": 0.2696078431372549,
+      "found_first": 0.2696078431372549,
+      "verbatim_first": 0.8676470588235294,
+      "searches": 1.2303921568627452
+     },
+     "T3": {
+      "n": 107.0,
+      "found_any": 0.9532710280373832,
+      "found_first": 0.9470404984423676,
+      "verbatim_first": 0.0,
+      "searches": 1.8753894080996885
+     },
+     "T4": {
+      "n": 89.0,
+      "found_any": 0.797752808988764,
+      "found_first": 0.7902621722846441,
+      "verbatim_first": 0.5730337078651685,
+      "searches": 1.3558052434456929
+     },
+     "T2 para abstain unread": {
+      "per_seed": [
+       {
+        "n": 68,
+        "gold_seen": 19,
+        "abstain_unread": 15
+       },
+       {
+        "n": 68,
+        "gold_seen": 18,
+        "abstain_unread": 15
+       },
+       {
+        "n": 68,
+        "gold_seen": 18,
+        "abstain_unread": 6
+       }
+      ],
+      "mean": {
+       "n": 68.0,
+       "gold_seen": 18.333333333333332,
+       "abstain_unread": 12.0
+      }
+     },
+     "T3 reads": {
+      "per_seed": [
+       {
+        "n": 107,
+        "all_read": 103,
+        "one_section_reread": 0
+       },
+       {
+        "n": 107,
+        "all_read": 85,
+        "one_section_reread": 1
+       },
+       {
+        "n": 107,
+        "all_read": 91,
+        "one_section_reread": 0
+       }
+      ],
+      "mean": {
+       "n": 107.0,
+       "all_read": 93.0,
+       "one_section_reread": 0.3333333333333333
+      }
+     }
+    }
+   },
+   "A3-gold-Falcon-H1-1.5B-Instruct": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "arm": {
+     "T2": {
+      "n": 119.0,
+      "found_any": 1.0,
+      "found_first": 1.0,
+      "verbatim_first": 0.9159663865546218,
+      "searches": 1.0924369747899159
+     },
+     "T2 para": {
+      "n": 68.0,
+      "found_any": 1.0,
+      "found_first": 1.0,
+      "verbatim_first": 0.8676470588235294,
+      "searches": 1.0196078431372548
+     },
+     "T3": {
+      "n": 107.0,
+      "found_any": 1.0,
+      "found_first": 1.0,
+      "verbatim_first": 0.0,
+      "searches": 2.0
+     },
+     "T4": {
+      "n": 89.0,
+      "found_any": 0.9925093632958801,
+      "found_first": 0.9925093632958801,
+      "verbatim_first": 0.7565543071161048,
+      "searches": 1.0674157303370786
+     },
+     "T2 para abstain unread": {
+      "per_seed": [
+       {
+        "n": 68,
+        "gold_seen": 68,
+        "abstain_unread": 64
+       },
+       {
+        "n": 68,
+        "gold_seen": 68,
+        "abstain_unread": 63
+       },
+       {
+        "n": 68,
+        "gold_seen": 68,
+        "abstain_unread": 63
+       }
+      ],
+      "mean": {
+       "n": 68.0,
+       "gold_seen": 68.0,
+       "abstain_unread": 63.333333333333336
+      }
+     },
+     "T3 reads": {
+      "per_seed": [
+       {
+        "n": 107,
+        "all_read": 105,
+        "one_section_reread": 0
+       },
+       {
+        "n": 107,
+        "all_read": 107,
+        "one_section_reread": 0
+       },
+       {
+        "n": 107,
+        "all_read": 105,
+        "one_section_reread": 1
+       }
+      ],
+      "mean": {
+       "n": 107.0,
+       "all_read": 105.66666666666667,
+       "one_section_reread": 0.3333333333333333
+      }
+     }
+    },
+    "reference": {
+     "T2": {
+      "n": 119.0,
+      "found_any": 0.949579831932773,
+      "found_first": 0.949579831932773,
+      "verbatim_first": 0.9159663865546218,
+      "searches": 1.0952380952380951
+     },
+     "T2 para": {
+      "n": 68.0,
+      "found_any": 0.27450980392156865,
+      "found_first": 0.27450980392156865,
+      "verbatim_first": 0.8676470588235294,
+      "searches": 1.0098039215686274
+     },
+     "T3": {
+      "n": 107.0,
+      "found_any": 1.0,
+      "found_first": 1.0,
+      "verbatim_first": 0.0,
+      "searches": 2.0
+     },
+     "T4": {
+      "n": 89.0,
+      "found_any": 0.9288389513108615,
+      "found_first": 0.9213483146067416,
+      "verbatim_first": 0.7565543071161048,
+      "searches": 1.0711610486891385
+     },
+     "T2 para abstain unread": {
+      "per_seed": [
+       {
+        "n": 68,
+        "gold_seen": 19,
+        "abstain_unread": 16
+       },
+       {
+        "n": 68,
+        "gold_seen": 18,
+        "abstain_unread": 16
+       },
+       {
+        "n": 68,
+        "gold_seen": 19,
+        "abstain_unread": 16
+       }
+      ],
+      "mean": {
+       "n": 68.0,
+       "gold_seen": 18.666666666666668,
+       "abstain_unread": 16.0
+      }
+     },
+     "T3 reads": {
+      "per_seed": [
+       {
+        "n": 107,
+        "all_read": 107,
+        "one_section_reread": 0
+       },
+       {
+        "n": 107,
+        "all_read": 106,
+        "one_section_reread": 0
+       },
+       {
+        "n": 107,
+        "all_read": 107,
+        "one_section_reread": 0
+       }
+      ],
+      "mean": {
+       "n": 107.0,
+       "all_read": 106.66666666666667,
+       "one_section_reread": 0.0
+      }
+     }
+    }
+   },
+   "A3-gold-Falcon-H1-3B-Instruct": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "arm": {
+     "T2": {
+      "n": 119.0,
+      "found_any": 1.0,
+      "found_first": 1.0,
+      "verbatim_first": 0.9271708683473389,
+      "searches": 1.0
+     },
+     "T2 para": {
+      "n": 68.0,
+      "found_any": 1.0,
+      "found_first": 1.0,
+      "verbatim_first": 0.9019607843137255,
+      "searches": 1.0
+     },
+     "T3": {
+      "n": 107.0,
+      "found_any": 1.0,
+      "found_first": 1.0,
+      "verbatim_first": 0.07165109034267912,
+      "searches": 1.9937694704049844
+     },
+     "T4": {
+      "n": 89.0,
+      "found_any": 1.0,
+      "found_first": 1.0,
+      "verbatim_first": 0.9438202247191011,
+      "searches": 1.0187265917602997
+     },
+     "T2 para abstain unread": {
+      "per_seed": [
+       {
+        "n": 68,
+        "gold_seen": 68,
+        "abstain_unread": 62
+       },
+       {
+        "n": 68,
+        "gold_seen": 68,
+        "abstain_unread": 53
+       },
+       {
+        "n": 68,
+        "gold_seen": 68,
+        "abstain_unread": 53
+       }
+      ],
+      "mean": {
+       "n": 68.0,
+       "gold_seen": 68.0,
+       "abstain_unread": 56.0
+      }
+     },
+     "T3 reads": {
+      "per_seed": [
+       {
+        "n": 107,
+        "all_read": 107,
+        "one_section_reread": 0
+       },
+       {
+        "n": 107,
+        "all_read": 107,
+        "one_section_reread": 0
+       },
+       {
+        "n": 107,
+        "all_read": 107,
+        "one_section_reread": 0
+       }
+      ],
+      "mean": {
+       "n": 107.0,
+       "all_read": 107.0,
+       "one_section_reread": 0.0
+      }
+     }
+    },
+    "reference": {
+     "T2": {
+      "n": 119.0,
+      "found_any": 0.949579831932773,
+      "found_first": 0.949579831932773,
+      "verbatim_first": 0.9271708683473389,
+      "searches": 1.0084033613445378
+     },
+     "T2 para": {
+      "n": 68.0,
+      "found_any": 0.27941176470588236,
+      "found_first": 0.27941176470588236,
+      "verbatim_first": 0.9019607843137255,
+      "searches": 1.0
+     },
+     "T3": {
+      "n": 107.0,
+      "found_any": 1.0,
+      "found_first": 0.9968847352024922,
+      "verbatim_first": 0.07165109034267912,
+      "searches": 1.9906542056074767
+     },
+     "T4": {
+      "n": 89.0,
+      "found_any": 1.0,
+      "found_first": 1.0,
+      "verbatim_first": 0.9438202247191011,
+      "searches": 1.0187265917602997
+     },
+     "T2 para abstain unread": {
+      "per_seed": [
+       {
+        "n": 68,
+        "gold_seen": 19,
+        "abstain_unread": 16
+       },
+       {
+        "n": 68,
+        "gold_seen": 19,
+        "abstain_unread": 15
+       },
+       {
+        "n": 68,
+        "gold_seen": 19,
+        "abstain_unread": 15
+       }
+      ],
+      "mean": {
+       "n": 68.0,
+       "gold_seen": 19.0,
+       "abstain_unread": 15.333333333333334
+      }
+     },
+     "T3 reads": {
+      "per_seed": [
+       {
+        "n": 107,
+        "all_read": 98,
+        "one_section_reread": 0
+       },
+       {
+        "n": 107,
+        "all_read": 107,
+        "one_section_reread": 0
+       },
+       {
+        "n": 107,
+        "all_read": 107,
+        "one_section_reread": 0
+       }
+      ],
+      "mean": {
+       "n": 107.0,
+       "all_read": 104.0,
+       "one_section_reread": 0.0
+      }
+     }
+    }
+   },
+   "A3-gold-MobileLLM-R1-140M": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "arm": {
+     "T2": {
+      "n": 119.0,
+      "found_any": 1.0,
+      "found_first": 1.0,
+      "verbatim_first": 0.8851540616246498,
+      "searches": 1.112044817927171
+     },
+     "T2 para": {
+      "n": 68.0,
+      "found_any": 1.0,
+      "found_first": 1.0,
+      "verbatim_first": 0.8676470588235294,
+      "searches": 1.1225490196078431
+     },
+     "T3": {
+      "n": 107.0,
+      "found_any": 0.9532710280373832,
+      "found_first": 0.9532710280373832,
+      "verbatim_first": 0.0,
+      "searches": 1.8629283489096575
+     },
+     "T4": {
+      "n": 89.0,
+      "found_any": 0.947565543071161,
+      "found_first": 0.947565543071161,
+      "verbatim_first": 0.5730337078651685,
+      "searches": 1.194756554307116
+     },
+     "T2 para abstain unread": {
+      "per_seed": [
+       {
+        "n": 68,
+        "gold_seen": 68,
+        "abstain_unread": 48
+       },
+       {
+        "n": 68,
+        "gold_seen": 68,
+        "abstain_unread": 50
+       },
+       {
+        "n": 68,
+        "gold_seen": 68,
+        "abstain_unread": 18
+       }
+      ],
+      "mean": {
+       "n": 68.0,
+       "gold_seen": 68.0,
+       "abstain_unread": 38.666666666666664
+      }
+     },
+     "T3 reads": {
+      "per_seed": [
+       {
+        "n": 107,
+        "all_read": 4,
+        "one_section_reread": 103
+       },
+       {
+        "n": 107,
+        "all_read": 0,
+        "one_section_reread": 87
+       },
+       {
+        "n": 107,
+        "all_read": 0,
+        "one_section_reread": 99
+       }
+      ],
+      "mean": {
+       "n": 107.0,
+       "all_read": 1.3333333333333333,
+       "one_section_reread": 96.33333333333333
+      }
+     }
+    },
+    "reference": {
+     "T2": {
+      "n": 119.0,
+      "found_any": 0.9467787114845937,
+      "found_first": 0.9467787114845937,
+      "verbatim_first": 0.8851540616246498,
+      "searches": 1.2156862745098038
+     },
+     "T2 para": {
+      "n": 68.0,
+      "found_any": 0.2696078431372549,
+      "found_first": 0.2696078431372549,
+      "verbatim_first": 0.8676470588235294,
+      "searches": 1.2303921568627452
+     },
+     "T3": {
+      "n": 107.0,
+      "found_any": 0.9532710280373832,
+      "found_first": 0.9470404984423676,
+      "verbatim_first": 0.0,
+      "searches": 1.8753894080996885
+     },
+     "T4": {
+      "n": 89.0,
+      "found_any": 0.797752808988764,
+      "found_first": 0.7902621722846441,
+      "verbatim_first": 0.5730337078651685,
+      "searches": 1.3558052434456929
+     },
+     "T2 para abstain unread": {
+      "per_seed": [
+       {
+        "n": 68,
+        "gold_seen": 19,
+        "abstain_unread": 15
+       },
+       {
+        "n": 68,
+        "gold_seen": 18,
+        "abstain_unread": 15
+       },
+       {
+        "n": 68,
+        "gold_seen": 18,
+        "abstain_unread": 6
+       }
+      ],
+      "mean": {
+       "n": 68.0,
+       "gold_seen": 18.333333333333332,
+       "abstain_unread": 12.0
+      }
+     },
+     "T3 reads": {
+      "per_seed": [
+       {
+        "n": 107,
+        "all_read": 103,
+        "one_section_reread": 0
+       },
+       {
+        "n": 107,
+        "all_read": 85,
+        "one_section_reread": 1
+       },
+       {
+        "n": 107,
+        "all_read": 91,
+        "one_section_reread": 0
+       }
+      ],
+      "mean": {
+       "n": 107.0,
+       "all_read": 93.0,
+       "one_section_reread": 0.3333333333333333
+      }
+     }
+    }
+   }
+  },
+  "a5_bound": {
+   "m3_seed0": {
+    "facebook/MobileLLM-R1-140M": {
+     "failed": 199,
+     "with_invalid": 31,
+     "share": 0.15577889447236182
+    },
+    "facebook/MobileLLM-R1-360M": {
+     "failed": 196,
+     "with_invalid": 26,
+     "share": 0.1326530612244898
+    },
+    "tiiuae/Falcon-H1-0.5B-Instruct": {
+     "failed": 140,
+     "with_invalid": 4,
+     "share": 0.02857142857142857
+    },
+    "facebook/MobileLLM-R1-950M": {
+     "failed": 175,
+     "with_invalid": 16,
+     "share": 0.09142857142857143
+    },
+    "tiiuae/Falcon-H1-1.5B-Instruct": {
+     "failed": 131,
+     "with_invalid": 4,
+     "share": 0.030534351145038167
+    },
+    "tiiuae/Falcon-H1-3B-Instruct": {
+     "failed": 116,
+     "with_invalid": 3,
+     "share": 0.02586206896551724
+    },
+    "HuggingFaceTB/SmolLM2-135M-Instruct": {
+     "failed": 204,
+     "with_invalid": 30,
+     "share": 0.14705882352941177
+    },
+    "google/gemma-3-270m-it": {
+     "failed": 208,
+     "with_invalid": 33,
+     "share": 0.15865384615384615
+    },
+    "HuggingFaceTB/SmolLM2-360M-Instruct": {
+     "failed": 177,
+     "with_invalid": 14,
+     "share": 0.07909604519774012
+    },
+    "Qwen/Qwen2.5-0.5B-Instruct": {
+     "failed": 157,
+     "with_invalid": 1,
+     "share": 0.006369426751592357
+    },
+    "google/gemma-3-1b-it": {
+     "failed": 166,
+     "with_invalid": 15,
+     "share": 0.09036144578313253
+    },
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+     "failed": 147,
+     "with_invalid": 6,
+     "share": 0.04081632653061224
+    },
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct": {
+     "failed": 150,
+     "with_invalid": 14,
+     "share": 0.09333333333333334
+    },
+    "Qwen/Qwen2.5-3B-Instruct": {
+     "failed": 130,
+     "with_invalid": 8,
+     "share": 0.06153846153846154
+    },
+    "google/gemma-3-4b-it": {
+     "failed": 159,
+     "with_invalid": 37,
+     "share": 0.23270440251572327
+    },
+    "Qwen/Qwen2.5-7B-Instruct": {
+     "failed": 111,
+     "with_invalid": 11,
+     "share": 0.0990990990990991
+    },
+    "tiiuae/Falcon-H1-7B-Instruct": {
+     "failed": 102,
+     "with_invalid": 8,
+     "share": 0.0784313725490196
+    }
+   },
+   "a5_runs": {
+    "A5-MobileLLM-R1-140M": {
+     "failed": 199,
+     "with_invalid": 12,
+     "share": 0.06030150753768844
+    },
+    "A5-Falcon-H1-1.5B-Instruct": {
+     "failed": 129,
+     "with_invalid": 3,
+     "share": 0.023255813953488372
+    }
+   }
+  }
+ },
+ "t42": {
+  "groups": {
+   "P1-page16k-Falcon-H1-1.5B-Instruct": {
+    "point": {
+     "T2": 0.8457300275482094,
+     "T2 para": NaN,
+     "T3": 0.7444444444444444,
+     "T4": 0.4108527131782946,
+     "T5": 0.9479166666666666,
+     "T5A": 0.962962962962963,
+     "score": 0.7372359629594036,
+     "strict score": 0.7339430910585774,
+     "unsupported rate": 0.03636363636363636,
+     "citation support": 0.9636363636363636,
+     "unsupported T2": 0.026785714285714284,
+     "unsupported T3": 0.058823529411764705,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.2,
+     "T1": NaN,
+     "answer correct": 0.7594501718213058,
+     "answer correct T2": 0.8512396694214877,
+     "answer correct T3": 0.8222222222222222,
+     "answer correct T4": 0.4573643410852713,
+     "evidence recall": 0.8505154639175257,
+     "evidence recall T2": 0.90633608815427,
+     "evidence recall T3": 0.8777777777777778,
+     "evidence recall T4": 0.6744186046511628,
+     "evidence precision": 0.9521515735388567,
+     "wrong-citation rate": 0.054365733113673806,
+     "invalid-call rate": 0.010260795211628902,
+     "over-abstention": 0.09450171821305842,
+     "false-answer rate": 0.052083333333333336,
+     "mean steps": 3.0219638242894056,
+     "mean tokens": 5799.928940568476,
+     "search bypass": 0.0,
+     "T2 page 1": 0.8958333333333334,
+     "T2 later page": 0.8039215686274509,
+     "T3 page 1": 0.880952380952381,
+     "T3 later page": 0.5952380952380952
+    },
+    "reference": {
+     "T2": 0.71900826446281,
+     "T2 para": NaN,
+     "T3": 0.5444444444444444,
+     "T4": 0.4186046511627907,
+     "T5": 0.9427083333333334,
+     "T5A": 0.9555555555555556,
+     "score": 0.6561914233508446,
+     "strict score": 0.6528985514500182,
+     "unsupported rate": 0.1299559471365639,
+     "citation support": 0.8700440528634361,
+     "unsupported T2": 0.13372093023255813,
+     "unsupported T3": 0.11235955056179775,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.2727272727272727,
+     "T1": NaN,
+     "answer correct": 0.6512027491408935,
+     "answer correct T2": 0.7272727272727273,
+     "answer correct T3": 0.6,
+     "answer correct T4": 0.4728682170542636,
+     "evidence recall": 0.8702749140893471,
+     "evidence recall T2": 0.9256198347107438,
+     "evidence recall T3": 0.9277777777777778,
+     "evidence recall T4": 0.6744186046511628,
+     "evidence precision": 0.9411027568922308,
+     "wrong-citation rate": 0.07086614173228346,
+     "invalid-call rate": 0.007503126302626094,
+     "over-abstention": 0.08419243986254296,
+     "false-answer rate": 0.057291666666666664,
+     "mean steps": 3.099483204134367,
+     "mean tokens": 5482.356589147287,
+     "search bypass": 0.0,
+     "T2 page 1": 0.9010416666666666,
+     "T2 later page": 0.4117647058823529,
+     "T3 page 1": 0.880952380952381,
+     "T3 later page": 0.21428571428571427
+    },
+    "ratio": {
+     "point": 1.1235074655421504,
+     "ci95": [
+      1.0518570179837117,
+      1.2015851057081088
+     ],
+     "differs": true
+    },
+    "diff": {
+     "T2": {
+      "point": 0.1267217630853994,
+      "ci95": [
+       0.05555555555555558,
+       0.1923076923076923
+      ],
+      "differs": true
+     },
+     "T2 para": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": 0.19999999999999996,
+      "ci95": [
+       0.042735042735042694,
+       0.3589999999999998
+      ],
+      "differs": true
+     },
+     "T4": {
+      "point": -0.007751937984496138,
+      "ci95": [
+       -0.04301075268817206,
+       0.0
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.005208333333333259,
+      "ci95": [
+       0.0,
+       0.02565104166666663
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": 0.007407407407407418,
+      "ci95": [
+       0.0,
+       0.03335470085470084
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": 0.09359231077292751,
+      "ci95": [
+       0.030846871132452245,
+       0.1521785462978563
+      ],
+      "differs": true
+     },
+     "T1": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     },
+     "T2 page 1": {
+      "point": -0.005208333333333259,
+      "ci95": [
+       -0.032264621033307066,
+       0.0
+      ],
+      "differs": false
+     },
+     "T2 later page": {
+      "point": 0.392156862745098,
+      "ci95": [
+       0.23650935882118676,
+       0.6458639705882351
+      ],
+      "differs": true
+     },
+     "T3 page 1": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T3 later page": {
+      "point": 0.38095238095238093,
+      "ci95": [
+       0.06666666666666665,
+       0.6191269841269837
+      ],
+      "differs": true
+     }
+    },
+    "arm": "P1-page16k",
+    "model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "infra_failed": [
+     4,
+     2,
+     1
+    ],
+    "later_page_read_share": {
+     "arm": 0.021551724137931036,
+     "reference": 0.020804438280166437
+    }
+   },
+   "P1-page16k-Falcon-H1-3B-Instruct": {
+    "point": {
+     "T2": 0.8925619834710744,
+     "T2 para": NaN,
+     "T3": 0.7777777777777778,
+     "T4": 0.44961240310077516,
+     "T5": 0.9635416666666666,
+     "T5A": 0.9851851851851853,
+     "score": 0.7708734577540735,
+     "strict score": 0.7688826691865804,
+     "unsupported rate": 0.015730337078651686,
+     "citation support": 0.9842696629213483,
+     "unsupported T2": 0.02040816326530612,
+     "unsupported T3": 0.0,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.0,
+     "T1": NaN,
+     "answer correct": 0.8230240549828178,
+     "answer correct T2": 0.9035812672176309,
+     "answer correct T3": 0.8666666666666667,
+     "answer correct T4": 0.5658914728682171,
+     "evidence recall": 0.8599656357388317,
+     "evidence recall T2": 0.928374655647383,
+     "evidence recall T3": 0.8944444444444445,
+     "evidence recall T4": 0.6434108527131783,
+     "evidence precision": 0.9342679127725857,
+     "wrong-citation rate": 0.0704,
+     "invalid-call rate": 0.003426124197002141,
+     "over-abstention": 0.070446735395189,
+     "false-answer rate": 0.03125,
+     "mean steps": 3.016795865633075,
+     "mean tokens": 5798.3630490956075,
+     "search bypass": 0.0,
+     "T2 page 1": 0.9270833333333334,
+     "T2 later page": 0.9019607843137255,
+     "T3 page 1": 0.880952380952381,
+     "T3 later page": 0.6428571428571429
+    },
+    "reference": {
+     "T2": 0.7300275482093663,
+     "T2 para": NaN,
+     "T3": 0.5444444444444444,
+     "T4": 0.4418604651162791,
+     "T5": 0.9739583333333334,
+     "T5A": 0.9851851851851853,
+     "score": 0.6725726977758558,
+     "strict score": 0.6705819092083627,
+     "unsupported rate": 0.09692671394799054,
+     "citation support": 0.9030732860520094,
+     "unsupported T2": 0.11076923076923077,
+     "unsupported T3": 0.05952380952380952,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.0,
+     "T1": NaN,
+     "answer correct": 0.6821305841924399,
+     "answer correct T2": 0.7410468319559229,
+     "answer correct T3": 0.6333333333333333,
+     "answer correct T4": 0.5503875968992248,
+     "evidence recall": 0.8221649484536082,
+     "evidence recall T2": 0.8760330578512396,
+     "evidence recall T3": 0.8611111111111112,
+     "evidence recall T4": 0.6434108527131783,
+     "evidence precision": 0.927367055771725,
+     "wrong-citation rate": 0.08099173553719008,
+     "invalid-call rate": 0.005857740585774059,
+     "over-abstention": 0.10481099656357389,
+     "false-answer rate": 0.026041666666666668,
+     "mean steps": 3.0878552971576227,
+     "mean tokens": 5487.905684754522,
+     "search bypass": 0.0,
+     "T2 page 1": 0.9270833333333334,
+     "T2 later page": 0.4313725490196078,
+     "T3 page 1": 0.880952380952381,
+     "T3 later page": 0.21428571428571427
+    },
+    "ratio": {
+     "point": 1.1461563341825953,
+     "ci95": [
+      1.0665786415987994,
+      1.2503095176023704
+     ],
+     "differs": true
+    },
+    "diff": {
+     "T2": {
+      "point": 0.16253443526170808,
+      "ci95": [
+       0.08469639507381126,
+       0.24176148335440373
+      ],
+      "differs": true
+     },
+     "T2 para": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": 0.2333333333333334,
+      "ci95": [
+       0.049984567901234636,
+       0.4197665056360708
+      ],
+      "differs": true
+     },
+     "T4": {
+      "point": 0.007751937984496082,
+      "ci95": [
+       0.0,
+       0.04040404040404039
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": -0.01041666666666674,
+      "ci95": [
+       -0.031746031746031744,
+       0.0
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": 0.0811963768693389,
+      "ci95": [
+       0.019219559119677855,
+       0.13927426778965743
+      ],
+      "differs": true
+     },
+     "T1": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     },
+     "T2 page 1": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T2 later page": {
+      "point": 0.4705882352941177,
+      "ci95": [
+       0.33333333333333337,
+       0.7111904761904759
+      ],
+      "differs": true
+     },
+     "T3 page 1": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T3 later page": {
+      "point": 0.4285714285714286,
+      "ci95": [
+       0.08333333333333331,
+       0.6970454545454542
+      ],
+      "differs": true
+     }
+    },
+    "arm": "P1-page16k",
+    "model": "tiiuae/Falcon-H1-3B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "infra_failed": [
+     3,
+     2,
+     0
+    ],
+    "later_page_read_share": {
+     "arm": 0.008559201141226819,
+     "reference": 0.006906077348066298
+    }
+   },
+   "P1-page16k-Qwen2.5-3B-Instruct": {
+    "point": {
+     "T2": 0.8787878787878788,
+     "T2 para": NaN,
+     "T3": 0.8111111111111111,
+     "T4": 0.4806201550387597,
+     "T5": 0.96875,
+     "T5A": 0.9777777777777777,
+     "score": 0.7848172862344374,
+     "strict score": 0.7848172862344374,
+     "unsupported rate": 0.018140589569160998,
+     "citation support": 0.981859410430839,
+     "unsupported T2": 0.017699115044247787,
+     "unsupported T3": 0.02247191011235955,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.0,
+     "T1": NaN,
+     "answer correct": 0.7955326460481099,
+     "answer correct T2": 0.8815426997245179,
+     "answer correct T3": 0.9,
+     "answer correct T4": 0.4806201550387597,
+     "evidence recall": 0.8711340206185567,
+     "evidence recall T2": 0.928374655647383,
+     "evidence recall T3": 0.9111111111111111,
+     "evidence recall T4": 0.6821705426356589,
+     "evidence precision": 0.9703989703989705,
+     "wrong-citation rate": 0.048465266558966075,
+     "invalid-call rate": 0.00503989920201596,
+     "over-abstention": 0.10652920962199312,
+     "false-answer rate": 0.020833333333333332,
+     "mean steps": 3.0762273901808785,
+     "mean tokens": 5100.31007751938,
+     "search bypass": 0.0,
+     "T2 page 1": 0.921875,
+     "T2 later page": 0.8823529411764706,
+     "T3 page 1": 0.8333333333333333,
+     "T3 later page": 0.7619047619047619
+    },
+    "reference": {
+     "T2": 0.7272727272727273,
+     "T2 para": NaN,
+     "T3": 0.5333333333333333,
+     "T4": 0.4806201550387597,
+     "T5": 0.9635416666666666,
+     "T5A": 0.9777777777777777,
+     "score": 0.6761919705778717,
+     "strict score": 0.6761919705778717,
+     "unsupported rate": 0.0958904109589041,
+     "citation support": 0.904109589041096,
+     "unsupported T2": 0.11711711711711711,
+     "unsupported T3": 0.033707865168539325,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.0,
+     "T1": NaN,
+     "answer correct": 0.6580756013745704,
+     "answer correct T2": 0.7300275482093664,
+     "answer correct T3": 0.6222222222222222,
+     "answer correct T4": 0.4806201550387597,
+     "evidence recall": 0.8625429553264605,
+     "evidence recall T2": 0.9118457300275482,
+     "evidence recall T3": 0.9111111111111111,
+     "evidence recall T4": 0.689922480620155,
+     "evidence precision": 0.9684244791666667,
+     "wrong-citation rate": 0.05501618122977346,
+     "invalid-call rate": 0.002932551319648094,
+     "over-abstention": 0.11855670103092783,
+     "false-answer rate": 0.036458333333333336,
+     "mean steps": 3.0839793281653747,
+     "mean tokens": 4539.948320413437,
+     "search bypass": 0.0,
+     "T2 page 1": 0.921875,
+     "T2 later page": 0.40196078431372545,
+     "T3 page 1": 0.8333333333333333,
+     "T3 later page": 0.2380952380952381
+    },
+    "ratio": {
+     "point": 1.1606427174279144,
+     "ci95": [
+      1.1023406798909912,
+      1.256413346301195
+     ],
+     "differs": true
+    },
+    "diff": {
+     "T2": {
+      "point": 0.1515151515151515,
+      "ci95": [
+       0.05072234452394057,
+       0.23220260351751823
+      ],
+      "differs": true
+     },
+     "T2 para": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": 0.2777777777777778,
+      "ci95": [
+       0.18181818181818177,
+       0.45004032258064497
+      ],
+      "differs": true
+     },
+     "T4": {
+      "point": 0.0,
+      "ci95": [
+       -0.038480392156862796,
+       0.0377394225271584
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.00520833333333337,
+      "ci95": [
+       0.0,
+       0.028384212149244484
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": 0.07774982138974307,
+      "ci95": [
+       0.036654909527783296,
+       0.13690438644226682
+      ],
+      "differs": true
+     },
+     "T1": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     },
+     "T2 page 1": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T2 later page": {
+      "point": 0.4803921568627451,
+      "ci95": [
+       0.27994444444444455,
+       0.6666666666666667
+      ],
+      "differs": true
+     },
+     "T3 page 1": {
+      "point": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "differs": false
+     },
+     "T3 later page": {
+      "point": 0.5238095238095237,
+      "ci95": [
+       0.33333333333333337,
+       0.7254901960784313
+      ],
+      "differs": true
+     }
+    },
+    "arm": "P1-page16k",
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "later_page_read_share": {
+     "arm": 0.022377622377622378,
+     "reference": 0.02094972067039106
+    }
+   },
+   "P2-Falcon-H1-1.5B-Instruct-t42": {
+    "point": {
+     "T2": 0.8264462809917356,
+     "T2 para": NaN,
+     "T3": 0.6,
+     "T4": 0.4728682170542635,
+     "T5": 0.96875,
+     "T5A": 0.9851851851851853,
+     "score": 0.7170161245114998,
+     "strict score": 0.7131098745114998,
+     "unsupported rate": 0.035955056179775284,
+     "citation support": 0.9640449438202248,
+     "unsupported T2": 0.040697674418604654,
+     "unsupported T3": 0.022727272727272728,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.0,
+     "T1": NaN,
+     "answer correct": 0.7405498281786942,
+     "answer correct T2": 0.8292011019283747,
+     "answer correct T3": 0.6888888888888889,
+     "answer correct T4": 0.5271317829457365,
+     "evidence recall": 0.8616838487972509,
+     "evidence recall T2": 0.928374655647383,
+     "evidence recall T3": 0.8944444444444445,
+     "evidence recall T4": 0.6511627906976745,
+     "evidence precision": 0.948791348600509,
+     "wrong-citation rate": 0.0673076923076923,
+     "invalid-call rate": 0.01117964533538936,
+     "over-abstention": 0.09450171821305842,
+     "false-answer rate": 0.020833333333333332,
+     "mean steps": 3.351421188630491,
+     "mean tokens": 6557.595607235142,
+     "search bypass": 0.0,
+     "T2 page 1": 0.921875,
+     "T2 later page": 0.7156862745098039,
+     "T3 page 1": 0.8333333333333333,
+     "T3 later page": 0.35714285714285715
+    },
+    "reference": {
+     "T2": 0.71900826446281,
+     "T2 para": NaN,
+     "T3": 0.5444444444444444,
+     "T4": 0.4186046511627907,
+     "T5": 0.9427083333333334,
+     "T5A": 0.9555555555555556,
+     "score": 0.6561914233508446,
+     "strict score": 0.6528985514500182,
+     "unsupported rate": 0.1299559471365639,
+     "citation support": 0.8700440528634361,
+     "unsupported T2": 0.13372093023255813,
+     "unsupported T3": 0.11235955056179775,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.2727272727272727,
+     "T1": NaN,
+     "answer correct": 0.6512027491408935,
+     "answer correct T2": 0.7272727272727273,
+     "answer correct T3": 0.6,
+     "answer correct T4": 0.4728682170542636,
+     "evidence recall": 0.8702749140893471,
+     "evidence recall T2": 0.9256198347107438,
+     "evidence recall T3": 0.9277777777777778,
+     "evidence recall T4": 0.6744186046511628,
+     "evidence precision": 0.9411027568922308,
+     "wrong-citation rate": 0.07086614173228346,
+     "invalid-call rate": 0.007503126302626094,
+     "over-abstention": 0.08419243986254296,
+     "false-answer rate": 0.057291666666666664,
+     "mean steps": 3.099483204134367,
+     "mean tokens": 5482.356589147287,
+     "search bypass": 0.0,
+     "T2 page 1": 0.9010416666666666,
+     "T2 later page": 0.4117647058823529,
+     "T3 page 1": 0.880952380952381,
+     "T3 later page": 0.21428571428571427
+    },
+    "ratio": {
+     "point": 1.092693532704304,
+     "ci95": [
+      1.0095362856839856,
+      1.1940870049350842
+     ],
+     "differs": true
+    },
+    "diff": {
+     "T2": {
+      "point": 0.1074380165289256,
+      "ci95": [
+       0.018010045443673815,
+       0.19077432562620408
+      ],
+      "differs": true
+     },
+     "T2 para": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": 0.05555555555555558,
+      "ci95": [
+       -0.08048079618727208,
+       0.193019005847953
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": 0.0542635658914728,
+      "ci95": [
+       -0.04599037690457089,
+       0.1568763616557734
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": 0.02604166666666663,
+      "ci95": [
+       -0.02315629890453843,
+       0.08571428571428574
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": 0.029629629629629672,
+      "ci95": [
+       -0.023820346320346325,
+       0.09650950292397648
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": 0.09400089095678865,
+      "ci95": [
+       0.03684951847095091,
+       0.1592039177837518
+      ],
+      "differs": true
+     },
+     "T1": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     },
+     "T2 page 1": {
+      "point": 0.02083333333333337,
+      "ci95": [
+       -0.03809523809523807,
+       0.08797477324263038
+      ],
+      "differs": false
+     },
+     "T2 later page": {
+      "point": 0.303921568627451,
+      "ci95": [
+       0.06666666666666671,
+       0.5925925925925926
+      ],
+      "differs": true
+     },
+     "T3 page 1": {
+      "point": -0.04761904761904778,
+      "ci95": [
+       -0.33333333333333337,
+       0.18249158249158268
+      ],
+      "differs": false
+     },
+     "T3 later page": {
+      "point": 0.14285714285714288,
+      "ci95": [
+       0.0,
+       0.37037037037037035
+      ],
+      "differs": false
+     }
+    },
+    "arm": "P2",
+    "model": "tiiuae/Falcon-H1-1.5B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "infra_failed": [
+     0,
+     1,
+     0
+    ],
+    "later_page_read_share": {
+     "arm": 0.21366594360086769,
+     "reference": 0.020804438280166437
+    }
+   },
+   "P2-Qwen2.5-3B-Instruct-t42": {
+    "point": {
+     "T2": 0.8898071625344353,
+     "T2 para": NaN,
+     "T3": 0.611111111111111,
+     "T4": 0.44961240310077516,
+     "T5": 0.9166666666666666,
+     "T5A": 0.9333333333333333,
+     "score": 0.716799335853247,
+     "strict score": 0.7141951691865803,
+     "unsupported rate": 0.03463203463203463,
+     "citation support": 0.9653679653679653,
+     "unsupported T2": 0.03133903133903134,
+     "unsupported T3": 0.0449438202247191,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.07142857142857142,
+     "T1": NaN,
+     "answer correct": 0.7749140893470791,
+     "answer correct T2": 0.8925619834710744,
+     "answer correct T3": 0.6777777777777778,
+     "answer correct T4": 0.5116279069767442,
+     "evidence recall": 0.8797250859106529,
+     "evidence recall T2": 0.9504132231404959,
+     "evidence recall T3": 0.9111111111111111,
+     "evidence recall T4": 0.6589147286821705,
+     "evidence precision": 0.9440321583178727,
+     "wrong-citation rate": 0.07620528771384137,
+     "invalid-call rate": 0.009380863039399626,
+     "over-abstention": 0.06357388316151202,
+     "false-answer rate": 0.07291666666666667,
+     "mean steps": 3.443152454780362,
+     "mean tokens": 5774.975452196382,
+     "search bypass": 0.0,
+     "T2 page 1": 0.9583333333333334,
+     "T2 later page": 0.8333333333333333,
+     "T3 page 1": 0.880952380952381,
+     "T3 later page": 0.35714285714285715
+    },
+    "reference": {
+     "T2": 0.7272727272727273,
+     "T2 para": NaN,
+     "T3": 0.5333333333333333,
+     "T4": 0.4806201550387597,
+     "T5": 0.9635416666666666,
+     "T5A": 0.9777777777777777,
+     "score": 0.6761919705778717,
+     "strict score": 0.6761919705778717,
+     "unsupported rate": 0.0958904109589041,
+     "citation support": 0.904109589041096,
+     "unsupported T2": 0.11711711711711711,
+     "unsupported T3": 0.033707865168539325,
+     "unsupported T4": 0.0,
+     "unsupported T5": 0.0,
+     "T1": NaN,
+     "answer correct": 0.6580756013745704,
+     "answer correct T2": 0.7300275482093664,
+     "answer correct T3": 0.6222222222222222,
+     "answer correct T4": 0.4806201550387597,
+     "evidence recall": 0.8625429553264605,
+     "evidence recall T2": 0.9118457300275482,
+     "evidence recall T3": 0.9111111111111111,
+     "evidence recall T4": 0.689922480620155,
+     "evidence precision": 0.9684244791666667,
+     "wrong-citation rate": 0.05501618122977346,
+     "invalid-call rate": 0.002932551319648094,
+     "over-abstention": 0.11855670103092783,
+     "false-answer rate": 0.036458333333333336,
+     "mean steps": 3.0839793281653747,
+     "mean tokens": 4539.948320413437,
+     "search bypass": 0.0,
+     "T2 page 1": 0.921875,
+     "T2 later page": 0.40196078431372545,
+     "T3 page 1": 0.8333333333333333,
+     "T3 later page": 0.2380952380952381
+    },
+    "ratio": {
+     "point": 1.0600530131120491,
+     "ci95": [
+      0.9850509375016874,
+      1.1636614039587125
+     ],
+     "differs": false
+    },
+    "diff": {
+     "T2": {
+      "point": 0.16253443526170797,
+      "ci95": [
+       0.08868890518084073,
+       0.2271455352466021
+      ],
+      "differs": true
+     },
+     "T2 para": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     },
+     "T3": {
+      "point": 0.07777777777777772,
+      "ci95": [
+       -0.05406324692038976,
+       0.24000000000000005
+      ],
+      "differs": false
+     },
+     "T4": {
+      "point": -0.03100775193798455,
+      "ci95": [
+       -0.13954113528382098,
+       0.06819295900178246
+      ],
+      "differs": false
+     },
+     "T5": {
+      "point": -0.046875,
+      "ci95": [
+       -0.13888888888888884,
+       0.021276595744680774
+      ],
+      "differs": false
+     },
+     "T5A": {
+      "point": -0.0444444444444444,
+      "ci95": [
+       -0.12196366351418614,
+       0.0
+      ],
+      "differs": false
+     },
+     "citation support": {
+      "point": 0.06125837632686937,
+      "ci95": [
+       0.021328273600511836,
+       0.11334081490897241
+      ],
+      "differs": true
+     },
+     "T1": {
+      "point": NaN,
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "differs": false
+     },
+     "T2 page 1": {
+      "point": 0.03645833333333337,
+      "ci95": [
+       -0.015873015873015817,
+       0.11539855072463763
+      ],
+      "differs": false
+     },
+     "T2 later page": {
+      "point": 0.4313725490196078,
+      "ci95": [
+       0.26312656641604015,
+       0.5877321981424148
+      ],
+      "differs": true
+     },
+     "T3 page 1": {
+      "point": 0.04761904761904778,
+      "ci95": [
+       -0.07874509803921564,
+       0.2666666666666667
+      ],
+      "differs": false
+     },
+     "T3 later page": {
+      "point": 0.11904761904761904,
+      "ci95": [
+       -0.0752810361681329,
+       0.375
+      ],
+      "differs": false
+     }
+    },
+    "arm": "P2",
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "infra_failed": [
+     0,
+     0,
+     0
+    ],
+    "later_page_read_share": {
+     "arm": 0.22977022977022976,
+     "reference": 0.02094972067039106
+    }
+   }
+  },
+  "page_counts": {
+   "T2 page 1": 64,
+   "T2 later page": 34,
+   "T3 page 1": 14,
+   "T3 later page": 14
+  }
+ }
+}

@@ -1,0 +1,11 @@
+% AI-use statement: in both builds (ARR asks for it; it names no author).
+% Acknowledgments: preprint build only (the review build must stay anonymous).
+\section*{Use of AI Assistants}
+The author used Claude (Anthropic), through the Claude Code tool, as a coding assistant and a writing assistant. It also helped draft parts of the paper text. The author designed the study: the research question, the hypotheses, and every pre-registered decision. The author reviewed and edited all code and text, and checked every number in the paper against the result files that generate the tables. The author takes full responsibility for the content.
+
+Language models also have roles inside the study itself, described where they occur: claude-fable-5-1 pre-screens items for the hand-check (Appendix~\ref{app:leakage}), Claude drafted part of the dev and test T4 items, each checked by a script (Section~\ref{sec:suite}), and gpt-6.1-sol is the frontier reference (Section~\ref{sec:baselines}). No output of a proprietary model is used as training data.
+
+\ifdefined\preprintmode
+\section*{Acknowledgments}
+We thank the Office of the Law Revision Counsel for answering our questions about the use of the US Code XML. We thank the teams that released the open-weight models studied here (MobileLLM-R1, Falcon-H1, Qwen2.5, and the others in Table~\ref{tab:models}) and the authors of the open-source tools this work builds on. This work was self-funded.
+\fi

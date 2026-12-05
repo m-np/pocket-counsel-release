@@ -1,0 +1,31 @@
+{
+ "task": "T14 GSM8K reproduction",
+ "mobilellm": {
+  "model": "facebook/MobileLLM-R1-140M",
+  "revision": "df21db6bd739b9b82c2caf2647b724ed63b8521e",
+  "dataset_revision": "740312add88f781978c0658806c59bc2815b9866",
+  "n": 1319,
+  "correct": 62,
+  "score": 4.7,
+  "ci95": [
+   3.68,
+   5.98
+  ],
+  "published": 4.1,
+  "max_new": 4096,
+  "verdict": "PASS",
+  "setup": "0-shot, card system prompt, chat template, greedy, last \\boxed{} number"
+ },
+ "falcon": {
+  "model": "tiiuae/Falcon-H1-0.5B-Instruct",
+  "revision": "8f2587ca06bff78d8fa1adfccbe8c24d5f86b368",
+  "score": 66.19,
+  "ci95": [
+   63.63,
+   68.74
+  ],
+  "published": 68.39,
+  "setup": "lm-eval 0.4.9, gsm8k, 5-shot, strict match, defaults, batch 1",
+  "verdict": "PASS"
+ }
+}

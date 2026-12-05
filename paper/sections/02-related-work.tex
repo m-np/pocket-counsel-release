@@ -1,0 +1,16 @@
+\section{Related Work}\label{sec:related}
+% Four buckets (docs/paper-skeleton-v0.md). Claims about cited work checked against the sources 2026-12-01 (docs/decisions.md).
+
+\textbf{Small models as agents.} Belcak et al.\ argue that small language models are enough for most agentic work \citep{belcak2025small}. Their paper is a position paper and does not report a controlled size sweep. Our study supplies measurements for one task family. The agent loop we use follows the ReAct pattern of alternating reasoning and tool calls \citep{yao2023react}, with tool calls in a fixed JSON format.
+
+\textbf{Fine-tuning small models on agent trajectories.} FireAct fine-tunes language models such as Llama-2 7B on agent trajectories and studies how the amount and variety of data change the result \citep{chen2023fireact}. It uses trajectories from GPT-4. We use scripted gold trajectories and no proprietary model output. We train all models with LoRA \citep{hu2022lora}.
+LoRA may learn less than full fine-tuning \citep{biderman2024lora}; in our ablations, full fine-tuning and LoRA ranks 4 to 64 score the same as rank 16 (Section~\ref{sec:ablations}).
+
+\textbf{Legal retrieval benchmarks and hallucination.} LegalBench-RAG measures retrieval of legal text \citep{pipitone2024legalbenchrag}. Its queries have a single source, and its corpus is contracts and privacy policies. Our T3 and T4 items need several sections and exceptions, and our corpus is statutes. LegalBench collects 162 legal reasoning tasks of six types \citep{guha2023legalbench}; we do not measure legal reasoning in general.
+A study of legal research tools found hallucinated output, which motivates our unsupported-claim rate \citep{magesh2024hallucination}.
+ALCE evaluates whether citations support generated text \citep{gao2023alce}. Our check is narrower and deterministic: a claim is supported if its value occurs in a cited section (Section~\ref{sec:suite}).
+
+\textbf{Scaling, emergence, and thresholds.} Scaling studies fit smooth curves of loss against model size \citep{kaplan2020scaling,hoffmann2022chinchilla}. Other work reports abilities that appear suddenly with size \citep{wei2022emergent}. A later analysis argues that such jumps can come from discontinuous metrics and not from the models \citep{schaeffer2023mirage}.
+This matters for a knee claim, because a pass-or-fail metric can create a threshold. We therefore report continuous metrics (answer correctness and evidence recall) beside the pass rate, and we test the curve shape directly in H1. We also compute intervals by a bootstrap over split units and seeds, in the spirit of error bars for evaluations \citep{miller2024errorbars}.
+
+Concurrent work fits scaling laws for fine-tuned tool-use agents at four model sizes, for generic tools and as a function of training-data scale and composition \citep{szot2026scaling}, and compares five small prompted models in single-pass legal RAG over case law \citep{awasthi2026legalslm}. In short, we know of no earlier controlled size sweep that fixes the data, recipe, and tools and locates the knee per capability on statutory retrieval with citations.

@@ -1,0 +1,36 @@
+# Files exported to the public repo at release (fresh history, one commit).
+# One path per line. A trailing "/" means the whole folder.
+# "? path" = decide at release (review or clean first). Not exported until decided.
+# "! path" = never exported, even inside a listed folder.
+# Everything tracked must match a line here or sit under private/
+# (checked by tests/test_public_files.py).
+
+.gitignore
+LICENSE
+LICENSES/README.md
+README.md
+requirements.txt
+PUBLIC_FILES
+schemas/
+scripts/
+tests/
+eval/
+docs/task-suite-spec-v0.md
+docs/models.md
+docs/deviations.md
+docs/preregistration-v0.md
+docs/preregistration-ext-v1.md
+docs/preregistration-t42-v1.md
+docs/preregistration-abl-v1.md
+docs/preregistration-abl-v2.md
+docs/freeze-log.md
+
+# Decided 2026-12-04 (docs/decisions.md, Release scope).
+docs/decisions.md
+results/
+! results/abl/failed.jsonl   # crashed-job list with machine paths
+paper/
+! data_manifest.json         # pins the PRIVATE working data; the release ships release_overrides/data_manifest.json
+docs/reliable-definition-draft.md  # hash pinned in both test manifests; cited by preregistration-v0
+docs/paper-skeleton-v0.md  # cited by preregistration-abl-v1 as the source of the ablation list
+# Moved to private/ (2026-12-04): m2-go-no-go.md (working note).

@@ -1,0 +1,15 @@
+383/383
+tiiuae/Falcon-H1-3B-Instruct (plain answer, no retrieval, base, no unknown option)
+group        n  pass  unknown
+T2         119  0.12  0.00
+T2 para     68  0.10  0.00
+T3         107  0.14  0.00
+T4          89  0.48  0.00
+
+383/383
+facebook/MobileLLM-R1-950M (plain answer, no retrieval, base, no unknown option)
+group        n  pass  unknown
+T2         119  0.11  0.00
+T2 para     68  0.06  0.00
+T3         107  0.13  0.00
+T4          89  0.24  0.00

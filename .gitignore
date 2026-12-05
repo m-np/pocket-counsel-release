@@ -1,0 +1,24 @@
+# Corpus data and generated profiles (corpus lives outside the repo)
+*.xml
+!tests/data/*.xml
+profile.tsv
+
+# Python
+.venv/
+.venv-t14/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets, checkpoints
+.env
+*.safetensors
+*.bin
+checkpoints/
+
+# runner logs on the GPU instance
+abl_runner.log
+t42_runner.log
+paper/arxiv_src/
+paper/arxiv.tar.gz
+paper/preprint.*

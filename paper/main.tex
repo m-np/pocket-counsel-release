@@ -1,0 +1,65 @@
+% pocket-counsel paper. ACL long paper (ACL 2027 via ARR; decisions.md, Venue, 2026-11-30).
+% One source, two builds: `make` = anonymous review version for ARR; `make preprint` = named
+% version for arXiv. Main text: at most 8 pages; Limitations and Ethics do not count.
+% Numbers: only from paper/tables/*.tex (scripts/paper_tables.py).
+\documentclass[11pt]{article}
+\ifdefined\preprintmode\usepackage[preprint]{acl}\else\usepackage[review]{acl}\fi
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{adjustbox}   % appendix tables shrink only if wider than the column
+
+% Visible placeholder. Remove every \TODO before submission (make check-todo).
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+
+% Release links: named in the preprint; anonymous in the review build (decisions.md, Release scope).
+\ifdefined\preprintmode
+\newcommand{\repourl}{\url{https://github.com/m-np/pocket-counsel-release}}
+\newcommand{\dataurl}{\url{https://huggingface.co/datasets/Rzoro/legal-rag-suite}}
+\newcommand{\adapterrepos}{\nolinkurl{Rzoro/pocket-counsel-<model>-lora} on Hugging Face}
+\else
+\newcommand{\repourl}{\TODO{anonymous repository link for review}}
+\newcommand{\dataurl}{a Hugging Face dataset (link withheld for review)}
+\newcommand{\adapterrepos}{Hugging Face model repositories (links withheld for review)}
+\fi
+
+% Title chosen by Mandar, 2026-11-22.
+\title{Pocket Counsel: How Small Can a Statute-Citing Agent Be?}
+
+% Hidden by the review option; shown in the preprint build.
+\author{Mandar Narendra Parab \\ Independent Researcher \\ \texttt{mandar4tech@gmail.com}}
+
+\begin{document}
+\maketitle
+
+\input{sections/00-abstract}
+\input{sections/01-introduction}
+\input{sections/02-related-work}
+\input{sections/03-study-design}
+\input{sections/04-results}
+\input{sections/05-transfer}
+\input{sections/06-ablations}
+\input{sections/07-error-analysis}
+\input{sections/08-discussion}
+\input{sections/08b-conclusion}
+\label{endofmain}% the 8-page limit ends here (make pages)
+\input{sections/09-limitations}
+\input{sections/10-ethics}
+
+% Not counted in the page limit; ARR asks for the AI-assistance answer in the checklist too.
+\input{sections/11-acknowledgments}
+
+\bibliography{refs}
+
+\appendix
+\input{sections/appendix-details}
+\input{sections/appendix}
+
+\end{document}

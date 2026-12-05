@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uscDoc xmlns="http://xml.house.gov/schemas/uslm/1.0" identifier="/us/usc/t98">
+<main><title identifier="/us/usc/t98">
+<toc><layout><tocItem><column>Chap. 1</column></tocItem></layout></toc>
+<chapter identifier="/us/usc/t98/ch1"><num value="1">CHAPTER 1</num><heading>General</heading>
+<section identifier="/us/usc/t98/s1"><num value="1">§1.</num><heading>Penalty</heading>
+<content>Whoever violates this chapter shall be imprisoned not more than 5 years.</content>
+<sourceCredit>(Pub. L. 1, Jan. 1, 1990, 100 Stat. 1; amended fine to $500 in 30 days.)</sourceCredit>
+<notes type="uscNote"><note topic="amendments"><p>2001 amendment: struck "$100" and inserted "$250" unless otherwise provided.
+<quotedContent><section><num>9</num><heading>Quoted</heading><content>fake quoted section 10 days</content></section></quotedContent></p></note></notes>
+</section>
+</chapter></title></main></uscDoc>

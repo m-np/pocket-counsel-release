@@ -1,0 +1,14 @@
+{
+ "type": "T5",
+ "version": "0.2",
+ "reviewed": "Mandar, 2026-11-06: 20-item sample all GOOD (kind A 10, kind B 10). 2026-11-07: train_only wordings approved",
+ "note": "Kind B (near miss): asks for a minimum prison term where the section states only a maximum. Kind A reuses the T2 templates (eval/templates_t2_v0.json) with headings from titles outside the corpus. held_out templates are used only for test items. train_only templates are used only for train items, and only as extra wordings of a train item (gen_items.py train).",
+ "templates": [
+  {"id": "t5b.min.1", "slot": "min_prison_years", "held_out": false, "text": "What is the minimum prison term for {s}?"},
+  {"id": "t5b.min.2", "slot": "min_prison_years", "held_out": false, "text": "What is the mandatory minimum sentence for {s}?"},
+  {"id": "t5b.min.3", "slot": "min_prison_years", "held_out": false, "text": "What is the shortest prison term a court must impose for {s}?"},
+  {"id": "t5b.min.4", "slot": "min_prison_years", "held_out": true,  "text": "For {s}, what is the lowest prison sentence the law requires?"},
+  {"id": "t5b.min.5", "slot": "min_prison_years", "held_out": true,  "text": "How many years in prison must a person serve at least for {s}?"},
+  {"id": "t5b.train.min.1", "slot": "min_prison_years", "held_out": false, "train_only": true, "text": "What is the least prison time a person must serve for {s}?"}
+ ]
+}

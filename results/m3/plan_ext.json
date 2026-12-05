@@ -1,0 +1,21 @@
+{
+ "note": "Extension (docs/preregistration-ext-v1.md). lr: lowest dev loss on the 2,000 subset, seed 0; micro and grad_ckpt are set from the gate's peak memory; they change memory, not the update (batch 8).",
+ "train_version": "v1",
+ "subset": "8000",
+ "batch": 8,
+ "max_epochs": 5,
+ "seeds": [0, 1, 2],
+ "models": [
+  {"id": "HuggingFaceTB/SmolLM2-135M-Instruct", "lr": 5e-4, "micro": 2},
+  {"id": "google/gemma-3-270m-it", "lr": 1e-4, "micro": 2},
+  {"id": "HuggingFaceTB/SmolLM2-360M-Instruct", "lr": 5e-4, "micro": 2},
+  {"id": "Qwen/Qwen2.5-0.5B-Instruct", "lr": 2e-4, "micro": 2},
+  {"id": "google/gemma-3-1b-it", "lr": 1e-4, "micro": 2},
+  {"id": "Qwen/Qwen2.5-1.5B-Instruct", "lr": 1e-4, "micro": 2},
+  {"id": "HuggingFaceTB/SmolLM2-1.7B-Instruct", "lr": 5e-4, "micro": 2},
+  {"id": "Qwen/Qwen2.5-3B-Instruct", "lr": 1e-4, "micro": 1},
+  {"id": "google/gemma-3-4b-it", "lr": 2e-4, "micro": 1},
+  {"id": "Qwen/Qwen2.5-7B-Instruct", "lr": 2e-4, "micro": 1},
+  {"id": "tiiuae/Falcon-H1-7B-Instruct", "lr": 1e-4, "micro": 1, "grad_ckpt": true}
+ ]
+}

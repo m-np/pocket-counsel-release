@@ -1,0 +1,16 @@
+{
+ "note": "M3 sweep plan (T23, docs/m2-go-no-go.md). lr: lowest dev loss on the 2,000 subset, seed 0; all six chosen (M2 v1 and session A, docs/decisions.md). micro: gradient-accumulation piece size; the update always equals batch 8.",
+ "train_version": "v1",
+ "subset": "8000",
+ "batch": 8,
+ "max_epochs": 5,
+ "seeds": [0, 1, 2],
+ "models": [
+  {"id": "facebook/MobileLLM-R1-140M", "lr": 2e-4, "micro": 2},
+  {"id": "facebook/MobileLLM-R1-360M", "lr": 5e-4, "micro": 2},
+  {"id": "tiiuae/Falcon-H1-0.5B-Instruct", "lr": 2e-4, "micro": 2},
+  {"id": "facebook/MobileLLM-R1-950M", "lr": 1e-4, "micro": 2},
+  {"id": "tiiuae/Falcon-H1-1.5B-Instruct", "lr": 2e-4, "micro": 2},
+  {"id": "tiiuae/Falcon-H1-3B-Instruct", "lr": 1e-4, "micro": 1}
+ ]
+}

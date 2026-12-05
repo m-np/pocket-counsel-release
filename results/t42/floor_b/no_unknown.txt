@@ -1,0 +1,17 @@
+192/194
+193/194
+194/194
+tiiuae/Falcon-H1-3B-Instruct (plain answer, no retrieval, base, no unknown option)
+group        n  pass  unknown
+T2         121  0.07  0.00
+T3          30  0.10  0.00
+T4          43  0.60  0.00
+
+160/194
+192/194
+194/194
+facebook/MobileLLM-R1-950M (plain answer, no retrieval, base, no unknown option)
+group        n  pass  unknown
+T2         121  0.05  0.00
+T3          30  0.00  0.00
+T4          43  0.14  0.00

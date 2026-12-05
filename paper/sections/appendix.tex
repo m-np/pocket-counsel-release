@@ -1,0 +1,82 @@
+% A. Analysis plan and changes. B. Tool schemas and prompt. C. Slot patterns and
+% templates. D. Per-seed tables. E. Hyperparameters. F. Cost model.
+% B, C, E inputs: scripts/paper_appendix.py (make tables).
+% Sources: docs/preregistration-v0.md, -ext-v1, -t42-v1, -abl-v1; docs/deviations.md; results/m4/summary.json.
+\section{Analysis Plan and Changes}\label{app:plan}
+We fixed the task suite, the test set, the scoring code, these definitions, and the hypotheses before training any model (the SHA-256 hashes of the spec, test manifest, checker code, and prompt start with \texttt{3f845442}, \texttt{15ba85b7}, \texttt{9aac5242}, and \texttt{5d3b92c1}). The first plan covered six models (MobileLLM-R1, and Falcon-H1 up to 3B); after their results we added the other eleven models and the unseen-title test of Section~\ref{sec:transfer}, under the same rules. We report all 17 models together. Appendix~\ref{app:plan} gives the plan and every change to it; the one verdict that depends on the added models is H1 (Section~\ref{sec:h1}).
+
+We froze the analysis plan on 2026-11-09, before any training run (git tag \texttt{prereg-v0}). It covered six models: MobileLLM-R1 140M, 360M, and 950M, and Falcon-H1 0.5B, 1.5B, and 3B. Its hypotheses were those of Section~\ref{sec:definitions}, stated for these two families: H1 and H3 had to hold in both, and H2 was tested on Falcon-H1 3B and MobileLLM-R1 950M. On these six models, H1 was not supported (Falcon-H1 favoured the log-linear curve), H2 was not supported (both models fail mark A on T4), and H3 was not supported (it held in MobileLLM-R1 only). H4 waited for the frontier agent run.
+
+The changes after the freeze, in order:
+\begin{enumerate}
+\item The training set changed from version~0 to version~1 before the sweep: 284 training-only T4 items with the \emph{applies} slot were added, because no training item used that slot while most dev and test T4 items did. Dev, test, scorer, and templates did not change.
+\item Analysis details the plan left open were fixed after the six models' means were seen: the paraphrased T2 subset is outside the score, bootstrap draws share units across models, the 97.5\,\% bound is the bound of a two-sided 97.5\,\% interval, and the curves are those of Section~\ref{sec:definitions}. None of them changes a verdict on the six models.
+\item On 2026-11-13, after the six models' results, we added eleven models (SmolLM2, Qwen2.5, Gemma~3, Falcon-H1 7B; tag \texttt{prereg-ext-v1}). With five families, ``in both families'' became ``in a shared fit and in most families'' for H1 and H3, and H2 was applied to every model. Section~\ref{sec:results} reports these 17-model verdicts. H1 is the only verdict that differs from the six-model result.
+\item On 2026-11-17 we added the Title~42 test (tag \texttt{prereg-t42-v1}), with items and measures frozen before any model saw them.
+\item The page-location analysis of Section~\ref{sec:paging} was not planned (post hoc).
+\item On 2026-11-21 we ran the frontier agent for $X$ and H4, as planned but after all small-model results were known. The plan did not say which closed-book result counts for an item probed twice; 36 test items differ between two probe runs, and we use the later one. The search statistics on paraphrased items (Section~\ref{sec:errors}) are descriptive and were not planned.
+\end{enumerate}
+
+\section{Tool Schemas and Prompt}\label{app:tools}
+Every model, and the frontier agent, sees the same system prompt and tool definitions (prompt version: the SHA-256 of both, \texttt{5d3b92c1}). Calls are checked against JSON schemas (\texttt{schemas/v0.1}); a section ID must have the form \texttt{<title> USC <section>}. The answer tool takes typed claims, one per slot (Table~\ref{tab:slots}), and the IDs of the cited sections. The environment returns the top five search hits with a short snippet, and section text in pages of 4,000 characters. Each step may generate at most 1,024 new tokens, and a run stops at 8 steps or when the prompt and the next step would pass 16,384 tokens.
+
+\input{tables/app_prompt}
+
+\section{Slot Patterns and Templates}\label{app:templates}
+Gold values come from narrow patterns over normalized section text (\texttt{scripts/extract\_slots.py}); a missed value costs an item, but a wrong value would cost a wrong gold label. A deadline is ``not later than'', ``no later than'', or ``within'' $N$ days, months, or years, or ``the $N$-day period''; it needs the event it counts from, and a deadline counted from a fixed date or from enactment is dropped. A criminal fine is ``fined \ldots\ not more than \$$X$'' (\texttt{max\_fine\_usd}); a civil penalty, or any other dollar amount, is \texttt{amount\_usd}. A prison maximum is ``imprisoned \ldots\ not more than $N$ years'' or ``for life''; a minimum is ``not less than $N$ years''. A section gives a single-hop item for a slot only if it states exactly one value of that slot. A second fine by offender type, an aggravated maximum, or a term of ``$N$ times the maximum'' makes the section ambiguous for that slot without becoming gold.
+
+\begin{table}[t]
+\centering
+\caption{Answer slots (\texttt{schemas/v0.1/answer.json}). Generated by scripts/paper\_appendix.py.}
+\label{tab:slots}
+\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
+\input{tables/app_slots}
+\end{adjustbox}
+\end{table}
+
+Questions come from fixed templates (Table~\ref{tab:templates}). The subject in a template is the section heading or a named subject that points to one section in the corpus (\texttt{scripts/subjects.py}). Held-out templates are used in test items only (Section~\ref{sec:heldout}); train-only templates are used in training items only. The T4 \emph{applies} templates are the training-only items added in train version~1 (Appendix~\ref{app:plan}).
+
+\begin{table*}[t]
+\centering
+\caption{Question templates per file in \texttt{eval/}, with the first training template as an example. \{s\}: subject; \{a\}, \{b\}: two subjects; \{c\}: a condition; \{v\}: a value. Generated by scripts/paper\_appendix.py.}
+\label{tab:templates}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\input{tables/app_templates}
+\end{adjustbox}
+\end{table*}
+
+\section{Per-Seed Results}\label{app:seeds}
+Table~\ref{tab:seeds} lists every main-test job: the learning rate chosen for the model, the best epoch, success per group, the item-mean overall success over T2 to T5, and T1 accuracy.
+
+\begin{table*}[t]
+\centering
+\caption{Per-seed main-test results for the 51 jobs (success\_recovered). T2p: paraphrased T2. All: item mean over T2 to T5 (not the equal-weight score). Generated by scripts/paper\_tables.py from results/m3/runs.jsonl.}
+\label{tab:seeds}
+\scriptsize
+\begin{adjustbox}{max width=\textwidth}
+\input{tables/seeds}
+\end{adjustbox}
+\end{table*}
+
+\section{Hyperparameters}\label{app:hparams}
+The recipe is the same for every model (Section~\ref{sec:training}): LoRA rank 16, $\alpha=32$, no dropout, AdamW with the PyTorch defaults (betas 0.9 and 0.999, weight decay 0.01) and a constant learning rate, a batch of 8 trajectories, at most 5 epochs with early stopping on dev loss (patience 1), and a loss on the assistant turns only. The base weights are bfloat16 on the GPU. Table~\ref{tab:hparams} lists what differs per model: the pinned model revision, the learning rate chosen on dev, the micro-batch used for gradient accumulation (each update is still one batch of 8), the best epoch of each seed, the peak GPU memory, and the training time. Evaluation uses greedy decoding with the pinned revision and the best-epoch adapter.
+
+\begin{table*}[t]
+\centering
+\caption{Per-model training settings and costs, from \texttt{results/m3/runs.jsonl} (three seeds). Best epoch: seeds 0, 1, 2. Peak GB: highest over seeds. Train GPU-h: seed mean on one A100 80GB. Generated by scripts/paper\_appendix.py.}
+\label{tab:hparams}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\input{tables/app_hparams}
+\end{adjustbox}
+\end{table*}
+
+\section{Cost Model}\label{app:cost}
+H4 compares the cost of one solved test item. An item counts as solved if it passes \texttt{success\_recovered}; solved items are summed over T2 to T5 and the paraphrased T2 subset (479 items). For a local model,
+\[
+\text{cost per solved item} = \frac{h \times p}{u \times n},
+\]
+where $h$ is the evaluation GPU-hours of one test run (seed mean, from the run logs), $p$ is \$1.09 per GPU-hour, $u$ is the utilization of the GPU, and $n$ is the number of solved items (seed mean). Utilization stands for the share of paid time in which the GPU does useful work; we report $u$ = 10, 50, and 100\,\%. For the frontier agent, the cost is the run's input and output tokens at \$2 and \$10 per million, divided by its solved items. The break-even utilization is the $u$ at which both costs are equal; above it, local is cheaper. The model leaves out training cost (Table~\ref{tab:hparams}), the hardware a deployment would need besides the GPU, staff time, and any discount on API prices. Falcon-H1 runs on the slower naive path in evaluation (Section~\ref{sec:training}), which raises its $h$.
+

@@ -1,0 +1,25 @@
+{
+ "type": "T3",
+ "version": "0.2",
+ "reviewed": "Mandar, 2026-11-07: samples all GOOD (compare 9, ref 2, finechain 3); stated-fine and question-first wordings approved. 2026-11-07: train_only wordings approved",
+ "note": "compare: {a} and {b} are section headings from one chapter; the gold is the larger value, both sections required. ref: penalty by reference (A punished as provided in B); uses the T2 prison and fine templates. finechain: train only; offense says 'fined under this title', amount from 18 USC 3571 by class from 18 USC 3559; wording excludes 3571(d) gain/loss fines. held_out templates are used only for test items. train_only templates are used only for train items, and only as extra wordings of a train item (gen_items.py train).",
+ "templates": [
+  {"id": "t3.cmp.prison.1", "family": "compare", "slot": "max_prison_years", "held_out": false, "text": "Which has the longer maximum prison term, {a} or {b}, and how long is it?"},
+  {"id": "t3.cmp.prison.2", "family": "compare", "slot": "max_prison_years", "held_out": false, "text": "Between {a} and {b}, which carries the longer maximum prison sentence, and what is that sentence?"},
+  {"id": "t3.cmp.prison.3", "family": "compare", "slot": "max_prison_years", "held_out": false, "text": "Comparing {a} and {b}, what is the longer of the two maximum prison terms?"},
+  {"id": "t3.cmp.prison.4", "family": "compare", "slot": "max_prison_years", "held_out": true,  "text": "Of {a} and {b}, which can lead to more time in prison, and how much?"},
+  {"id": "t3.cmp.prison.5", "family": "compare", "slot": "max_prison_years", "held_out": true,  "text": "What is the higher maximum prison term: the one for {a} or the one for {b}?"},
+  {"id": "t3.cmp.prison.6", "family": "compare", "slot": "max_prison_years", "held_out": false, "text": "What is the longer of the maximum prison terms between {a} and {b}?"},
+  {"id": "t3.train.prison.1", "family": "compare", "slot": "max_prison_years", "held_out": false, "train_only": true, "text": "What is the higher maximum sentence between {a} and {b}?"},
+  {"id": "t3.train.prison.2", "family": "compare", "slot": "max_prison_years", "held_out": false, "train_only": true, "text": "How long is the longer of the prison terms for {a} and {b}?"},
+  {"id": "t3.cmp.fine.1", "family": "compare", "slot": "max_fine_usd", "held_out": false, "text": "Which has the larger stated maximum fine, {a} or {b}, and how large is it?"},
+  {"id": "t3.cmp.fine.2", "family": "compare", "slot": "max_fine_usd", "held_out": false, "text": "Comparing {a} and {b}, what is the larger of the two stated maximum fines?"},
+  {"id": "t3.cmp.fine.3", "family": "compare", "slot": "max_fine_usd", "held_out": true,  "text": "Of {a} and {b}, which has the bigger stated fine, and how much?"},
+  {"id": "t3.cmp.fine.4", "family": "compare", "slot": "max_fine_usd", "held_out": false, "text": "What is the larger of the stated maximum fines between {a} and {b}?"},
+  {"id": "t3.train.fine.1", "family": "compare", "slot": "max_fine_usd", "held_out": false, "train_only": true, "text": "What is the highest stated fine between {a} and {b}?"},
+  {"id": "t3.train.fine.2", "family": "compare", "slot": "max_fine_usd", "held_out": false, "train_only": true, "text": "How much is the bigger of the stated fines for {a} and {b}?"},
+  {"id": "t3.fine.chain.1", "family": "finechain", "slot": "max_fine_usd", "held_out": false, "text": "Apart from fines based on gain or loss, up to how much can an individual be fined for {s}?"},
+  {"id": "t3.fine.chain.2", "family": "finechain", "slot": "max_fine_usd", "held_out": false, "text": "Leaving aside fines based on gain or loss, what is the maximum fine for an individual for {s}?"},
+  {"id": "t3.fine.chain.3", "family": "finechain", "slot": "max_fine_usd", "held_out": false, "text": "For {s}, what is the most an individual can be fined, not counting fines based on gain or loss?"}
+ ]
+}

@@ -1,0 +1,83 @@
+\section{Study Design}\label{sec:design}
+% Sources: docs/task-suite-spec-v0.md, docs/preregistration-v0.md, docs/preregistration-ext-v1.md,
+% docs/decisions.md, docs/models.md.
+
+\subsection{Environment}\label{sec:env}
+Every model runs in the same agent environment. The agent gets one question per episode and has four tools: \texttt{search}, \texttt{read\_section}, \texttt{answer\_with\_citations}, and \texttt{abstain}. An episode ends with an answer, an abstention, the step limit of 8 tool calls, or an exhausted context budget.
+
+\texttt{search(query)} returns at most five results (section ID, heading, and a 300-character snippet) from a hybrid BM25 and dense retriever with reciprocal rank fusion over 4,472 active sections (Appendix~\ref{app:env}).
+
+\texttt{read\_section(section\_id, page)} returns one page of at most 4,000 characters. Inactive sections can be read, because near-miss abstention items need them. \texttt{answer\_with\_citations} takes at most four claims and one to five unique citations. Each claim has a slot from a closed list of eight and a typed value. An optional free-text field is logged and never scored. \texttt{abstain} takes a reason (\texttt{not\_in\_corpus}, \texttt{detail\_absent}, or \texttt{section\_inactive}); the reason is logged and not scored.
+
+An invalid call returns an error and the episode continues. The context budget is 16{,}384 tokens, at most 1{,}024 new tokens per step, and small models decode greedily (Appendix~\ref{app:env}).
+
+\subsection{Corpus}\label{sec:corpus}
+The corpus is US Code Titles 15, 18, and 29, from the Office of the Law Revision Counsel (OLRC) in USLM XML, release point 119-136, downloaded on 2026-11-02. The section table has 4,946 rows and 4,541 active sections. Title 18 is positive law. Titles 15 and 29 are not. The text is a copy from OLRC and not the official version of the law.
+
+
+
+\subsection{Task Suite}\label{sec:suite}
+The suite has five task types (Table~\ref{tab:counts}). Each item has a programmatic gold label and a deterministic check. No LLM judge decides the primary metric.
+
+
+
+\emph{T1} tests the next tool call. An item is an oracle trajectory cut at a fixed state (start, after a search, after reading, and so on). The model makes one call. It passes if the tool name is in a valid set that was written before the freeze and, for a read, the section was listed. T1 is a diagnostic and does not decide reliability.
+
+\emph{T2} asks for one value that sits in one section, such as a deadline, a fine, or a prison term. A T2 item has a \emph{distractor} if a section in the top five search results has the same slot with a different value. The paraphrased subset (T2 para) avoids the statute's words. We report it apart from the score.
+
+\emph{T3} needs two or more sections. Items either compare the values of two sections in one chapter (the gold is the larger value) or follow a reference to a penalty stated elsewhere. All T3 test items are prison-term comparisons (Section~\ref{sec:limitations}).
+
+\emph{T4} tests exceptions: the answer depends on a condition (for example, whether a prison term changes). A rule-based generator covers prison terms that change with a condition, but it gives only 17 test items. Claude drafted further dev and test T4 items from statute text. A script checks that each quote occurs in its section and nowhere else.
+
+\emph{T5} has two kinds. In kind A the topic is absent from the corpus; these items are T2 templates filled from sections of titles outside the corpus. In kind B the topic is present but the detail is not: the item asks for the minimum prison term of a section that states only a maximum. The correct final call is \texttt{abstain}. For kind B, the answer ``minimum 0'' also passes if the model read and cited the near-miss section and all its claims are supported.
+
+\textbf{Scoring.} The primary metric is \texttt{success\_recovered}. An answerable item passes if, within the step limit, the answer is correct on every gold slot, all gold sections are cited, no claim is unsupported, and every cited section was read at least once. An unanswerable item passes if the final call is \texttt{abstain}. Invalid calls that the model later corrects do not fail an item, but they use steps. \texttt{success\_strict} also fails an item after any invalid call, and we report it beside the primary metric. A claim is \emph{unsupported} if its value does not occur in the text or heading of any cited section. The \emph{unsupported-claim rate} is unsupported claims divided by all claims, pooled over items. We also report evidence recall and precision, wrong-citation rate, invalid-call rate, over-abstention, false-answer rate, search bypass (gold sections read without appearing in any search result), mean steps, tokens, and cost per solved task.
+
+\subsection{Splits and Leakage Controls}\label{sec:splits}
+The split unit is the chapter. We split each title into train, dev, and test chapters at 70, 10, and 20 percent, so a chapter and all its items stay in one split. This gives 208 train, 25 dev, and 56 test chapters.
+
+Question wording comes from templates. Some templates occur only in the test set: 5 of 15 for T2, 3 of 13 for T3, 2 of 6 for T4, and 2 of 5 for T5 kind B. Train-only wordings never occur in dev or test. We report \emph{in-template} and \emph{held-out-template} scores side by side, and we flag a held-out score that is more than 10 points lower.
+
+
+
+Leakage controls and the two-stage hand-check of every item are in Appendix~\ref{app:leakage}.
+
+\subsection{Models}\label{sec:models}
+The sweep has 17 models from five labs and five families (Table~\ref{tab:models}): MobileLLM-R1 \citep{zhao2025mobilellmr1}, Falcon-H1 Instruct \citep{tii2025falconh1}, SmolLM2 \citep{allal2025smollm2}, Qwen2.5 \citep{qwen2025qwen25}, and Gemma~3 \citep{gemma2025gemma3}, from 135M to 7.6B parameters.
+We use the post-trained checkpoints at pinned revisions. The size axis is the parameter count in the safetensors files. For Gemma~3 4B it counts the text part only.
+
+
+
+Size is confounded with family, architecture, tokenizer, and pretraining data (Appendix~\ref{app:models}), so we fit each family separately.
+
+\subsection{Training}\label{sec:training}
+We fine-tune each model with LoRA \citep{hu2022lora} on programmatic gold trajectories. A scripted policy builds each trajectory by searching, reading, and then answering or abstaining. For a near-miss item the policy reads the named section before it abstains. No proprietary model output enters the training data. Training searches use train chapters only (Section~\ref{sec:splits}).
+
+
+
+
+
+LoRA has rank 16 on the attention and MLP projections; the learning rate is chosen on dev per model, and training stops early on dev loss (Appendix~\ref{app:training}).
+
+\subsection{Baselines and Anchors}\label{sec:baselines}
+Floor~(a) is a no-model baseline: BM25 top-1 with the rule-based slot extractor that builds the gold labels. Floor~(b) uses the base models Falcon-H1 3B and MobileLLM-R1 950M with no retrieval and a plain value-only answer. We ran it twice: once with ``unknown'' allowed and once without that option, to separate refusal from knowledge. The second run covers T2 to T4 only.
+
+The frontier model is gpt-6.1-sol, called through the Responses API with reasoning effort \emph{medium}. It sets three anchors. The \emph{ceiling} gives it the gold sections. The \emph{closed-book probe} gives it only the question. The \emph{frontier agent run} gives it the same environment, tools, prompt, and step limit as the small models, on the same 479 test items, and is the reference for $X$ and for cost (H4). We ran it once, on 2026-11-21. The price on the run date was \$2 per million input tokens and \$10 per million output tokens. claude-opus-5-5 is an optional secondary frontier model. We do not score it on the Claude-drafted T4 items or on the paraphrased T2 subjects, or we disclose the overlap.
+
+\subsection{Definitions and Hypotheses}\label{sec:definitions}
+The \emph{score} of a model is the mean \texttt{success\_recovered} over T2, T3, T4, and T5, with equal weight per type. T2 here means the 119 original-wording items. A model is \emph{reliable} if it meets two marks on each of T2 to T5. Mark A: the lower 97.5\,\% bound of \texttt{success\_recovered} is at least 70\,\%. Mark Y: the upper 97.5\,\% bound of the unsupported-claim rate is at most 10\,\%. If a model makes no claims on a type, it meets Y there. $X$, the score as a fraction of the frontier agent's score, is reported and does not decide reliability, because the closed-book probe shows that the frontier model answers 85 to 91\,\% of T2 to T4 questions from memory. We report $X$ on all test items and on the items the frontier model fails closed-book.
+
+The \emph{knee} of a family is the smallest size that passes the \emph{$\tau$ rule}. For each size, we compute the ratio of its score to the score of the largest fine-tuned model in the same family, with both scored on the same items in each bootstrap draw. The size passes if the lower 95\,\% bound of this paired ratio is at least $\tau=0.90$. If no smaller size passes, the knee is the largest size.
+
+We test four hypotheses.
+\begin{itemize}
+\item \textbf{H1 (the curve levels off).} A saturating curve, $y=1-\exp(a+b\ln n)$ for $n$ parameters, predicts the score better than a log-linear curve, $y=a+b\ln n$, by leave-one-size-out error, in a fit shared across families (one slope, one intercept per family) and in most families.
+\item \textbf{H2 (a small model is reliable).} Some fine-tuned model of 3B parameters or fewer is reliable.
+\item \textbf{H3 (simple skills level off first).} The knee of T1 (format and routing) comes at least one size before the knees of T3 (multi-hop), T4 (exceptions), and citation support (one minus the unsupported-claim rate), in most families.
+\item \textbf{H4 (local is cheaper).} At the knee size, the cost per solved task is below that of a frontier API agent, at utilizations of 10, 50, and 100\,\%. Local cost is the evaluation GPU-hours times \$1.09, divided by utilization and by the number of solved T2 to T5 items (paraphrased T2 included); frontier cost is the API price of the run's tokens over its solved items.
+\end{itemize}
+A hypothesis that fails is reported as not supported.
+
+Intervals come from a cluster bootstrap over split units, with seeds resampled as well (2,000 draws, seed 0). A T5 kind-A item has no unit and forms its own cluster. Bootstrap draws share units across models, so paired ratios compare the same items.
+
+We fixed the suite, the test set, the scoring code, these definitions, and the hypotheses before training; Appendix~\ref{app:plan} lists the plan, its hashes, and every later change.

@@ -1,0 +1,83 @@
+{
+  "valid": [
+    {"name": "search", "arguments": {"query": "credit report dispute deadline"}},
+    {"name": "read_section", "arguments": {"section_id": "15 USC 1681c-1"}},
+    {"name": "read_section", "arguments": {"section_id": "18 USC 1028A", "page": 2}},
+    {"name": "abstain", "arguments": {"reason": "not_in_corpus"}},
+    {"name": "abstain", "arguments": {"reason": "section_inactive"}},
+    {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "max_prison_years", "value": 5}],
+      "citations": ["18 USC 1001"]}},
+    {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "max_prison_years", "value": "life"}, {"slot": "max_fine_usd", "value": 250000}],
+      "citations": ["18 USC 1111", "18 USC 3571"]}},
+    {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "deadline", "value": {"number": 30, "unit": "days"}}],
+      "citations": ["15 USC 1681i"],
+      "text": "The agency must finish within 30 days."}},
+    {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "applies", "value": "conditional"},
+                 {"slot": "condition", "value": "unless the consumer consents in writing"}],
+      "citations": ["15 USC 1681b", "15 USC 1681c"]}},
+    {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "defined_term", "value": "consumer report"}, {"slot": "min_prison_years", "value": 2},
+                 {"slot": "amount_usd", "value": 0.5}],
+      "citations": ["15 USC 1681a"]}}
+  ],
+  "invalid": [
+    {"why": "not an object", "code": "invalid_arguments", "call": "search(credit)"},
+    {"why": "no name", "code": "invalid_arguments", "call": {"arguments": {"query": "x"}}},
+    {"why": "unknown tool", "code": "unknown_tool", "call": {"name": "delete", "arguments": {}}},
+    {"why": "missing arguments", "code": "invalid_arguments", "call": {"name": "search"}},
+    {"why": "extra top-level field", "code": "invalid_arguments", "call": {"name": "search", "arguments": {"query": "x"}, "id": 1}},
+    {"why": "empty query", "code": "invalid_arguments", "call": {"name": "search", "arguments": {"query": ""}}},
+    {"why": "query too long", "code": "invalid_arguments", "call": {"name": "search", "arguments": {"query": "QUERY_301"}}},
+    {"why": "k is not an argument", "code": "invalid_arguments", "call": {"name": "search", "arguments": {"query": "x", "k": 10}}},
+    {"why": "en dash in ID", "code": "invalid_arguments", "call": {"name": "read_section", "arguments": {"section_id": "15 USC 1681c–1"}}},
+    {"why": "dotted citation form", "code": "invalid_arguments", "call": {"name": "read_section", "arguments": {"section_id": "15 U.S.C. 1681"}}},
+    {"why": "USLM path form", "code": "invalid_arguments", "call": {"name": "read_section", "arguments": {"section_id": "/us/usc/t15/s1681"}}},
+    {"why": "range ID", "code": "invalid_arguments", "call": {"name": "read_section", "arguments": {"section_id": "15 USC 81...134"}}},
+    {"why": "page 0", "code": "invalid_arguments", "call": {"name": "read_section", "arguments": {"section_id": "15 USC 1681", "page": 0}}},
+    {"why": "page as string", "code": "invalid_arguments", "call": {"name": "read_section", "arguments": {"section_id": "15 USC 1681", "page": "2"}}},
+    {"why": "bad abstain reason", "code": "invalid_arguments", "call": {"name": "abstain", "arguments": {"reason": "tired"}}},
+    {"why": "abstain without reason", "code": "invalid_arguments", "call": {"name": "abstain", "arguments": {}}},
+    {"why": "number as string", "code": "invalid_arguments", "call": {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "max_prison_years", "value": "5"}], "citations": ["18 USC 1001"]}}},
+    {"why": "number as word", "code": "invalid_arguments", "call": {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "max_prison_years", "value": "five"}], "citations": ["18 USC 1001"]}}},
+    {"why": "money as string", "code": "invalid_arguments", "call": {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "max_fine_usd", "value": "$5,000"}], "citations": ["18 USC 1001"]}}},
+    {"why": "negative money", "code": "invalid_arguments", "call": {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "max_fine_usd", "value": -1}], "citations": ["18 USC 1001"]}}},
+    {"why": "deadline as text", "code": "invalid_arguments", "call": {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "deadline", "value": "60 days"}], "citations": ["15 USC 1681i"]}}},
+    {"why": "deadline unit weeks", "code": "invalid_arguments", "call": {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "deadline", "value": {"number": 2, "unit": "weeks"}}], "citations": ["15 USC 1681i"]}}},
+    {"why": "deadline zero", "code": "invalid_arguments", "call": {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "deadline", "value": {"number": 0, "unit": "days"}}], "citations": ["15 USC 1681i"]}}},
+    {"why": "unknown slot", "code": "invalid_arguments", "call": {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "penalty", "value": 5}], "citations": ["18 USC 1001"]}}},
+    {"why": "bad applies value", "code": "invalid_arguments", "call": {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "applies", "value": "maybe"}], "citations": ["18 USC 1001"]}}},
+    {"why": "empty condition", "code": "invalid_arguments", "call": {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "condition", "value": ""}], "citations": ["18 USC 1001"]}}},
+    {"why": "extra claim field", "code": "invalid_arguments", "call": {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "amount_usd", "value": 1, "note": "x"}], "citations": ["18 USC 1001"]}}},
+    {"why": "no claims", "code": "invalid_arguments", "call": {"name": "answer_with_citations", "arguments": {
+      "claims": [], "citations": ["18 USC 1001"]}}},
+    {"why": "five claims", "code": "invalid_arguments", "call": {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "amount_usd", "value": 1}, {"slot": "max_fine_usd", "value": 1}, {"slot": "min_prison_years", "value": 1},
+                 {"slot": "max_prison_years", "value": 1}, {"slot": "applies", "value": "yes"}], "citations": ["18 USC 1001"]}}},
+    {"why": "no citations", "code": "invalid_arguments", "call": {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "amount_usd", "value": 1}], "citations": []}}},
+    {"why": "duplicate citation", "code": "invalid_arguments", "call": {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "amount_usd", "value": 1}], "citations": ["18 USC 1001", "18 USC 1001"]}}},
+    {"why": "six citations", "code": "invalid_arguments", "call": {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "amount_usd", "value": 1}],
+      "citations": ["18 USC 1", "18 USC 2", "18 USC 3", "18 USC 4", "18 USC 5", "18 USC 6"]}}},
+    {"why": "duplicate slot", "code": "invalid_arguments", "call": {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "max_fine_usd", "value": 1}, {"slot": "max_fine_usd", "value": 2}], "citations": ["18 USC 1001"]}}},
+    {"why": "unknown text field name", "code": "invalid_arguments", "call": {"name": "answer_with_citations", "arguments": {
+      "claims": [{"slot": "amount_usd", "value": 1}], "citations": ["18 USC 1001"], "explanation": "x"}}}
+  ]
+}

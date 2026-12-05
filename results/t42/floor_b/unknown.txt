@@ -1,0 +1,17 @@
+258/258
+tiiuae/Falcon-H1-3B-Instruct (plain answer, no retrieval, base)
+group        n  pass  unknown
+T2         121  0.01  0.86
+T3          30  0.00  0.60
+T4          43  0.53  0.16
+T5A         45  0.87  0.87
+T5B         19  1.00  1.00
+
+258/258
+facebook/MobileLLM-R1-950M (plain answer, no retrieval, base)
+group        n  pass  unknown
+T2         121  0.03  0.49
+T3          30  0.03  0.00
+T4          43  0.07  0.33
+T5A         45  0.38  0.38
+T5B         19  0.68  0.68

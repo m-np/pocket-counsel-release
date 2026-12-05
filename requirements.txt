@@ -20,3 +20,5 @@ anthropic==2.6.0
 brotli==1.2.1
 # Ablation A5, constrained decoding (2026-11-21); pulls interegular, pydantic, pyyaml
 lm-format-enforcer==0.11.3
+# Paper figures (scripts/paper_figures.py); version used to build them (2026-12-05)
+matplotlib==3.8.0

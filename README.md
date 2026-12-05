@@ -1,7 +1,7 @@
 # Pocket Counsel
 
 Code for the paper *Pocket Counsel: How Small Can a Statute-Citing Agent Be?*
-(Mandar Narendra Parab; arXiv link to be added).
+(Mandar Narendra Parab; see [Paper](#paper)).
 
 The study asks how small a language model can be and still run an agentic retrieval loop over
 US federal statutes: search the US Code, read sections, and answer with citations to the
@@ -9,6 +9,14 @@ sections it read, or abstain. Seventeen open models from 135M to 7.6B parameters
 with LoRA on the same programmatic trajectories and scored by deterministic checks.
 
 **Research code and data, not legal advice.**
+
+## Paper
+
+**Pocket Counsel: How Small Can a Statute-Citing Agent Be?**
+Mandar Narendra Parab. arXiv link to be added. The LaTeX source is in `paper/`; build the PDF
+with `cd paper && make tables && make preprint`.
+
+> Law firms and public bodies may need to run language models on their own hardware, for privacy, cost, and control. No study says how small a model can be and still search, read, and cite statutes reliably. We fine-tune 17 models from five labs, 135M to 7.6B parameters, with LoRA on the same programmatic trajectories, and test them in one agent environment over US Code Titles 15, 18, and 29 with four tools: search, read a section, answer with citations, and abstain. Programmatic checks cover routing, single-hop lookup, multi-hop questions, exceptions, and abstention. The score levels off with size in all five families, and family matters as much as size. Most models from about 0.5B up meet our reliability bar on lookup and multi-hop questions, and four meet it on abstention, but no model of any size meets it on exceptions: the best 3B models pass 56 to 61% of exception questions, and for a quarter to a third of them the answer changes with the training seed. A frontier agent with the same tools meets the bar on every type, and the best 3B models reach 89 to 90% of its score. On a GPU that is busy at least half the time, four of the five knee-size models cost less per solved question than the frontier API; at 10% utilization all five cost more. On an unseen title (Title 42), every model keeps its rank but loses 19 to 40% of its score; the agents find the right sections but rarely read past the first page. Ablations show that neither the training recipe (data size, LoRA rank, full fine-tuning), decoding, nor the retriever is the bottleneck, while longer pages or multi-page training recover part of the Title 42 loss. A small model can own search, routing, citation, and abstention; exceptions and long sections need a larger model or a person. The study has one corpus, one jurisdiction, template-generated items, three seeds, LoRA for the sweep, and greedy decoding.
 
 ## Released artifacts
 

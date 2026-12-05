@@ -62,3 +62,17 @@ def test_scan_allows_author_email_and_version_numbers():
 def test_scan_dir_reports_file_and_line(tmp_path):
     (tmp_path / "a.txt").write_text("ok\nkey sk-" + "b" * 30 + "\n")
     assert sp.scan_dir(tmp_path) == [("a.txt:2", "openai-key", "sk-" + "b" * 30)]
+
+
+def test_public_readme_abstract_matches_the_paper():
+    import re
+    ROOT = ep.ROOT
+    tex = (ROOT / "paper" / "sections" / "00-abstract.tex").read_text()
+    body = tex.split("\\begin{abstract}")[1].split("\\end{abstract}")[0]
+    body = "\n".join(l for l in body.splitlines() if not l.lstrip().startswith("%"))
+    body = body.replace("\\,\\%", "%").replace("~", " ")
+    assert "\\" not in body, "abstract has LaTeX the README test does not convert"
+    src = ROOT / "release_overrides" / "README.md"   # in the public export it is README.md
+    readme = (src if src.exists() else ROOT / "README.md").read_text()
+    quote = re.search(r"^> (.+)$", readme, re.M).group(1)
+    assert quote == " ".join(body.split())

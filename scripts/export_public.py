@@ -53,6 +53,24 @@ def tracked_files(root):
     return [f for f in out.stdout.decode().split("\0") if f]
 
 
+PAPER_PDF = "pocket-counsel.pdf"   # the named preprint, built by `cd paper && make release-pdf`
+
+
+def last_commit_time(root, path):
+    out = subprocess.run(["git", "log", "-1", "--format=%ct", "--", path], cwd=root,
+                         capture_output=True, text=True, check=True).stdout.strip()
+    return int(out) if out else 0
+
+
+def check_paper_pdf(root, files):
+    """The public repo carries the paper PDF; refuse to export one older than the paper source."""
+    if PAPER_PDF not in files:
+        return
+    if last_commit_time(root, "paper/") > last_commit_time(root, PAPER_PDF):
+        raise SystemExit(f"paper/ changed after {PAPER_PDF} was committed: "
+                         "run `cd paper && make release-pdf` and commit the PDF first")
+
+
 def export(out_dir, commit=False, root=ROOT):
     out = Path(out_dir)
     if out.exists():
@@ -62,6 +80,7 @@ def export(out_dir, commit=False, root=ROOT):
     tracked = tracked_files(root)
     overrides = {f[len(OVERRIDES):]: f for f in tracked if f.startswith(OVERRIDES)}
     files = sorted(set(files) | set(overrides))
+    check_paper_pdf(root, files)
     for f in files:
         dst = out / f
         dst.parent.mkdir(parents=True, exist_ok=True)

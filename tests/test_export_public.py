@@ -76,3 +76,37 @@ def test_public_readme_abstract_matches_the_paper():
     readme = (src if src.exists() else ROOT / "README.md").read_text()
     quote = re.search(r"^> (.+)$", readme, re.M).group(1)
     assert quote == " ".join(body.split())
+
+
+def _repo_with_pdf(tmp_path, pdf_last):
+    repo = tmp_path / "repo"
+    (repo / "paper").mkdir(parents=True)
+    (repo / "PUBLIC_FILES").write_text("PUBLIC_FILES\npaper/\npocket-counsel.pdf\n")
+    g = ["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t"]
+    subprocess.run(g + ["init", "-q"], check=True)
+    steps = [("paper/main.tex", "v1"), ("pocket-counsel.pdf", "pdf"), ("paper/main.tex", "v2")]
+    if pdf_last:
+        steps = steps[:1] + steps[2:] + steps[1:2]
+    for i, (f, text) in enumerate(steps):
+        (repo / f).write_text(text)
+        subprocess.run(g + ["add", "-A"], check=True)
+        env = {"GIT_COMMITTER_DATE": f"2026-12-0{i + 1}T00:00:00", "PATH": "/usr/bin:/bin"}
+        subprocess.run(g + ["commit", "-q", "-m", f"c{i}", "--date", env["GIT_COMMITTER_DATE"]],
+                       check=True, env=env)
+    return repo
+
+
+def test_export_refuses_a_paper_pdf_older_than_the_source(tmp_path):
+    import pytest
+    with pytest.raises(SystemExit, match="release-pdf"):
+        ep.export(tmp_path / "out", root=_repo_with_pdf(tmp_path, pdf_last=False))
+
+
+def test_export_ships_a_current_paper_pdf(tmp_path):
+    files, _ = ep.export(tmp_path / "out", root=_repo_with_pdf(tmp_path, pdf_last=True))
+    assert "pocket-counsel.pdf" in files
+
+
+def test_public_files_ships_the_paper_pdf():
+    decided, _, _ = ep.parse_public_files((ep.ROOT / "PUBLIC_FILES").read_text())
+    assert ep.PAPER_PDF in decided

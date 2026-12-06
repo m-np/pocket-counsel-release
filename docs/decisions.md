@@ -1711,3 +1711,8 @@ is under ARR review (no dual submission).
     so; the link stays authoritative.
   - Fresh public history drops the prereg tags: docs/freeze-log.md lists each tag, commit,
     date, and frozen-file SHA-256 (all five unchanged). Paper appendix says so.
+
+Paper in the public repo (decided 2026-12-05): the named preprint PDF ships at the root of the
+public repo as `pocket-counsel.pdf`, linked from the README. Every public update must carry the
+current paper: `cd paper && make release-pdf`, then commit the PDF. `scripts/export_public.py`
+refuses to export when `paper/` has a commit newer than the PDF's.

@@ -9,6 +9,10 @@ preprint.pdf: main.tex refs.bib sections/*.tex tables/*.tex
 
 preprint: preprint.pdf
 
+# The PDF shipped at the root of the public repo (scripts/export_public.py refuses a stale one).
+release-pdf: preprint.pdf
+	cp preprint.pdf ../pocket-counsel.pdf
+
 pages: main.pdf
 	@python3 -I -c "import re;a=open('main.aux').read();print('main text ends on page',re.search(r'newlabel\{endofmain\}\{\{[^}]*\}\{(\d+)\}',a).group(1),'(limit 8)')"
 
@@ -28,4 +32,4 @@ arxiv: preprint.pdf
 clean:
 	latexmk -C && latexmk -C -jobname=preprint && rm -rf main.bbl preprint.bbl arxiv.tar.gz arxiv_src
 
-.PHONY: tables check-todo arxiv clean preprint pages
+.PHONY: tables check-todo arxiv clean preprint pages release-pdf

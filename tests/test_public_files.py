@@ -35,7 +35,9 @@ def excluded():
 
 
 def test_entries_exist_and_private_is_not_public():
-    for p, _ in entries():
+    in_export = not (ROOT / "private").exists()   # the public export has no private/
+    for p, decided in entries():
         assert not p.startswith("private"), p
-        if p not in excluded():   # excluded files are absent from the public export
+        # excluded ("!") and undecided ("?") files are absent from the public export
+        if p not in excluded() and (decided or not in_export):
             assert (ROOT / p).exists(), f"PUBLIC_FILES lists a missing path: {p}"

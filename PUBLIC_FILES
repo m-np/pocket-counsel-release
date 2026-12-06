@@ -33,5 +33,5 @@ paper/
 ! data_manifest.json         # pins the PRIVATE working data; the release ships release_overrides/data_manifest.json
 docs/reliable-definition-draft.md  # hash pinned in both test manifests; cited by preregistration-v0
 docs/paper-skeleton-v0.md  # cited by preregistration-abl-v1 as the source of the ablation list
-pocket-counsel.pdf          # the paper (named preprint), at the repo root; decided 2026-12-05
+? pocket-counsel.pdf        # the paper PDF: held back until the paper is final (2026-12-06); then a plain line
 # Moved to private/ (2026-12-04): m2-go-no-go.md (working note).

@@ -107,6 +107,9 @@ def test_export_ships_a_current_paper_pdf(tmp_path):
     assert "pocket-counsel.pdf" in files
 
 
-def test_public_files_ships_the_paper_pdf():
-    decided, _, _ = ep.parse_public_files((ep.ROOT / "PUBLIC_FILES").read_text())
-    assert ep.PAPER_PDF in decided
+def test_readme_links_the_paper_pdf_exactly_when_it_is_exported():
+    decided, undecided, _ = ep.parse_public_files((ep.ROOT / "PUBLIC_FILES").read_text())
+    assert ep.PAPER_PDF in decided + undecided       # listed; "?" until the paper is final
+    src = ep.ROOT / "release_overrides" / "README.md"
+    readme = (src if src.exists() else ep.ROOT / "README.md").read_text()
+    assert (f"]({ep.PAPER_PDF})" in readme) == (ep.PAPER_PDF in decided)

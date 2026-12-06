@@ -1716,3 +1716,9 @@ Paper in the public repo (decided 2026-12-05): the named preprint PDF ships at t
 public repo as `pocket-counsel.pdf`, linked from the README. Every public update must carry the
 current paper: `cd paper && make release-pdf`, then commit the PDF. `scripts/export_public.py`
 refuses to export when `paper/` has a commit newer than the PDF's.
+
+Amended 2026-12-06: the public repo carries only the FINAL paper PDF. The 14-page draft was
+removed from the public repo (the full draft is kept in private/paper-full-draft-2026-12-05/ and
+tag paper-full-draft-2026-12-05). PUBLIC_FILES marks pocket-counsel.pdf "?" until the paper is
+final; then: make release-pdf, make it a plain line, and restore the README link (a test checks
+that the README links the PDF exactly when it is exported).

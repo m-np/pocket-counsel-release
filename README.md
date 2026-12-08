@@ -84,6 +84,18 @@ python -I scripts/score_run.py $PC_DATA/sections/sections_v0.jsonl $PC_DATA/item
 
 See the docstrings of `eval_lora.py` and `score_run.py` for all options.
 
+To check your setup, run the same commands with `HuggingFaceTB/SmolLM2-360M-Instruct`, seed 0. It
+takes about 2 hours on an RTX A6000 and should solve about 302 of the 479 items (63.0%). The
+`recovered` column should be close to:
+
+| T2 | T2 para | T3 | T4 | T5A | T5B |
+|---|---|---|---|---|---|
+| 0.82 | 0.03 | 0.92 | 0.19 | 1.00 | 0.82 |
+
+A different GPU can change a few outputs. The `cost` column of `score_run.py` applies the frontier
+API's token prices ($2 / $10 per 1M input / output tokens) to the run. For a local model it is not
+what the run cost you.
+
 ## Source and license
 
 Code: MIT (`LICENSE`). Data: CC BY 4.0 (see the dataset card). Adapters: the base model's license.

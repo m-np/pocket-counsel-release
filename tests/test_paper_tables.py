@@ -89,12 +89,13 @@ def test_flags_removed_from_argv(tmp_path, monkeypatch):
 
 def test_reliability_table_marks_and_seed_consistency():
     import paper_tables as P
-    mk = {t: {"rec_lower": v, "A": v >= 0.7, "Y": True} for t, v in [("T2", 0.87), ("T3", 0.9), ("T4", 0.39), ("T5", 0.94)]}
+    mk = {t: {"rec_lower": v, "A": v >= 0.7, "Y": t != "T4"} for t, v in [("T2", 0.87), ("T3", 0.9), ("T4", 0.39), ("T5", 0.94)]}
+    mk["T3"]["Y"] = False
     s = {"models": {"org/F-3B-Instruct": {**model("Falcon-H1", 3e9, 0.87), "lab": "TII"}},
          "marks": {"org/F-3B-Instruct": {"types": mk}},
          "seed_consistency": {"org/F-3B-Instruct": {"T4": {"all": 0.46, "some": 0.28, "none": 0.26}}}}
     row = [line for line in P.reliability_table(s).splitlines() if line.startswith("F-3B")][0]
-    assert row == ("F-3B & 3.0B & 0.87\\,\\checkmark & 0.90\\,\\checkmark & 0.39 & 0.94\\,\\checkmark"
+    assert row == ("F-3B & 3.0B & 0.87\\,\\checkmark & 0.90\\textsuperscript{Y} & 0.39\\textsuperscript{AY} & 0.94\\,\\checkmark"
                    " & 0.46 & 0.28 & 0.26 \\\\")
 
 
@@ -106,10 +107,11 @@ def test_main_uses_lab_table_and_writes_reliability(tmp_path):
     mk = {t: {"rec_lower": 0.5, "A": False, "Y": True} for t in ("T2", "T3", "T4", "T5")}
     f = tmp_path / "s.json"
     f.write_text(json.dumps({"models": {"org/A-1B": m}, "marks": {"org/A-1B": {"types": mk}},
-                             "seed_consistency": {"org/A-1B": {"T4": {"all": 0.1, "some": 0.2, "none": 0.7}}}}))
+                             "seed_consistency": {"org/A-1B": {t: {"all": 0.1, "some": 0.2, "none": 0.7} for t in mk}}}))
     assert P.main(["x", str(f), str(tmp_path / "out")]) == 0
     assert "LabA & A-1B" in (tmp_path / "out" / "main_results.tex").read_text()
     assert (tmp_path / "out" / "reliability.tex").exists()
+    assert "A-1B & 1.0B & 0.20 & 0.20 & 0.20 & 0.20 \\\\" in (tmp_path / "out" / "seed_flips.tex").read_text()
 
 
 def test_frontier_table_bold_when_cheaper_and_dagger_on_knee():
@@ -193,3 +195,13 @@ def test_seed_range():
     import paper_tables as P
     assert P.seed_range([{"x": 3}, {"x": 3}], "x") == "3"
     assert P.seed_range([{"x": 5}, {"x": 2}, {"x": 4}], "x") == "2--5"
+
+
+def test_hybrid_table_bold_when_cheaper_than_frontier():
+    import paper_tables as P
+    x = {"escalated": 0.15, "score": 0.934, "score_ci95": [0.9, 0.96], "minus": {"random": {"point": 0.06, "ci95": [0.03, 0.08]}},
+         "by_type": {"T4": 0.78, "T2 para": 0.2}, "usd_per_solved": {"0.5": 0.0142, "1.0": 0.0081}}
+    h = {"frontier": {"usd_per_solved": 0.0105},
+         "models": {"org/F-3B": {"small": {"score": 0.86, "usd_per_solved": {"0.5": 0.0045, "1.0": 0.0023}}, "policies": {"disagree": x}}}}
+    t = P.hybrid_table(h, ["org/F-3B"])
+    assert " & disagree & 0.15 & 0.934 [0.90, 0.96] & 0.06 [0.03, 0.08] & 0.78 & 0.20 & 0.0142 & \\textbf{0.0081} " in t

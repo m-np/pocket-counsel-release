@@ -15,13 +15,14 @@ its adapter/ folder and train_log.jsonl. It creates the repo as private if it do
 exist, and refuses to upload if the repo is public. It prints the new revision; record it
 in docs/decisions.md so later runs pin it.
 
-fetch downloads the named run folders at that revision into DEST_DIR. To use one:
+fetch downloads the named run folders (main sweep: m3/<job>) at that revision into DEST_DIR. To use one:
     python -I scripts/eval_lora.py MODEL_ID DEST_DIR/NAME/adapter ...
 The base model comes from its pinned revision (adapters.MODEL_REVISIONS); the adapter
 alone is not a model.
 Needs an HF token: read access to fetch, write access to push.
 """
 import sys
+from pathlib import Path
 
 REPO_ID = "Rzoro/pocket-counsel-adapters"
 
@@ -49,8 +50,17 @@ def push(folder, message):
 
 def fetch(revision, dest, names):
     from huggingface_hub import snapshot_download
-    return snapshot_download(REPO_ID, repo_type="model", revision=revision, local_dir=dest,
-                             allow_patterns=fetch_patterns(names))
+    out = snapshot_download(REPO_ID, repo_type="model", revision=revision, local_dir=dest,
+                            allow_patterns=fetch_patterns(names))
+    check_fetched(dest, names)
+    return out
+
+
+def check_fetched(dest, names):
+    """snapshot_download succeeds even when no file matches, so check for the adapters."""
+    missing = [n for n in names if not any((Path(dest) / n / "adapter").glob("*.safetensors"))]
+    if missing:
+        raise SystemExit(f"not in {REPO_ID} at this revision: {missing}")
 
 
 def public_repo(model_id):

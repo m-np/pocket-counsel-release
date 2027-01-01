@@ -19,7 +19,8 @@ FREEZES = [("prereg-v0", "docs/preregistration-v0.md"),
            ("prereg-ext-v1", "docs/preregistration-ext-v1.md"),
            ("prereg-t42-v1", "docs/preregistration-t42-v1.md"),
            ("prereg-abl-v1", "docs/preregistration-abl-v1.md"),
-           ("prereg-abl-v2", "docs/preregistration-abl-v2.md")]
+           ("prereg-abl-v2", "docs/preregistration-abl-v2.md"),
+           ("prereg-rel-v1", "docs/preregistration-rel-v1.md")]   # post hoc: governs no run (its text says so)
 
 
 def git(*args, root=ROOT):
@@ -44,7 +45,8 @@ def render(rs):
          "git tag in the working repository before the runs they govern. The public repository starts",
          "from a fresh history, so the tags are listed here with their commit, date (commit time, with",
          "UTC offset), and the SHA-256 of the frozen file at the tag. \"Unchanged\" means the file in",
-         "this repository is byte for byte the frozen file.", "",
+         "this repository is byte for byte the frozen file. `prereg-rel-v1` governs no run: it adds a",
+         "graded reading of existing results and was written after all of them (post hoc).", "",
          "| Tag | Date | Commit | File | SHA-256 at the tag | Unchanged |", "|---|---|---|---|---|---|"]
     for r in rs:
         L.append(f"| `{r['tag']}` | {r['date']} | `{r['commit'][:12]}` | `{r['path']}` | "

@@ -96,6 +96,13 @@ Families with saturating better: 5 of 5. E1 supported: True
 | Qwen2.5 | largest | T4 | Qwen2.5-3B | Qwen2.5-0.5B [0.38, 0.80]; Qwen2.5-1.5B [0.68, 1.36]; Qwen2.5-3B [0.93, 1.72]; Qwen2.5-7B [1.00, 1.00] |
 | Qwen2.5 | largest | T5 | Qwen2.5-3B | Qwen2.5-0.5B [0.87, 0.99]; Qwen2.5-1.5B [0.78, 0.93]; Qwen2.5-3B [0.95, 1.09]; Qwen2.5-7B [1.00, 1.00] |
 | Qwen2.5 | largest | citation support | Qwen2.5-0.5B | Qwen2.5-0.5B [0.99, 1.01]; Qwen2.5-1.5B [0.99, 1.01]; Qwen2.5-3B [0.99, 1.01]; Qwen2.5-7B [1.00, 1.00] |
+| Qwen2.5 | vs best | score | Qwen2.5-3B | Qwen2.5-0.5B [0.82, 0.91]; Qwen2.5-1.5B [0.87, 0.96]; Qwen2.5-3B [1.00, 1.00] |
+| Qwen2.5 | vs best | T1 | Qwen2.5-0.5B | Qwen2.5-0.5B [0.92, 1.01]; Qwen2.5-1.5B [0.96, 1.01]; Qwen2.5-3B [1.00, 1.00] |
+| Qwen2.5 | vs best | T2 | Qwen2.5-1.5B | Qwen2.5-0.5B [0.81, 0.98]; Qwen2.5-1.5B [0.91, 1.02]; Qwen2.5-3B [1.00, 1.00] |
+| Qwen2.5 | vs best | T3 | Qwen2.5-0.5B | Qwen2.5-0.5B [0.95, 1.00]; Qwen2.5-1.5B [1.00, 1.00]; Qwen2.5-3B [1.00, 1.00] |
+| Qwen2.5 | vs best | T4 | Qwen2.5-3B | Qwen2.5-0.5B [0.30, 0.67]; Qwen2.5-1.5B [0.57, 0.97]; Qwen2.5-3B [1.00, 1.00] |
+| Qwen2.5 | vs best | T5 | Qwen2.5-3B | Qwen2.5-0.5B [0.85, 1.00]; Qwen2.5-1.5B [0.77, 0.93]; Qwen2.5-3B [1.00, 1.00] |
+| Qwen2.5 | vs best | citation support | Qwen2.5-0.5B | Qwen2.5-0.5B [0.99, 1.01]; Qwen2.5-1.5B [0.99, 1.01]; Qwen2.5-3B [1.00, 1.00] |
 | SmolLM2 | largest | score | SmolLM2-360M | SmolLM2-135M [0.73, 0.91]; SmolLM2-360M [0.90, 1.00]; SmolLM2-1.7B [1.00, 1.00] |
 | SmolLM2 | largest | T1 | SmolLM2-135M | SmolLM2-135M [1.01, 1.13]; SmolLM2-360M [0.94, 1.03]; SmolLM2-1.7B [1.00, 1.00] |
 | SmolLM2 | largest | T2 | SmolLM2-1.7B | SmolLM2-135M [0.59, 1.00]; SmolLM2-360M [0.87, 1.01]; SmolLM2-1.7B [1.00, 1.00] |

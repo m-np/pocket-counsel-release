@@ -17,8 +17,9 @@ pages: main.pdf
 	@python3 -I -c "import re;a=open('main.aux').read();print('main text ends on page',re.search(r'newlabel\{endofmain\}\{\{[^}]*\}\{(\d+)\}',a).group(1),'(limit 8)')"
 
 tables:
-	cd .. && python3 -I scripts/paper_tables.py results/ext/summary.json paper/tables --t42 results/t42/summary.json --seeds results/m3/runs.jsonl --frontier results/frontier/summary.json --taxonomy results/errors/summary.json --abl results/abl/summary.json
+	cd .. && python3 -I scripts/paper_tables.py results/ext/summary.json paper/tables --t42 results/t42/summary.json --seeds results/m3/runs.jsonl --frontier results/frontier/summary.json --taxonomy results/errors/summary.json --abl results/abl/summary.json --hybrid results/hybrid/summary.json --baselines results/baselines/summary.json --reliability results/reliability/summary.json
 	cd .. && python3 -I scripts/paper_appendix.py paper/tables
+	cd .. && python3 -I scripts/paper_figures.py results/ext/summary.json results/t42/summary.json paper/figures --frontier results/frontier/summary.json
 
 check-todo:
 	@! grep -n -e '\\TODO{' -e '^\\nocite' main.tex sections/*.tex || (echo "TODO markers or draft nocite left"; exit 1)

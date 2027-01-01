@@ -3,22 +3,41 @@
 % B, C, E inputs: scripts/paper_appendix.py (make tables).
 % Sources: docs/preregistration-v0.md, -ext-v1, -t42-v1, -abl-v1; docs/deviations.md; results/m4/summary.json.
 \section{Analysis Plan and Changes}\label{app:plan}
-We fixed the task suite, the test set, the scoring code, these definitions, and the hypotheses before training any model (the SHA-256 hashes of the spec, test manifest, checker code, and prompt start with \texttt{3f845442}, \texttt{15ba85b7}, \texttt{9aac5242}, and \texttt{5d3b92c1}). The first plan covered six models (MobileLLM-R1, and Falcon-H1 up to 3B); after their results we added the other eleven models and the unseen-title test of Section~\ref{sec:transfer}, under the same rules. We report all 17 models together. Appendix~\ref{app:plan} gives the plan and every change to it; the one verdict that depends on the added models is H1 (Section~\ref{sec:h1}).
+We fixed the task suite, test set, scoring code, definitions, and hypotheses before training any model (SHA-256 prefixes of the spec, test manifest, checker code, and prompt: \texttt{3f845442}, \texttt{15ba85b7}, \texttt{9aac5242}, \texttt{5d3b92c1}). The plan, frozen on 2026-11-09 (tag \texttt{prereg-v0}), covered six models: MobileLLM-R1 140M, 360M, and 950M and Falcon-H1 0.5B, 1.5B, and 3B. H1 and H3 had to hold in both families, and H2 was tested on Falcon-H1 3B and MobileLLM-R1 950M. On these six models H1, H2, and H3 were not supported (Falcon-H1 favoured the log-linear curve; both H2 models fail mark A on T4; H3 held in MobileLLM-R1 only), and H4 waited for the frontier agent. Table~\ref{tab:verdicts} sets these verdicts beside the final ones; only H1 changes with the added models.
 
-We froze the analysis plan on 2026-11-09, before any training run (git tag \texttt{prereg-v0}). It covered six models: MobileLLM-R1 140M, 360M, and 950M, and Falcon-H1 0.5B, 1.5B, and 3B. Its hypotheses were those of Section~\ref{sec:definitions}, stated for these two families: H1 and H3 had to hold in both, and H2 was tested on Falcon-H1 3B and MobileLLM-R1 950M. On these six models, H1 was not supported (Falcon-H1 favoured the log-linear curve), H2 was not supported (both models fail mark A on T4), and H3 was not supported (it held in MobileLLM-R1 only). H4 waited for the frontier agent run.
+
+\begin{table}[h]
+\centering\small
+\caption{Hypothesis verdicts under the plan frozen on 2026-11-09 (six models, two families) and in the final study (17 models, five families). Sources: this appendix and Sections~\ref{sec:h1} to~\ref{sec:h4}.}
+\label{tab:verdicts}
+\begin{tabular}{lp{2.4cm}p{3.2cm}}
+\toprule
+ & Six models (frozen plan) & 17 models (final) \\
+\midrule
+H1 & not supported & supported \\
+H2 & not supported & not supported \\
+H3 & not supported & not supported \\
+H4 & not tested & supported at 100\,\% utilization (5 of 5 families) and 50\,\% (4 of 5); not at 10\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 The changes after the freeze, in order:
 \begin{enumerate}
-\item The training set changed from version~0 to version~1 before the sweep: 284 training-only T4 items with the \emph{applies} slot were added, because no training item used that slot while most dev and test T4 items did. Dev, test, scorer, and templates did not change.
-\item Analysis details the plan left open were fixed after the six models' means were seen: the paraphrased T2 subset is outside the score, bootstrap draws share units across models, the 97.5\,\% bound is the bound of a two-sided 97.5\,\% interval, and the curves are those of Section~\ref{sec:definitions}. None of them changes a verdict on the six models.
-\item On 2026-11-13, after the six models' results, we added eleven models (SmolLM2, Qwen2.5, Gemma~3, Falcon-H1 7B; tag \texttt{prereg-ext-v1}). With five families, ``in both families'' became ``in a shared fit and in most families'' for H1 and H3, and H2 was applied to every model. Section~\ref{sec:results} reports these 17-model verdicts. H1 is the only verdict that differs from the six-model result.
+\item Before the sweep, the training set went from version~0 to version~1: 284 training-only T4 items with the \emph{applies} slot were added, because no training item used that slot while most validation and test T4 items did. Validation, test, scorer, and templates did not change.
+\item Analysis details the plan left open were fixed after the six models' means were seen: paraphrased T2 is outside the score, bootstrap draws share units across models, the 97.5\,\% bound is that of a two-sided interval, and the curves are those of Section~\ref{sec:definitions}. None changes a verdict on the six models.
+\item On 2026-11-13 we added eleven models (SmolLM2, Qwen2.5, Gemma~3, Falcon-H1 7B; tag \texttt{prereg-ext-v1}). With five families, H1 and H3 must hold in a shared fit and in most families, and H2 applies to every model.
 \item On 2026-11-17 we added the Title~42 test (tag \texttt{prereg-t42-v1}), with items and measures frozen before any model saw them.
-\item The page-location analysis of Section~\ref{sec:paging} was not planned (post hoc).
-\item On 2026-11-21 we ran the frontier agent for $X$ and H4, as planned but after all small-model results were known. The plan did not say which closed-book result counts for an item probed twice; 36 test items differ between two probe runs, and we use the later one. The search statistics on paraphrased items (Section~\ref{sec:errors}) are descriptive and were not planned.
+\item The page-location analysis of Appendix~\ref{sec:paging} was not planned (post hoc).
+\item On 2026-11-21 we added the ablations in two addenda (tags \texttt{prereg-abl-v1} and \texttt{-abl-v2}; Appendix~\ref{sec:ablations}), frozen before any ablation ran; they are exploratory, and the two paging arms test the post hoc paging finding.
+\item On 2026-11-21 we ran the frontier agent for $X$ and H4, as planned. The plan did not say which closed-book result counts for an item probed twice; 36 items differ between two probe runs, and we use the later one. The search statistics on paraphrased items (Appendix~\ref{sec:errors}) are descriptive.
+\item On 2026-12-06 we ran the hybrid escalation replay (Appendix~\ref{app:hybrid}), post hoc; we fixed its rules before the first replay.
+\item On 2026-12-07 and 2026-12-09 we ran the untrained baselines and the cost check on a second GPU (Appendix~\ref{app:baselines}), post hoc, with their plan written before the first run.
+\item On 2026-12-31 we added the graded reading of reliability (tag \texttt{prereg-rel-v1}): the registered score read as the reliability score $S$, and the gap closed $G$ (Section~\ref{sec:definitions}). It needs no new run and does not change marks A and Y or the H2 verdict.
 \end{enumerate}
 
 \section{Tool Schemas and Prompt}\label{app:tools}
-Every model, and the frontier agent, sees the same system prompt and tool definitions (prompt version: the SHA-256 of both, \texttt{5d3b92c1}). Calls are checked against JSON schemas (\texttt{schemas/v0.1}); a section ID must have the form \texttt{<title> USC <section>}. The answer tool takes typed claims, one per slot (Table~\ref{tab:slots}), and the IDs of the cited sections. The environment returns the top five search hits with a short snippet, and section text in pages of 4,000 characters. Each step may generate at most 1,024 new tokens, and a run stops at 8 steps or when the prompt and the next step would pass 16,384 tokens.
+Every model, and the frontier agent, gets the same system prompt and tool definitions, printed below (SHA-256 prefix \texttt{5d3b92c1}). Calls are checked against JSON schemas (\texttt{schemas/v0.1}); a section ID has the form \texttt{<title> USC <section>}. The answer tool takes typed claims, one per slot (Table~\ref{tab:slots}), and the cited section IDs.
 
 \input{tables/app_prompt}
 
@@ -35,7 +54,7 @@ Gold values come from narrow patterns over normalized section text (\texttt{scri
 \end{adjustbox}
 \end{table}
 
-Questions come from fixed templates (Table~\ref{tab:templates}). The subject in a template is the section heading or a named subject that points to one section in the corpus (\texttt{scripts/subjects.py}). Held-out templates are used in test items only (Section~\ref{sec:heldout}); train-only templates are used in training items only. The T4 \emph{applies} templates are the training-only items added in train version~1 (Appendix~\ref{app:plan}).
+Questions come from fixed templates (Table~\ref{tab:templates}). The subject in a template is the section heading or a named subject that points to one section in the corpus (\texttt{scripts/subjects.py}). Held-out templates are used in test items only (Appendix~\ref{sec:heldout}); training-only templates are used in training items only. The T4 \emph{applies} templates are the training-only items added in training set version~1 (Appendix~\ref{app:plan}).
 
 \begin{table*}[t]
 \centering
@@ -48,7 +67,9 @@ Questions come from fixed templates (Table~\ref{tab:templates}). The subject in 
 \end{table*}
 
 \section{Per-Seed Results}\label{app:seeds}
-Table~\ref{tab:seeds} lists every main-test job: the learning rate chosen for the model, the best epoch, success per group, the item-mean overall success over T2 to T5, and T1 accuracy.
+Table~\ref{tab:seeds} lists every main-test job: learning rate, best epoch, success per group, item-mean success over T2 to T5, and T1 accuracy.
+
+Three jobs stand out on T5 kind A: Gemma~3 270M seed~1 passes 0.22 and SmolLM2 135M seeds~0 and~2 pass 0.63 each, against 0.91 to 0.98 for the other seeds. All three read the near-miss section after the first search and answer from it instead of abstaining (Gemma~3 270M seed~1 answers 32 of 46 items); the answers are well formed. Validation loss does not flag these seeds (best loss 0.024 to 0.028 across all six), and the failing items differ by seed, so we attribute the drop to the training seed. We keep these jobs; they lower both models' T5 means.
 
 \begin{table*}[t]
 \centering
@@ -60,8 +81,20 @@ Table~\ref{tab:seeds} lists every main-test job: the learning rate chosen for th
 \end{adjustbox}
 \end{table*}
 
+Table~\ref{tab:seedflips} gives the share of items whose result depends on the seed. T4 has the highest share in 15 of 17 models, up to 0.45; the exceptions are MobileLLM-R1 140M, which fails 0.82 of T4 items in every seed, and Gemma~3 270M, whose seed~1 stops abstaining.
+
+\begin{table}[t]
+\centering
+\caption{Seed flips: share of main-test items that pass in one or two of the three seeds. Generated by scripts/paper\_tables.py from results/ext/summary.json.}
+\label{tab:seedflips}
+\small
+\begin{adjustbox}{max width=\columnwidth}
+\input{tables/seed_flips}
+\end{adjustbox}
+\end{table}
+
 \section{Hyperparameters}\label{app:hparams}
-The recipe is the same for every model (Section~\ref{sec:training}): LoRA rank 16, $\alpha=32$, no dropout, AdamW with the PyTorch defaults (betas 0.9 and 0.999, weight decay 0.01) and a constant learning rate, a batch of 8 trajectories, at most 5 epochs with early stopping on dev loss (patience 1), and a loss on the assistant turns only. The base weights are bfloat16 on the GPU. Table~\ref{tab:hparams} lists what differs per model: the pinned model revision, the learning rate chosen on dev, the micro-batch used for gradient accumulation (each update is still one batch of 8), the best epoch of each seed, the peak GPU memory, and the training time. Evaluation uses greedy decoding with the pinned revision and the best-epoch adapter.
+Beyond Appendix~\ref{app:training}: no dropout, AdamW with the PyTorch defaults (betas 0.9 and 0.999, weight decay 0.01), a constant learning rate, loss on the assistant turns only, and base weights in bfloat16. Table~\ref{tab:hparams} lists the per-model settings: pinned revision, learning rate, micro-batch, best epoch per seed, peak GPU memory, and training time. Evaluation uses greedy decoding with the best-epoch adapter.
 
 \begin{table*}[t]
 \centering
@@ -74,9 +107,44 @@ The recipe is the same for every model (Section~\ref{sec:training}): LoRA rank 1
 \end{table*}
 
 \section{Cost Model}\label{app:cost}
-H4 compares the cost of one solved test item. An item counts as solved if it passes \texttt{success\_recovered}; solved items are summed over T2 to T5 and the paraphrased T2 subset (479 items). For a local model,
+H4 compares the cost of one solved test item, where solved means passing \texttt{success\_recovered}, summed over T2 to T5 and paraphrased T2 (479 items). For a local model,
 \[
 \text{cost per solved item} = \frac{h \times p}{u \times n},
 \]
-where $h$ is the evaluation GPU-hours of one test run (seed mean, from the run logs), $p$ is \$1.09 per GPU-hour, $u$ is the utilization of the GPU, and $n$ is the number of solved items (seed mean). Utilization stands for the share of paid time in which the GPU does useful work; we report $u$ = 10, 50, and 100\,\%. For the frontier agent, the cost is the run's input and output tokens at \$2 and \$10 per million, divided by its solved items. The break-even utilization is the $u$ at which both costs are equal; above it, local is cheaper. The model leaves out training cost (Table~\ref{tab:hparams}), the hardware a deployment would need besides the GPU, staff time, and any discount on API prices. Falcon-H1 runs on the slower naive path in evaluation (Section~\ref{sec:training}), which raises its $h$.
+where $h$ is the evaluation GPU-hours of one test run (seed mean), $p$ is \$1.09 per GPU-hour, $u$ is the GPU's utilization (the share of paid time doing useful work; 10, 50, and 100\,\%), and $n$ is the number of solved items (seed mean). The frontier agent's cost is its tokens at \$2 (input) and \$10 (output) per million, over its solved items. Break-even is the $u$ at which both are equal. The model leaves out training cost, other hardware, staff time, and API discounts. Falcon-H1 is evaluated on the slower naive path, which raises its $h$.
 
+\section{Untrained Baselines and a Second GPU}\label{app:baselines}
+% Source: results/baselines/summary.json and report.md (scripts/baseline_analysis.py); plan and changes in
+% docs/decisions.md (2026-12-07, 2026-12-09). Runs: results/baselines (B1), results/baselines-a100 and
+% results/baselines-rest (C2).
+\textbf{Untrained baselines.} Each of the 17 models runs without its adapter, in two settings. In the agent setting it gets the registered prompt, tools, and limits. In retrieve-then-read, the environment searches once with the question, shows the page holding the snippet for each of the top five sections, and the model makes one call: answer or abstain. SmolLM2 and Gemma~3 get the tool definitions in the system prompt, since their templates do not render them. Decoding is greedy, with one run per model and setting. This test is post hoc.
+
+Fine-tuning accounts for most of the score (Table~\ref{tab:baselines}). No untrained model scores above 0.364 (Qwen2.5 7B, retrieve-then-read; trained 0.833). The gain over the better untrained setting is 0.47 to 0.83, every interval above 0.42. Ten models solve no item in either setting, Falcon-H1 0.5B solves 2 of 479, and only the five models of 3B or more and Qwen2.5 1.5B score above 0.01.
+
+What the untrained models pass is mostly abstention: Falcon-H1 3B, Gemma~3 4B, and Qwen2.5 3B score 0.79 to 0.86 on T5 in the agent setting but at most 0.18 on T2 and 0.09 on T4. The 7B models also answer some lookups (T2: Falcon-H1 0.47, Qwen2.5 0.39). No model passes more than 0.07 of T3. Retrieve-then-read never beats the agent setting except for Qwen2.5 1.5B and 7B, so giving the model the retrieved text does not replace training.
+
+The zeros reflect the call format as much as legal skill: among the models that solve nothing, at most 15\,\% of calls are valid, and the MobileLLM-R1 reasoning models run out of the 1,024-token limit on 99 to 100\,\% of retrieve-then-read calls and 35 to 38\,\% of agent steps. Fine-tuning teaches the format as well as the task.
+
+\begin{table*}[t]
+\centering
+\caption{Untrained baselines on the main test (post hoc). Trained: the three-seed mean of the main sweep. Agent: the registered agent without an adapter. Retrieve-read: one search, the top five sections shown, one call. Scores: reliability score $S$ (mean of T2 to T5 success), with 95\,\% cluster-bootstrap intervals. Valid: share of model calls that pass the schema. Gain: trained score minus the better untrained score. Per-type scores and cut-off shares are in results/baselines/report.md. Generated by scripts/paper\_tables.py from results/baselines/summary.json.}
+\label{tab:baselines}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\input{tables/baselines}
+\end{adjustbox}
+\end{table*}
+
+\textbf{Cost on a second GPU.} To test whether H4 depends on the A100, we ran seed~0 of each knee model on a rented RTX A6000 48GB at \$0.35 per GPU-hour (Thunder Compute), one job at a time, with the same code, adapters, and cost formula. This test is post hoc.
+
+The lower price cancels the slower runs (Table~\ref{tab:b1}). The A6000 runs took 2.9 to 3.2 times as long; cost per solved item at full utilization differs by at most \$0.0005, and break-even by at most 5 points (Falcon-H1 3B: 59\,\% against 64\,\%). Solved items differ by at most 3 of 479, and 0.97 to 0.98 of outputs are identical. The H4 verdicts hold. The slowdown was similar for all five models, so it may come from this rented host rather than the card.
+
+\begin{table*}[t]
+\centering
+\caption{Seed~0 of each knee model on an RTX A6000 (\$0.35 per GPU-hour) and on the A100 (\$1.09), post hoc. GPU-h: evaluation time of the test run. \${}/solved: cost per solved item at 100\,\% utilization. Break-even: utilization at which the cost equals the frontier agent's \$0.0105. Same outputs: share of items whose model outputs are identical on both GPUs. Generated by scripts/paper\_tables.py from results/baselines/summary.json.}
+\label{tab:b1}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\input{tables/b1}
+\end{adjustbox}
+\end{table*}

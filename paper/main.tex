@@ -44,9 +44,6 @@
 \input{sections/02-related-work}
 \input{sections/03-study-design}
 \input{sections/04-results}
-\input{sections/05-transfer}
-\input{sections/06-ablations}
-\input{sections/07-error-analysis}
 \input{sections/08-discussion}
 \input{sections/08b-conclusion}
 \label{endofmain}% the 8-page limit ends here (make pages)
@@ -58,7 +55,21 @@
 
 \bibliography{refs}
 
+\clearpage
 \appendix
+% Appendix float layout (2026-12-13): many tables, so let more of them sit on text pages and forbid float
+% pages that are mostly empty. Applies only after this point; the main text is unchanged.
+\renewcommand{\topfraction}{0.9}\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}\renewcommand{\dblfloatpagefraction}{0.75}
+\setcounter{topnumber}{4}\setcounter{dbltopnumber}{4}\setcounter{totalnumber}{6}
+\begin{center}{\Large\bfseries Appendix}\end{center}
+\addcontentsline{toc}{section}{Appendix}
+% Moved verbatim from the main text (2026-12-06, ACL page limit); Results keeps a summary of the transfer test.
+\input{sections/05-transfer}
+\input{sections/06-ablations}
+\input{sections/07-error-analysis}
+\input{sections/appendix-discussion}
 \input{sections/appendix-details}
 \input{sections/appendix}
 

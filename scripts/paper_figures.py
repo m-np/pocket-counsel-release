@@ -2,7 +2,8 @@
 """Paper figures from the results summaries (numbers are never typed by hand).
 
 Usage:
-    python3 -I scripts/paper_figures.py results/ext/summary.json results/t42/summary.json paper/figures
+    python3 -I scripts/paper_figures.py results/ext/summary.json results/t42/summary.json paper/figures \
+        [--frontier results/frontier/summary.json]
 
 Writes vector PDFs (and PNG previews) sized for IEEE two-column pages:
 - scaling.pdf (full width): score vs parameters per family, main test (registered score)
@@ -86,12 +87,18 @@ def scaling(ext, t42):
             series(ax, [(m["params"], val(m)) for _, m in ms], fam, [ci(m) for _, m in ms])
         size_axis(ax)
         ax.set_title(title, loc="left")
+    fs = ext.get("frontier_score")
+    if fs is not None:
+        axes[0].axhline(fs, color=MUTED, linestyle="--", linewidth=0.8)
+        axes[0].text(1.4e8, fs - 0.012, f"gpt-6.1-sol agent, same tools ({fs:.2f})", color=MUTED, fontsize=6.5, va="top")
     ce = t42.get("ceiling")
     if ce and ce.get("score") is not None:
         axes[1].axhline(ce["score"], color=MUTED, linestyle="--", linewidth=0.8)
         axes[1].text(1.4e8, ce["score"] - 0.012, f"gpt-6.1-sol, gold sections given ({ce['score']:.2f})",
                      color=MUTED, fontsize=6.5, va="top")
-    axes[0].set_ylabel("Score (mean success, T2 to T5)")
+    for ax in axes:     # shared y, but each panel shows its own scale (reviewer read the right panel alone)
+        ax.set_ylabel("Score (mean success, T2 to T5)")
+        ax.tick_params(labelleft=True)
     axes[0].set_ylim(0.3, 1.0)
     axes[1].legend(handles=legend_handles(), loc="lower right", frameon=False)
     fig.tight_layout()
@@ -99,7 +106,7 @@ def scaling(ext, t42):
 
 
 def types(ext):
-    fig, axes = plt.subplots(1, 5, figsize=(FULL_W, 1.9), sharey=True)
+    fig, axes = plt.subplots(1, 5, figsize=(FULL_W, 1.9))   # own y-range per panel (Mandar, 2026-12-31)
     for ax, t in zip(axes, TYPES):
         for fam, ms in by_family(ext["models"]).items():
             series(ax, [(m["params"], m["point"][t]) for _, m in ms], fam)
@@ -107,10 +114,18 @@ def types(ext):
         ax.set_xlabel("")
         ax.set_xticks([1.35e8, 1e9, 7.6e9])
         ax.set_xticklabels(["135M", "1B", "7.6B"])
-        ax.set_title({"T1": "T1 format, routing", "T2": "T2 single-hop", "T3": "T3 multi-hop",
+        ax.set_title({"T1": "T1 next tool", "T2": "T2 single-section", "T3": "T3 multi-section",
                       "T4": "T4 exceptions", "T5": "T5 abstention"}[t], loc="left")
+    for ax, t in zip(axes, TYPES):   # fit the data, pad 0.04, keep a span of at least 0.3 so flat types stay flat
+        ys = [m["point"][t] for m in ext["models"].values()]
+        lo, hi = min(ys) - 0.04, max(ys) + 0.04
+        if hi - lo < 0.3:
+            mid = (lo + hi) / 2
+            lo, hi = mid - 0.15, mid + 0.15
+        if hi > 1.02:
+            lo, hi = lo - (hi - 1.02), 1.02
+        ax.set_ylim(max(0.0, lo), hi)
     axes[0].set_ylabel("Success (main test)")
-    axes[0].set_ylim(0, 1.02)
     fig.legend(handles=legend_handles(), loc="upper center", ncol=5, frameon=False, bbox_to_anchor=(0.5, 1.04))
     fig.tight_layout(rect=(0, 0.06, 1, 0.93))
     fig.text(0.5, 0.02, "Parameters (log scale)", ha="center", fontsize=8)
@@ -156,6 +171,8 @@ def paging(t42):
         ax.set_xlim(-0.3, 1.3)
         ax.set_title(f"Title 42 {t}", loc="left")
         ax.grid(axis="x", visible=False)
+    for ax in axes:     # shared y, but each panel shows its own scale (as in Figs. 1 and 2)
+        ax.tick_params(labelleft=True)
     axes[0].set_ylabel("Success")
     axes[0].set_ylim(0, 1.0)
     fig.legend(handles=legend_handles(), loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.02))
@@ -164,10 +181,14 @@ def paging(t42):
 
 
 def main(argv):
+    frontier = argv[argv.index("--frontier") + 1] if "--frontier" in argv else None
+    argv = [a for i, a in enumerate(argv) if a != "--frontier" and (i == 0 or argv[i - 1] != "--frontier")]
     if len(argv) != 4:
         print(__doc__)
         return 2
     ext, t42 = json.load(open(argv[1])), json.load(open(argv[2]))
+    if frontier:    # Fig. 1 left: the frontier agent's main-test score as a reference line
+        ext = {**ext, "frontier_score": json.load(open(frontier))["frontier"]["point"]["score"]}
     out = Path(argv[3])
     out.mkdir(parents=True, exist_ok=True)
     for name, fig in [("scaling", scaling(ext, t42)), ("types", types(ext)), ("transfer", transfer(t42)),

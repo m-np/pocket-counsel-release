@@ -3551,6 +3551,127 @@
       ]
      }
     }
+   },
+   "vs best": {
+    "score": {
+     "knee": "Qwen/Qwen2.5-3B-Instruct",
+     "ratio_ci95": {
+      "Qwen/Qwen2.5-0.5B-Instruct": [
+       0.8201645388168338,
+       0.9074024327180746
+      ],
+      "Qwen/Qwen2.5-1.5B-Instruct": [
+       0.8658828590792794,
+       0.956681614678895
+      ],
+      "Qwen/Qwen2.5-3B-Instruct": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "T1": {
+     "knee": "Qwen/Qwen2.5-0.5B-Instruct",
+     "ratio_ci95": {
+      "Qwen/Qwen2.5-0.5B-Instruct": [
+       0.923903452685422,
+       1.0093485561520954
+      ],
+      "Qwen/Qwen2.5-1.5B-Instruct": [
+       0.9647847697115167,
+       1.0130628792848941
+      ],
+      "Qwen/Qwen2.5-3B-Instruct": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "T2": {
+     "knee": "Qwen/Qwen2.5-1.5B-Instruct",
+     "ratio_ci95": {
+      "Qwen/Qwen2.5-0.5B-Instruct": [
+       0.8119648318042814,
+       0.9759869539350671
+      ],
+      "Qwen/Qwen2.5-1.5B-Instruct": [
+       0.9072510315078769,
+       1.0183528712198435
+      ],
+      "Qwen/Qwen2.5-3B-Instruct": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "T3": {
+     "knee": "Qwen/Qwen2.5-0.5B-Instruct",
+     "ratio_ci95": {
+      "Qwen/Qwen2.5-0.5B-Instruct": [
+       0.9499937185929648,
+       1.0
+      ],
+      "Qwen/Qwen2.5-1.5B-Instruct": [
+       1.0,
+       1.0
+      ],
+      "Qwen/Qwen2.5-3B-Instruct": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "T4": {
+     "knee": "Qwen/Qwen2.5-3B-Instruct",
+     "ratio_ci95": {
+      "Qwen/Qwen2.5-0.5B-Instruct": [
+       0.2999074074074075,
+       0.6666666666666665
+      ],
+      "Qwen/Qwen2.5-1.5B-Instruct": [
+       0.5742343234323434,
+       0.9724894619390032
+      ],
+      "Qwen/Qwen2.5-3B-Instruct": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "T5": {
+     "knee": "Qwen/Qwen2.5-3B-Instruct",
+     "ratio_ci95": {
+      "Qwen/Qwen2.5-0.5B-Instruct": [
+       0.8534663865546218,
+       0.9959701231902464
+      ],
+      "Qwen/Qwen2.5-1.5B-Instruct": [
+       0.7713432241362143,
+       0.9253989791303224
+      ],
+      "Qwen/Qwen2.5-3B-Instruct": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "citation support": {
+     "knee": "Qwen/Qwen2.5-0.5B-Instruct",
+     "ratio_ci95": {
+      "Qwen/Qwen2.5-0.5B-Instruct": [
+       0.9863905793945507,
+       1.0136298334769633
+      ],
+      "Qwen/Qwen2.5-1.5B-Instruct": [
+       0.9890304638167278,
+       1.0145181731886626
+      ],
+      "Qwen/Qwen2.5-3B-Instruct": [
+       1.0,
+       1.0
+      ]
+     }
+    }
    }
   },
   "SmolLM2": {

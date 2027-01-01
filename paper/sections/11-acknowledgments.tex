@@ -1,9 +1,8 @@
 % AI-use statement: in both builds (ARR asks for it; it names no author).
 % Acknowledgments: preprint build only (the review build must stay anonymous).
-\section*{Use of AI Assistants}
-The author used Claude (Anthropic), through the Claude Code tool, as a coding assistant and a writing assistant. It also helped draft parts of the paper text. The author designed the study: the research question, the hypotheses, and every pre-registered decision. The author reviewed and edited all code and text, and checked every number in the paper against the result files that generate the tables. The author takes full responsibility for the content.
-
-Language models also have roles inside the study itself, described where they occur: claude-fable-5-1 pre-screens items for the hand-check (Appendix~\ref{app:leakage}), Claude drafted part of the dev and test T4 items, each checked by a script (Section~\ref{sec:suite}), and gpt-6.1-sol is the frontier reference (Section~\ref{sec:baselines}). No output of a proprietary model is used as training data.
+\section*{AI Use Statement}
+% Format after arXiv:2611.34612 (short, after Limitations); scope kept accurate for this study.
+Claude Code was used as an assistant for writing code, drafting parts of the paper text, and copy-editing. The study design, the hypotheses, and every decision in the frozen analysis plan are the author's. The author reviewed and edited all code and text, checked every number against the result files, and takes full responsibility for the entire paper. Inside the study, a language model pre-screens items for the hand-check (Appendix~\ref{app:leakage}), Claude drafted part of the T4 items, each checked by a script (Section~\ref{sec:suite}), and gpt-6.1-sol is the frontier reference (Section~\ref{sec:baselines}). No proprietary model output is used as training data.
 
 \ifdefined\preprintmode
 \section*{Acknowledgments}

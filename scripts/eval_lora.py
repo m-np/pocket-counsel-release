@@ -4,7 +4,10 @@
 Usage (GPU instance):
     python -I scripts/eval_lora.py MODEL_ID ADAPTER_DIR SECTIONS.jsonl INDEX_DIR OUT_DIR SEED SPLIT ITEMS.jsonl [...] \
         [--run-id ID [--resume]] [--corpus t42] [--search bm25|gold] [--step-limit N] [--page-chars N] \
-        [--constrained]
+        [--constrained] [--tools-in-prompt]
+
+--tools-in-prompt (review item C2, untrained models only): if the chat template drops the tool
+definitions (SmolLM2), add them to the system prompt. Registered runs do not use it.
 
 Ablation settings (docs/preregistration-abl-v1.md); each default is the registered value:
 --search bm25 (A3a) ranks by BM25 only; --search gold (A3b) puts the item's required gold
@@ -175,6 +178,8 @@ def run_fields(model_id, rev, adapter_path, seed, run_id):
 
 
 def main(argv):
+    tools_in_prompt = "--tools-in-prompt" in argv
+    argv = [a for a in argv if a != "--tools-in-prompt"]
     argv, corpus = corpus_flag(argv)
     argv, settings = abl_flags(argv)
     argv, run_id, resume = split_flags(argv)
@@ -197,6 +202,10 @@ def main(argv):
         raise SystemExit(f"--corpus must be one of {sorted(CORPUS_TITLES)}")
     policy = HFPolicy(model_id, rev, adapter_path=adapter_path, prompt=system_prompt(corpus),
                       constrained=settings["constrained"])
+    if tools_in_prompt:
+        from adapters import TOOL_SPECS
+        from rtr_eval import tools_text
+        policy.system_prompt += tools_text(policy.tok, TOOL_SPECS)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
     run = run_fields(model_id, rev, adapter_path, seed, run_id or f"{model_id.split('/')[-1]}-{split}-s{seed}-{stamp}")
     print(f"corpus {corpus}: {CORPUS_TITLES[corpus]}; settings {json.dumps(settings)}", flush=True)

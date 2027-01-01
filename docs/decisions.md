@@ -1722,3 +1722,150 @@ removed from the public repo (the full draft is kept in private/paper-full-draft
 tag paper-full-draft-2026-12-05). PUBLIC_FILES marks pocket-counsel.pdf "?" until the paper is
 final; then: make release-pdf, make it a plain line, and restore the README link (a test checks
 that the README links the PDF exactly when it is exported).
+
+## 2026-12-06: leakage check rerun on the final sets (review item A9)
+
+- The paper still quoted the M1 numbers (18 of 753 questions; 5 of 365 answerable items).
+  Rerun on the final data: train = train_v1 questions + both oracle train step files
+  (v0 and v1_applies); eval = dev_t2_t5_v0, test_t2_t5_v0, test_t1_v0.
+- 13-gram report (`results/leak/ngram_report.txt`, scripts/leak_check.py): rule 3 = 0/0;
+  test questions 20 of 679 share a 13-gram, all template wording; test section text 286 of 889.
+- Gold check, now scripted (`scripts/leak_gold_check.py`, `results/leak/gold_check.json`):
+  5 of 383 answerable test items repeated: t2-147abd190649, t2-d9939e62449d (18 USC 175c,
+  as 2332g/2332h), t2-48f9b5c43776, t3-09885575a479, t3-cc0102847ea4 (18 USC 34, as 1716).
+  Same causes as in M1. Kept. 22 items unlocated: 20 T4 condition spans that are template
+  wording, 2 compound numbers ("twenty-five"); not counted either way.
+
+## 2026-12-06: review items A9 (seeds), A10, A11/B2, B3
+
+- T5 A outlier seeds (`scripts/t5a_seed_check.py`, `results/m3/t5a_seeds.json`): Gemma 3 270M s1 and
+  SmolLM2 135M s0, s2 read a near-miss section and answer instead of abstaining. Jobs kept.
+- Reliability table names the failing mark (A, Y) where there is no check mark.
+- T3 strata, post hoc (`scripts/t3_strata.py`, `results/t42/t3_strata.json`): main T3 is 107/107
+  same-chapter, Title 42 T3 is 27/30 cross-chapter. Models >= 1.5B, cross-chapter: page 1 0.83 (12
+  items), later page 0.16 (13). Main T3, same models: 0.99. Scope and title cannot be separated.
+- Seed-flip table for all types and models: `paper/tables/seed_flips.tex`.
+
+## 2026-12-06: plan for the hybrid replay (review item C1), written before the first run
+
+- Post hoc, from finished main-test logs; no GPU, no API. Rules in `scripts/hybrid_analysis.py`:
+  disagree (three seeds), type (T4 detector trained on train_v1 questions only), either, and gold type
+  (reference, not deployable). All 17 models. No rule or threshold is tuned on the test set.
+- A policy helps if its score minus random escalation at the same rate has a 95% interval above 0.
+- Whatever the result, all four policies are reported; the paper's hybrid claim follows the result.
+
+## 2026-12-06: hybrid replay result (C1) and review items D1 to D4
+
+- `results/hybrid/`: every policy beats random escalation in 17 of 17 models. Disagree: escalates 10 to
+  56%, score 0.88 to 0.95, cheaper than the frontier agent in 10 models at 100% utilization, 1 at 50%,
+  0 at 10%. Type: flags 61% of items, so it is not selective. Disagree misses shared errors (T2 para).
+- Paper: new Appendix "Hybrid Escalation", a Discussion paragraph, and a shorter Conclusion and
+  Introduction. The ablation summary is now only in the Discussion; the copies in the ablation and
+  Further Discussion appendices are deleted. Eight related papers added, checked on the arXiv API.
+- Main text ends on page 8. Not done: B1, C2, C3 (GPU).
+
+## 2026-12-07: plan for B1 and C2 (review items), written before the first run
+
+- Post hoc: not in any frozen plan. Evaluation only, no training, no API. Runner: `scripts/baseline_runner.py`.
+- B1: the five knee models (MobileLLM-R1 950M, SmolLM2 360M, Qwen2.5 3B, Gemma 3 4B, Falcon-H1 3B), seed 0
+  adapters, main test (479 items), one GPU smaller than the A100. Same cost formula as H4 (evaluation GPU-hours x
+  price / utilization / solved). The A100 rows stay. The H4 verdict is not changed. One seed, so no seed mean.
+- C2 (a), agent: the untrained model with the registered prompt, tools, step limit and token limits.
+- C2 (b), rtr: the untrained model, one retrieval with the question as query, top 5 sections (one 4,000-character
+  page each, the page with the search snippet), one answer or abstain call (`scripts/rtr_eval.py`).
+- C2 models: Qwen2.5 3B, SmolLM2 1.7B, MobileLLM-R1 950M, Falcon-H1 3B. Greedy, one run each. Scorer unchanged.
+- SmolLM2's chat template drops the tool definitions. In both C2 arms they are added to its system prompt
+  (`--tools-in-prompt`), or the untrained model could not know the answer slots. B1 keeps the registered prompt.
+- Reported whatever the result: score per type, share of valid calls, share of outputs cut off at 1,024 tokens
+  (MobileLLM-R1 may spend them all in its think block; the limit is the same for every model), out-of-memory items.
+- Pilot: 10 dev items per C2 job, for time and cost only. The prompts are not changed after the pilot; a bug fix
+  is logged here. C2 starts only if spent plus projected cost is at most $40.
+- Fix (2026-12-07, first B1 start failed before any item ran): the M3 adapter fetch looked for `<job>/` in the HF
+  repo; the folders are `m3/<job>/`. `t42_runner.fetch_cmd` fixed, and `adapters_hub.py fetch` now fails when no
+  weights arrive. The hours of the failed start are removed, so they are not in the B1 timing.
+- Change (2026-12-07, after three B1 jobs, before any C2 item): the A6000 instance is about 3 times slower per new
+  token than the A100, for small models too, while the time per prompt token is about equal. So the limit is
+  probably the host or the GPU connection, not the card; B1 must be reported as this rented setup. C2 (no timing
+  claim) moves to an A100 with 3 processes (`--workers 3 --tag a100`): results/baselines-a100. Items that run out
+  of memory next to other processes run again alone. B1 stays on the A6000, one job at a time. Cap: $34 for the
+  A100, so both stay near the $40 plan.
+
+## 2026-12-09: B1 and C2 results, added to the paper
+
+- Done: B1 on the RTX A6000 (results/baselines, seed 0 of the five knee models), C2 on the A100 (results/baselines-a100,
+  eight jobs, 479 items each, no infra_failed). Analysis: `scripts/baseline_analysis.py` -> results/baselines/summary.json
+  and report.md (score as in m4_analysis; trained points equal results/ext exactly, checked by the script).
+- C2: untrained scores 0.000 to 0.244; gain from fine-tuning 0.63 to 0.75, every 95% interval above 0.57. SmolLM2 1.7B
+  and MobileLLM-R1 950M score 0 in both arms (valid calls at most 0.02; MobileLLM-R1 cut off on 0.99 of rtr calls).
+- B1: A6000 runs 2.9 to 3.2 times as long; $/solved at 100% within $0.0005 of the A100, break-even within 5 points.
+  The H4 verdict is unchanged.
+- Runner change during C2 (2026-12-07): two Falcon-H1 parts at once ran out of memory, and one Qwen2.5 rtr part failed to
+  load next to them. All those items ran again alone (rerun_alone in runs.jsonl). `merge` now keeps items that already ran
+  alone, so a restart cannot drop them.
+- Not used: the A6000 also ran the C2 pilot and c2-rtr-Qwen2.5-3B-Instruct after B1 (the stop watcher was not set up).
+  These rows stay in results/baselines/runs.jsonl; the paper uses only the A100 C2 rows.
+- Paper: appendix "Untrained Baselines and a Second GPU" (Tables baselines, b1), one pointer sentence each in Main Curve
+  and H4, a limitations sentence, item 7 in the plan-change list. Fixed: the appendix said every model sees the tool
+  definitions; SmolLM2 and Gemma 3 do not. To stay at 8 pages, the conclusion's hybrid sentence and one Discussion
+  sentence (the 140M data result, still in the ablations section) were shortened or cut.
+- Decided with Mandar: the paper uses these four C2 models now; C2 for the other 13 models is planned next (estimate
+  before any GPU time).
+
+## 2026-12-09: plan for C2 on the other 13 models, written before any run
+
+- Same two arms, prompts, limits, scorer and rules as the four-model C2 (entry of 2026-12-07). Runner:
+  `scripts/baseline_runner.py pilot c2 --models rest --tag rest --workers 3` on one A100 80GB:
+  results/baselines-rest, logs on the HF branch baselines-rest.
+- Models: Qwen2.5 0.5B, 1.5B, 7B; SmolLM2 135M, 360M; Gemma 3 270M, 1B, 4B; MobileLLM-R1 140M, 360M;
+  Falcon-H1 0.5B, 1.5B, 7B. Gemma 3 and SmolLM2 get the tool definitions in the system prompt (`tools_text`
+  detects that their templates drop them). CPU check on 2 dev items, Gemma 3 270M, both arms: runs end to end.
+- Runner changes from the four-model run: one Falcon-H1 part at a time (MAX_FALCON = 1; two Falcon-H1 3B parts ran
+  out of memory); a part that fails next to others runs again once, alone, at the end, instead of stopping the run.
+- Estimate (from the four-model C2 hours, scaled by each model's main-sweep eval hours): about 113 GPU step-hours,
+  about $70 to $130 on the A100, 3 to 5 days. Falcon-H1 about 55 h, MobileLLM-R1 140M and 360M about 24 h.
+- Order: pilot only first (10 dev items per job, for time and cost). Mandar decides the cap from the pilot
+  projection before c2 starts.
+- Paper: the four-model C2 stays the main baseline table; the 13 models are added to it, or to a second table,
+  when they are done. No verdict depends on them.
+
+## 2026-12-09: review item C3 not done
+
+- C3 (one family trained with trajectories that reword the query and read a differently worded hit
+  before abstaining) is left out of this submission. Mandar's decision. Planned scope was Falcon-H1
+  0.5B/1.5B/3B, 3 seeds, about 45 GPU-hours.
+- The paper keeps it as future work (conclusion: "trajectories that reword a search").
+
+## 2026-12-12: C2 for all 17 models, added to the paper
+
+- The 13-model run (results/baselines-rest, HF branch baselines-rest) finished 2026-12-12, 26 of 26 jobs; A100
+  deleted. Cost about $86. The four Qwen2.5 7B agent parts ran out of memory while loading next to a Falcon-H1
+  part and passed when rerun alone. No prompt or code changed after the pilot.
+- scripts/baseline_analysis.py now covers all 17 models; the four earlier models' numbers are unchanged.
+- Result: best untrained score 0.364 (Qwen2.5 7B, retrieve-then-read; trained 0.833). Gain over the better
+  untrained setting 0.47 to 0.83, every 95% interval above 0.42. 10 of 17 models solve no item in either
+  setting; only the five models of 3B or more and Qwen2.5 1.5B score above 0.01.
+- Paper: the baseline table is now one row per model (per-type scores and cut-off in report.md); the appendix
+  text, the main-text sentence (Results), the limitation, and plan-change item 7 are updated. Main text still
+  ends on page 8.
+
+## 2026-12-31: graded reliability (reliability score S, gap closed G), addendum rel-v1
+
+- Mandar: a yes/no reliability answer cannot say how reliable a model is (a model can be "reliable at 70% or
+  90%"). Add a graded answer and lead the reliability results with it. Keep marks A and Y and the H2 verdict.
+- The frozen files (preregistration-v0.md, reliable-definition-draft.md) stay unchanged: they are public with
+  published SHA-256 hashes (docs/freeze-log.md). The new reading is addendum docs/preregistration-rel-v1.md
+  (post hoc, tag prereg-rel-v1) and a row in docs/deviations.md.
+- Reliability score S = the registered score (mean of T2 to T5 success_recovered, equal weight). Mandar chose
+  one combined score over per-type scores. T1 is out: it is a diagnostic, and the frontier and untrained runs
+  have no T1 items.
+- Gap closed G = (S_trained - S_untrained) / (S_frontier - S_untrained); S_untrained = the better C2 setting.
+- Rejected: G per type. Untrained 3B+ models already abstain correctly on T5 (Qwen2.5 7B 0.96 vs frontier
+  0.94), so the T5 denominator is near 0 or negative: undefined for Qwen2.5 7B, interval -1.33 to 2.50 for
+  Gemma 3 4B. Per type we report only trained / frontier as the caveat.
+- Why keep the marks (Mandar agreed): A is absolute and per type, G is relative and averaged; Y is the only
+  safety measure (unsupported claims); the marks are the registered H2 test.
+- Result (scripts/reliability_score.py, results/reliability): S 0.61 to 0.90 (frontier 0.97); G 0.63 to 0.91;
+  Falcon-H1 3B G 0.87 [0.81, 0.93], Qwen2.5 3B 0.85 [0.79, 0.91]. T4 is the weakest type for all 17 models.
+- Paper: S and G are two new columns of the reliability table; Results 4.2 opens with them, then the H2 test;
+  plan-change item 8. To stay at 8 pages: the definition sits in Results, the held-out-template note moved
+  into 4.2 (heading dropped), and repeated sentences on the frontier bar and the H4 verdict were merged.

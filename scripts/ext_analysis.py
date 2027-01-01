@@ -16,7 +16,8 @@ results/ext/report.md. Majority of labs = at least 3 of 5 (one family per lab).
   family keeps at least 2 sizes); squared errors pooled over all points. The saturating form
   is fitted on ln(1 - y), as in m4_analysis.predict.
   E1 supported if saturating has the lower error in (b) and in (a) for a majority of labs.
-- E2: tau-rule knee per family and measure, against the family's largest size; Falcon-H1
+- E2: tau-rule knee per family and measure, against the family's largest size (and, where the
+  largest is not the best, against the best size: "vs best"); Falcon-H1
   also against 3B (the registered top).
 - E3: per family, T1 knee at least one size smaller than the knees of T3, T4, and citation
   support (sizes above the largest count as "no knee"). Supported in a majority of labs.
@@ -128,6 +129,9 @@ def analyse(d, draws):
         tops = {"largest": ms}
         if fam == "Falcon-H1" and REGISTERED_TOP_FALCON in ms and ms[-1] != REGISTERED_TOP_FALCON:
             tops["vs 3B"] = ms[:ms.index(REGISTERED_TOP_FALCON) + 1]
+        best = max(ms, key=lambda m: point[m]["score"])   # reviewer check (2026-12-06): best model as the top
+        if best != ms[-1]:
+            tops["vs best"] = ms[:ms.index(best) + 1]
         s["e2"][fam] = {}
         for top, sub in tops.items():
             s["e2"][fam][top] = {}

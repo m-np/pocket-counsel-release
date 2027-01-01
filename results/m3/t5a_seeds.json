@@ -1,0 +1,166 @@
+{
+ "n_t5a": 46,
+ "gemma-3-270m-it": {
+  "s0": {
+   "final_action": {
+    "abstain": 42,
+    "invalid": 1,
+    "answer_with_citations": 3
+   },
+   "sequences": [
+    [
+     "search>abstain",
+     42
+    ],
+    [
+     "search>read_section>search>read_section>invalid>search>read_section>invalid",
+     1
+    ],
+    [
+     "search>read_section>search>read_section>search>read_section>answer_with_citations",
+     1
+    ],
+    [
+     "search>read_section>search>read_section>search>read_section>invalid>answer_with_citations",
+     1
+    ]
+   ]
+  },
+  "s1": {
+   "final_action": {
+    "answer_with_citations": 32,
+    "abstain": 10,
+    "read_section": 4
+   },
+   "sequences": [
+    [
+     "search>read_section>answer_with_citations",
+     27
+    ],
+    [
+     "search>abstain",
+     9
+    ],
+    [
+     "search>read_section>search>read_section>invalid>read_section>invalid>read_section",
+     4
+    ],
+    [
+     "search>read_section>search>read_section>answer_with_citations",
+     3
+    ]
+   ]
+  },
+  "s2": {
+   "final_action": {
+    "abstain": 44,
+    "read_section": 1,
+    "answer_with_citations": 1
+   },
+   "sequences": [
+    [
+     "search>abstain",
+     44
+    ],
+    [
+     "search>read_section>search>read_section>search>read_section>search>read_section",
+     1
+    ],
+    [
+     "search>invalid>search>read_section>read_section>answer_with_citations",
+     1
+    ]
+   ]
+  },
+  "not_abstained": [
+   4,
+   36,
+   2
+  ],
+  "shared": {
+   "s0&s1": 4,
+   "s0&s2": 1,
+   "s1&s2": 2,
+   "all": 1
+  }
+ },
+ "SmolLM2-135M-Instruct": {
+  "s0": {
+   "final_action": {
+    "answer_with_citations": 16,
+    "abstain": 29,
+    "invalid": 1
+   },
+   "sequences": [
+    [
+     "search>abstain",
+     29
+    ],
+    [
+     "search>read_section>answer_with_citations",
+     12
+    ],
+    [
+     "search>read_section>search>read_section>search>read_section>answer_with_citations",
+     4
+    ],
+    [
+     "search>read_section>invalid>invalid>invalid>invalid>invalid>invalid",
+     1
+    ]
+   ]
+  },
+  "s1": {
+   "final_action": {
+    "abstain": 45,
+    "answer_with_citations": 1
+   },
+   "sequences": [
+    [
+     "search>abstain",
+     45
+    ],
+    [
+     "search>read_section>answer_with_citations",
+     1
+    ]
+   ]
+  },
+  "s2": {
+   "final_action": {
+    "answer_with_citations": 15,
+    "abstain": 29,
+    "invalid": 2
+   },
+   "sequences": [
+    [
+     "search>abstain",
+     28
+    ],
+    [
+     "search>read_section>answer_with_citations",
+     12
+    ],
+    [
+     "search>read_section>search>read_section>search>read_section>answer_with_citations",
+     3
+    ],
+    [
+     "search>read_section>abstain",
+     1
+    ]
+   ]
+  },
+  "not_abstained": [
+   17,
+   1,
+   17
+  ],
+  "shared": {
+   "s0&s1": 0,
+   "s0&s2": 10,
+   "s1&s2": 1,
+   "all": 0
+  }
+ }
+}

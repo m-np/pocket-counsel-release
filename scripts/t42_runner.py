@@ -88,8 +88,9 @@ def eval_cmd(phase, m, seed, job, pc, items_file):
 
 
 def fetch_cmd(job, revision, pc):
+    """The HF repo mirrors $PC_DATA/adapters, so an M3 run folder is m3/<job> there."""
     return [sys.executable, "-I", "scripts/adapters_hub.py", "fetch", revision,
-            str(Path(pc) / "adapters" / "m3"), job]
+            str(Path(pc) / "adapters"), f"m3/{job}"]
 
 
 def floor_cmd(model_id, out_file, batch, max_new, flags, items_file):

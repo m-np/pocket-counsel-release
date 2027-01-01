@@ -1,0 +1,37 @@
+{
+ "answerable": 383,
+ "repeated": 5,
+ "unlocated": 22,
+ "repeated_items": [
+  "t2-147abd190649",
+  "t2-48f9b5c43776",
+  "t2-d9939e62449d",
+  "t3-09885575a479",
+  "t3-cc0102847ea4"
+ ],
+ "unlocated_items": [
+  "t2-61549ad79889",
+  "t2-6e583e44d946",
+  "t4-1a1c444fab8e",
+  "t4-1ea0326edd34",
+  "t4-25d4709c66e9",
+  "t4-272a17487280",
+  "t4-49a240e52395",
+  "t4-4c69479f891c",
+  "t4-5651aaad1cea",
+  "t4-5860208cc6a2",
+  "t4-5b75ecc41973",
+  "t4-75c0d6769da0",
+  "t4-809efb531dc3",
+  "t4-8ab9e24b09cd",
+  "t4-bcd651c22b5e",
+  "t4-c5b40a1145a2",
+  "t4-c6b491d974e2",
+  "t4-cf7616bdfd90",
+  "t4-e2f6dc84eaf7",
+  "t4-e5238856590c",
+  "t4-e5bade8c4865",
+  "t4-f74a71a55a2c"
+ ],
+ "context_words": 12
+}

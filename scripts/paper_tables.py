@@ -13,6 +13,12 @@ Writes, as booktabs tabulars with one row per model, grouped by family and sorte
   and citation support (seed means).
 - OUT_DIR/other_metrics.tex: the reported-only metrics (m4_analysis.py OTHER), pooled over
   T2 to T5, and answer correct per type T2, T3, T4.
+- OUT_DIR/hybrid.tex (with --hybrid results/hybrid/summary.json and --frontier): escalation policies at the knees.
+- With --reliability results/reliability/summary.json: reliability.tex also gives the reliability
+  score S and the gap closed G [95% CI] (addendum prereg-rel-v1).
+- OUT_DIR/baselines.tex, OUT_DIR/b1.tex (with --baselines results/baselines/summary.json): review items C2
+  (untrained baselines against the trained model) and B1 (seed 0 on an RTX A6000 against the A100).
+- OUT_DIR/seed_flips.tex (when SUMMARY has marks): share of items whose result differs between seeds.
 - OUT_DIR/reliability.tex (when SUMMARY has marks): per type T2 to T5, the lower 97.5% bound
   of success, marked when the type meets both marks; then T4 items passed in all 3 seeds,
   in some, in none.
@@ -131,21 +137,106 @@ def ext_table(summary):
     return "\n".join(lines) + "\n"
 
 
-def reliability_table(summary):
-    """Lower 97.5% bound of success per type (a check mark when the type meets marks A and Y),
-    then the seed consistency of T4."""
-    head = ["Model", "Size", "T2", "T3", "T4", "T5", "T4 all", "T4 some", "T4 none"]
-    lines = ["\\begin{tabular}{llcccc|ccc}", "\\toprule", " & ".join(head) + " \\\\", "\\midrule"]
+def mark_flag(m):
+    """A check mark when the type meets marks A and Y; otherwise the failing marks as a superscript
+    (review item A10, 2026-12-06)."""
+    if m["A"] and m["Y"]:
+        return "\\,\\checkmark"
+    return "\\textsuperscript{" + ("A" if not m["A"] else "") + ("Y" if not m["Y"] else "") + "}"
+
+
+def reliability_table(summary, rel=None):
+    """Lower 97.5% bound of success per type (a check mark when the type meets marks A and Y,
+    else the failing marks), then the seed consistency of T4. With rel (results/reliability/summary.json,
+    addendum prereg-rel-v1): the reliability score S and the gap closed G [95% CI] after the size."""
+    head = ["Model", "Size"] + (["S", "Gap closed"] if rel else []) + ["T2", "T3", "T4", "T5", "T4 all", "T4 some", "T4 none"]
+    cols = "ll" + ("c|c|" if rel else "") + "cccc|ccc"
+    lines = [f"\\begin{{tabular}}{{{cols}}}", "\\toprule", " & ".join(head) + " \\\\", "\\midrule"]
     last = None
     for mid, m in ordered(summary["models"]):
         if last is not None and m["family"] != last:
             lines.append("\\midrule")
         mk, sc = summary["marks"][mid]["types"], summary["seed_consistency"][mid]["T4"]
-        cells = [f"{mk[t]['rec_lower']:.2f}" + ("\\,\\checkmark" if mk[t]["A"] and mk[t]["Y"] else "")
-                 for t in ("T2", "T3", "T4", "T5")]
-        lines.append(" & ".join([short(mid), size(m["params"])] + cells +
+        cells = [f"{mk[t]['rec_lower']:.2f}" + mark_flag(mk[t]) for t in ("T2", "T3", "T4", "T5")]
+        score = []
+        if rel:
+            g = rel["models"][mid]["gap_closed"]
+            score = [f"{m['point']['score']:.2f}", f"{g['point']:.2f} [{g['ci95'][0]:.2f}, {g['ci95'][1]:.2f}]"]
+        lines.append(" & ".join([short(mid), size(m["params"])] + score + cells +
                                 [f"{sc[k]:.2f}" for k in ("all", "some", "none")]) + " \\\\")
         last = m["family"]
+    lines += ["\\bottomrule", "\\end{tabular}"]
+    return "\n".join(lines) + "\n"
+
+
+def seed_flip_table(summary):
+    """Share of items that pass in some seeds and fail in others, per type (review item B3, 2026-12-06)."""
+    types = ("T2", "T3", "T4", "T5")
+    lines = ["\\begin{tabular}{llcccc}", "\\toprule", " & ".join(["Model", "Size", *types]) + " \\\\", "\\midrule"]
+    last = None
+    for mid, m in ordered(summary["models"]):
+        if last is not None and m["family"] != last:
+            lines.append("\\midrule")
+        sc = summary["seed_consistency"][mid]
+        lines.append(" & ".join([short(mid), size(m["params"])] + [f"{sc[t]['some']:.2f}" for t in types]) + " \\\\")
+        last = m["family"]
+    lines += ["\\bottomrule", "\\end{tabular}"]
+    return "\n".join(lines) + "\n"
+
+
+def hybrid_table(h, knees):
+    """Escalation policies for the knee model of each family (results/hybrid/summary.json, review item C1)."""
+    lines = ["\\begin{tabular}{llccccccc}", "\\toprule",
+             " & ".join(["Model", "Policy", "Escalated", "Score [95\\% CI]", "Minus random [95\\% CI]", "T4", "T2p",
+                         "\\$ 50\\%", "\\$ 100\\%"]) + " \\\\"]
+    f = h["frontier"]["usd_per_solved"]
+    usd = lambda v: f"\\textbf{{{v:.4f}}}" if v < f else f"{v:.4f}"  # noqa: E731
+    for mid in knees:
+        m = h["models"][mid]
+        lines.append("\\midrule")
+        c = m["small"]["usd_per_solved"]
+        lines.append(f"{short(mid)} & none & 0.00 & {m['small']['score']:.3f} & & & & {usd(c['0.5'])} & {usd(c['1.0'])} \\\\")
+        for p, x in m["policies"].items():
+            r, c = x["minus"]["random"], x["usd_per_solved"]
+            lines.append(f" & {p} & {x['escalated']:.2f} & {x['score']:.3f} {ci2(x['score_ci95'])} & {r['point']:.2f} {ci2(r['ci95'])}"
+                         f" & {x['by_type']['T4']:.2f} & {x['by_type']['T2 para']:.2f} & {usd(c['0.5'])} & {usd(c['1.0'])} \\\\")
+    lines += ["\\bottomrule", "\\end{tabular}"]
+    return "\n".join(lines) + "\n"
+
+
+ARM_NAME = {"trained": "trained", "agent": "untrained, agent", "rtr": "untrained, retrieve-read"}
+
+
+def baselines_table(b):
+    """C2: untrained baselines against the trained model, one row per model (results/baselines/summary.json).
+    Gain: trained score minus the better untrained setting, the smallest gain of training."""
+    head = ["Model", "Trained", "Agent [95\\% CI]", "Valid", "Retrieve-read [95\\% CI]", "Valid", "Gain [95\\% CI]"]
+    lines = ["\\begin{tabular}{lcccccc}", "\\toprule", " & ".join(head) + " \\\\", "\\midrule"]
+    last = None
+    for mid, m in ordered(b["c2"]):
+        if last is not None and m["family"] != last:
+            lines.append("\\midrule")
+        a, r, g = m["agent"], m["rtr"], m[m["best"]]["gain"]
+        lines.append(" & ".join([short(mid), f"{m['trained']['point']['score']:.3f}",
+                                 f"{a['point']['score']:.3f} {ci2(a['ci95'])}", f"{a['valid_calls']:.2f}",
+                                 f"{r['point']['score']:.3f} {ci2(r['ci95'])}", f"{r['valid_calls']:.2f}",
+                                 f"{g['point']:.2f} {ci2(g['ci95'])}"]) + " \\\\")
+        last = m["family"]
+    lines += ["\\bottomrule", "\\end{tabular}"]
+    return "\n".join(lines) + "\n"
+
+
+def b1_table(b):
+    """B1: seed 0 of each knee model on an RTX A6000 and on the A100 (results/baselines/summary.json)."""
+    lines = ["\\begin{tabular}{lccccc}", "\\toprule",
+             "Model & GPU-h & Solved & \\${}/solved, 100\\% & Break-even & Same outputs \\\\",
+             " & A6000 / A100 & A6000 / A100 & A6000 / A100 & A6000 / A100 & \\\\", "\\midrule"]
+    for mid, m in b["b1"]["models"].items():
+        x, y = m["A6000"], m["A100"]
+        lines.append(" & ".join([short(mid), f"{x['eval_hours']:.2f} / {y['eval_hours']:.2f}", f"{x['solved']} / {y['solved']}",
+                                 f"{x['usd_per_solved_100']:.4f} / {y['usd_per_solved_100']:.4f}",
+                                 f"{x['break_even_utilization'] * 100:.0f}\\% / {y['break_even_utilization'] * 100:.0f}\\%",
+                                 f"{m['same_outputs']:.2f}"]) + " \\\\")
     lines += ["\\bottomrule", "\\end{tabular}"]
     return "\n".join(lines) + "\n"
 
@@ -458,8 +549,9 @@ def flag(argv, name):
 
 def main(argv):
     t42, seeds, frontier = flag(argv, "--t42"), flag(argv, "--seeds"), flag(argv, "--frontier")
-    taxonomy, abl = flag(argv, "--taxonomy"), flag(argv, "--abl")
-    opts = ("--t42", "--seeds", "--frontier", "--taxonomy", "--abl")
+    taxonomy, abl, hybrid = flag(argv, "--taxonomy"), flag(argv, "--abl"), flag(argv, "--hybrid")
+    baselines, reliability = flag(argv, "--baselines"), flag(argv, "--reliability")
+    opts = ("--t42", "--seeds", "--frontier", "--taxonomy", "--abl", "--hybrid", "--baselines", "--reliability")
     argv = [a for i, a in enumerate(argv) if a not in opts and (i == 0 or argv[i - 1] not in opts)]
     if len(argv) != 3:
         print(__doc__)
@@ -475,8 +567,11 @@ def main(argv):
     print(f"main_results.tex, other_metrics.tex: {len(summary['models'])} models")
     head = lambda src: f"% Generated by scripts/paper_tables.py from {src}. Do not edit.\n"  # noqa: E731
     if "marks" in summary:
-        (out / "reliability.tex").write_text(head(argv[1]) + reliability_table(summary))
-        print(f"reliability.tex: {len(summary['marks'])} models")
+        rel = json.load(open(reliability)) if reliability else None
+        src = argv[1] + (f" and {reliability}" if reliability else "")
+        (out / "reliability.tex").write_text(head(src) + reliability_table(summary, rel))
+        (out / "seed_flips.tex").write_text(head(argv[1]) + seed_flip_table(summary))
+        print(f"reliability.tex, seed_flips.tex: {len(summary['marks'])} models")
     if t42:
         st = json.load(open(t42))
         (out / "transfer.tex").write_text(head(t42) + transfer_table(st))
@@ -485,6 +580,15 @@ def main(argv):
     if frontier:
         (out / "frontier.tex").write_text(head(frontier) + frontier_table(json.load(open(frontier)), summary))
         print("frontier.tex")
+    if hybrid:   # the knees come from the frontier summary
+        knees = json.load(open(frontier))["knees"]["all"]
+        (out / "hybrid.tex").write_text(head(hybrid) + hybrid_table(json.load(open(hybrid)), [knees[k] for k in sorted(knees)]))
+        print("hybrid.tex")
+    if baselines:
+        b = json.load(open(baselines))
+        (out / "baselines.tex").write_text(head(baselines) + baselines_table(b))
+        (out / "b1.tex").write_text(head(baselines) + b1_table(b))
+        print("baselines.tex, b1.tex")
     if taxonomy:
         (out / "taxonomy.tex").write_text(head(taxonomy) + taxonomy_table(json.load(open(taxonomy)), summary))
         print("taxonomy.tex")

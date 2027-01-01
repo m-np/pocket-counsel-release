@@ -23,6 +23,7 @@ docs/preregistration-ext-v1.md
 docs/preregistration-t42-v1.md
 docs/preregistration-abl-v1.md
 docs/preregistration-abl-v2.md
+docs/preregistration-rel-v1.md
 docs/freeze-log.md
 
 # Decided 2026-12-04 (docs/decisions.md, Release scope).
@@ -33,5 +34,5 @@ paper/
 ! data_manifest.json         # pins the PRIVATE working data; the release ships release_overrides/data_manifest.json
 docs/reliable-definition-draft.md  # hash pinned in both test manifests; cited by preregistration-v0
 docs/paper-skeleton-v0.md  # cited by preregistration-abl-v1 as the source of the ablation list
-? pocket-counsel.pdf        # the paper PDF: held back until the paper is final (2026-12-06); then a plain line
+pocket-counsel.pdf          # the final paper PDF (preprint build), added 2026-12-31 after the final edits
 # Moved to private/ (2026-12-04): m2-go-no-go.md (working note).

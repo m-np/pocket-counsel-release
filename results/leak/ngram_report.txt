@@ -1,0 +1,25 @@
+rule 3: train tool results from test sections: 0, from dev sections: 0
+dev questions: 279 documents, 6 share a 13-gram with train
+  largest share of 13-grams in train: 0.22 (t2-f07c59cdca77)
+  longest shared run: 14 words (t2-f07c59cdca77)
+    t2-f07c59cdca77: 14 words: "how long is the time limit after the end of each fiscal year for"
+    t3-41492c9b93c8: 13 words: "coins which carries the longer maximum prison sentence and what is that sentence"
+    t3-70d4b9b80e52: 13 words: "coins which carries the longer maximum prison sentence and what is that sentence"
+dev section text: 474 documents, 174 share a 13-gram with train
+  largest share of 13-grams in train: 0.53 (18 USC 1751)
+  longest shared run: 169 words (18 USC 1751)
+    18 USC 1751: 169 words: "shall be punished as provided by sections 1111 and 1112 of this title b whoever kidnaps any individual designated in subsection a of this section shall be punis"
+    15 USC 2069: 67 words: "a the maximum penalty amounts authorized in paragraph 1 shall be adjusted for inflation as provided in this paragraph b not later than december 1 2011 and decem"
+    15 USC 78u-3: 53 words: "b hearing the notice instituting proceedings pursuant to subsection a shall fix a hearing date not earlier than 30 days nor later than 60 days after service of "
+test questions: 679 documents, 20 share a 13-gram with train
+  largest share of 13-grams in train: 0.42 (t4-4c69479f891c)
+  longest shared run: 17 words (t4-4c69479f891c)
+    t4-4c69479f891c: 17 words: "if the amount or value involved is 5 000 what is the longest prison sentence for false"
+    t4-1ea0326edd34: 16 words: "if the amount or value involved is 5 000 what is the longest prison sentence for"
+    t4-809efb531dc3: 16 words: "if the amount or value involved is 500 what is the longest prison sentence for false"
+test section text: 889 documents, 286 share a 13-gram with train
+  largest share of 13-grams in train: 0.77 (18 USC 175c)
+  longest shared run: 291 words (18 USC 175c)
+    18 USC 175c: 291 words: "b jurisdiction conduct prohibited by subsection a is within the jurisdiction of the united states if 1 the offense occurs in or affects interstate or foreign co"
+    18 USC 1006: 143 words: "whoever being an officer agent or employee of or connected in any capacity with the federal deposit insurance corporation national credit union administration a"
+    18 USC 1308: 89 words: "the term savings promotion raffle means a contest in which the sole consideration required for a chance of winning designated prizes is obtained by the deposit "

@@ -93,4 +93,4 @@ def test_done_jobs_and_table(tmp_path):
 
 
 def test_fetch_cmd():
-    assert T.fetch_cmd("M-s0", "abc", "/pc")[2:] == ["scripts/adapters_hub.py", "fetch", "abc", "/pc/adapters/m3", "M-s0"]
+    assert T.fetch_cmd("M-s0", "abc", "/pc")[2:] == ["scripts/adapters_hub.py", "fetch", "abc", "/pc/adapters", "m3/M-s0"]

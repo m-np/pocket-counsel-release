@@ -56,3 +56,13 @@ def test_public_repo_names_match_the_release_builder():
     import build_model_repos
     for mid in build_model_repos.load_runs():
         assert public_repo(mid) == build_model_repos.repo_name(mid)
+
+
+def test_check_fetched_needs_weights(tmp_path):
+    import pytest
+    import adapters_hub as H
+    (tmp_path / "m3" / "a" / "adapter").mkdir(parents=True)
+    with pytest.raises(SystemExit):
+        H.check_fetched(tmp_path, ["m3/a"])
+    (tmp_path / "m3" / "a" / "adapter" / "adapter_model.safetensors").write_text("x")
+    H.check_fetched(tmp_path, ["m3/a"])
